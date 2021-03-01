@@ -6,14 +6,13 @@
 The purpose of this solution is to retrieve files in directories and subdirectories that you provide and display them, continuously, in a random order.
 Description of the interface
 
-![Figure 1](https://github.com/avifarah/Rotate.Pictures.git/images/DSCF8705.JPG)
-Figure 1
+![Fiture 1](https://github.com/avifarah/Rotate.Pictures/blob/master/images/DSCF8705.JPG)
 
-The display is composed of
-	Menu, see top left
-	Picture, the majority of the display
-	Bottom bar appearing mostly in yellow background, contains both information and allows actions on the picture rotation set itself
-The Menu items allow you to change all the factors provided in the configuration file.
+# The display is composed of
+* Menu, see top left
+* Picture, the majority of the display
+* Bottom bar appearing mostly in yellow background, contains both information and allows actions on the picture rotation set itself
+* The Menu items allow you to change all the factors provided in the configuration file.
 The picture is “clickable”, mouse selection of the picture toggles the rotate / hold-still mode of picture rotation.  The rotation mode is accompanied with an indicator represented as a traffic-light circle kind of indicator, in the bottom bar.  Green for rotating automatically mode, Red for holding-still.  The green/red traffic-light indicator is “clickable” as well and has the same effect as clicking on the picture itself.
   (Figure 2) for rotating mode, and   (Figure 3) for still mode.
 The bottom bar allows you to move back and forth through the pictures.  Forward in a random picture selection and backwards in the order they were displayed, using the left arrow and the right arrow at each end of the bottom bar.  You saw these arrows in Figure 1 and the right arrow in the above two pictures depicting the traffic light indicator for state.  The Left arrow is on the other side of the picture, at the bottom,  .(Figure 4)   The bottom bar also contains the full path of the picture displayed.  This path can be selected, using the mouse and copied with the keyboard combination of <Ctrl>+<c>.
