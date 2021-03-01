@@ -6,7 +6,7 @@
 The purpose of this solution is to retrieve files in directories and subdirectories that you provide and display them, continuously, in a random order.
 Description of the interface
 
-![Fiture 1](https://github.com/avifarah/Rotate.Pictures/blob/master/images/DSCF8705.JPG)
+![Figure 1](https://github.com/avifarah/Rotate.Pictures/blob/master/images/ApplicationExample.png)
 
 # The display is composed of
 * Menu, see top left
