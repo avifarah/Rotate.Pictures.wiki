@@ -7,6 +7,7 @@ The purpose of this solution is to retrieve files in directories and subdirector
 Description of the interface
 
 ![Figure 1](https://github.com/avifarah/Rotate.Pictures/blob/master/images/ApplicationExample.png)
+(Figure 1)
 
 # The display is composed of
 * Menu, see top left
@@ -15,9 +16,11 @@ Description of the interface
 
 The Menu items allow you to change all the factors provided in the configuration file.
 
-The picture is “clickable”, mouse selection of the picture toggles the rotate / hold-still mode of picture rotation.  The rotation mode is accompanied with an indicator represented as a traffic-light circle kind of indicator, in the bottom bar.  Green for rotating automatically mode, Red for holding-still.  The green/red traffic-light indicator is “clickable” as well and has the same effect as clicking on the picture itself.  ![Figure 2](https://github.com/avifarah/Rotate.Pictures/blob/master/images/RotatingMode.png) for rotating mode, and ![Figure 3](https://github.com/avifarah/Rotate.Pictures/blob/master/images/StillMode.png) for still mode.
+The picture is “clickable”, mouse selection of the picture toggles the rotate / hold-still mode of picture rotation.  The rotation mode is accompanied with an indicator represented as a traffic-light circle kind of indicator, in the bottom bar.  Green for rotating automatically mode, Red for holding-still.  The green/red traffic-light indicator is “clickable” as well and has the same effect as clicking on the picture itself.  ![Figure 2](https://github.com/avifarah/Rotate.Pictures/blob/master/images/RotatingMode.png) (Figure 2) for rotating mode, and ![Figure 3](https://github.com/avifarah/Rotate.Pictures/blob/master/images/StillMode.png) (Figure 3) for still mode.
 
-The bottom bar allows you to move back and forth through the pictures.  Forward in a random picture selection and backwards in the order they were displayed, using the left arrow and the right arrow at each end of the bottom bar.  You saw these arrows in Figure 1 and the right arrow in the above two pictures depicting the traffic light indicator for state.  The Left arrow is on the other side of the picture, at the bottom,  .(Figure 4)   The bottom bar also contains the full path of the picture displayed.  This path can be selected, using the mouse and copied with the keyboard combination of <Ctrl>+<c>.
+The bottom bar allows you to move back and forth through the pictures.  Forward in a random picture selection and backwards in the order they were displayed, using the left arrow and the right arrow at each end of the bottom bar (See Figure 1).
+
+(Figure 4)   The bottom bar also contains the full path of the picture displayed.  This path can be selected, using the mouse and copied with the keyboard combination of <Ctrl>+<c>.
 The red-circle-with-a-backslash-line-through-it-on-a-white-background button, the third icon from the right, in Figure 2 and in Figure 3, allows you to select a picture that you wish not to see again.
 Preparing for Installation
 Modify the App.config file to make the changes permanent.  Modify the App.config by modifying the following, value, entries in the appSettings section:
