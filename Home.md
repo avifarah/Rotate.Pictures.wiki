@@ -8,6 +8,7 @@ Description of the interface
 
  
 Figure 1
+
 The display is composed of
 	Menu, see top left
 	Picture, the majority of the display
