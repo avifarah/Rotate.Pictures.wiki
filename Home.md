@@ -20,12 +20,68 @@ The picture is “clickable”, mouse selection of the picture toggles the rotat
 
 The bottom bar allows you to move back and forth through the pictures.  Forward in a random picture selection and backwards in the order they were displayed, using the left arrow and the right arrow at each end of the bottom bar (See Figure 1).
 
-(Figure 4)   The bottom bar also contains the full path of the picture displayed.  This path can be selected, using the mouse and copied with the keyboard combination of <Ctrl>+<c>.
+The bottom bar also contains the full path of the picture displayed ![Figure 4](https://github.com/avifarah/Rotate.Pictures/blob/master/images/PicturePath.png) (Figure 4).  This path can be selected, using the mouse and copied with the keyboard combination of <Ctrl>+<c>.
+
 The red-circle-with-a-backslash-line-through-it-on-a-white-background button, the third icon from the right, in Figure 2 and in Figure 3, allows you to select a picture that you wish not to see again.
-Preparing for Installation
-Modify the App.config file to make the changes permanent.  Modify the App.config by modifying the following, value, entries in the appSettings section:
 
+# Preparing for Installation
+Modify the App.config file to make the changes permanent.  App.config is divided into sections.  The sections that you are interested in are: `appSettings` and `log4net`.  Modify the **value** entries in the appSettings section as per the comments in the section.
 
+I recommend that you modify the **value** entry of **Initial Folders**, enter the directory from where you wish pictures to be extracted.  The program will read this directory and all of its subdirectories.  If you have more than one root directory then separate the root directory with a semicolon.
+
+```	<appSettings>
+		<!-- Directories where the system will look for pictures to display.
+		     Directories are semicolon separated.  Ex: value="g:\pic;m:\pic" -->
+		<add key="Initial Folders" value="C:\Pictures" />
+
+		<!-- Depth of stack keeping the displayed pictures, meaning you may go
+		     back up to "Max picture tracker depth" of displayed pictures -->
+		<add key="Max picture tracker depth" value="1000" />
+
+		<!-- These are the only extensions that the system will consider. 
+		     Extensions are semicolon separated.
+		     Extensions must start with a period (".").  -->
+		<add key="Still pictures" value=".jpg;.bmp;.gif;.png;.psd;.tif" />
+		<add key="Motion pictures" value=".mov;.avi;.mpg;.mp4;.wmv;.3gp" />
+
+		<!-- Image stretch may be:
+		     "Fill"	-	Stretch the picture height and width independently
+		     "None"	-	Original size of height and width is maintained
+		     "Uniform"	-	Stretches the height and width uniformly until the one of the 
+		                 	directions equals the height or the width of the window
+		     "UniformToFill"	Stretches the height and width uniformly passed the
+					the first dimension reaching the window height or width
+					and until the second dimension reaches the height or
+					width of the window	-->
+		<add key="Image stretch" value="Uniform" />
+
+		<!-- Time to wait between display of one picture to the next.
+		     Value may contain fraction of a second.  -->
+		<add key="Timespan between pictures [Seconds]" value="15" />
+
+		<!-- The first picture to be displayed is treated differently than the rest of
+		     the pictures.  However, if you leave the value of "First picture to display"
+		     blank then the system will treat the first picture like it treats the rest
+		     of the picture, choose it randomly.  Though not having first picture may 
+		     mean that your wait for "Timespan between pictures [Seconds]" before the 
+		     first picture appears. -->
+		<add key="First picture to display" value="M:\Pictures\Ben\IMG_0840-1.JPG" />
+
+		<!-- The system will start with automatic rotation of picture if the value to 
+		     "On start image rotating" is true otherwise the first picture will be
+		     frozen until you change the running status by selecting (click) on the picture or 
+		     select the forward arrow -->
+		<add key="On start image rotating" value="True" />
+		<add key="Visual heartbeat" value="400" />
+		<add key="Fast Forward [Seconds]" value="10" />
+
+		<!-- If key "Pictures Indices To Avoid.  Comma separated" exists then pictures to avoid will be stored here, in the value field.    -->
+		<!-- If key "FilePath to save Pictures to avoid" exists and its value is a valid file then pictures to avoid will be stored here.   -->
+		<!-- Therefore, it is possible to have one places to save the Do-not-save information, two places to save the information or none.  -->
+		<add key="Pictures Indices To Avoid.  Comma separated" value=""/>
+		<add key="FilePath to save Pictures to avoid" value="Rotate.Picture.lst"/>
+	</appSettings>
+```
 Listing 1
 
 Also modify the value entry of file type="log4net.Util.PatternString", part of the appender entry in the log4net config section (see Listing 2 below):
