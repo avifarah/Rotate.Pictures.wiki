@@ -101,7 +101,9 @@ I recommend that you modify the **value** entry of three (3) entries:
 ```
 Listing 1
 
-The second section of interest is **log4net**.  Automatically the program will generate an empty log file and in case of an error the error will be saved in that file (and it will no longer be empty).  This log file will reside in your %temp% directory.  (If you are not familiar with this, %temp%, notation then open your file browser and enter **%temp%** in the address bar to discover your %temp% directory.)  If you prefer not to record errors then erase the default entry of: `${temp}\Logs\RotatePictures\RotatePictures.%date{yyyyMMdd}.log` and set the **value** of the **log4net.Util.PatternString** file type to: `<file type="log4net.Util.PatternString" value="" />`, or else enter another file path.  (See Listing 2 below):
+The second section of interest is **log4net**.  Automatically the program will generate an empty log file and in case of an error the error will be saved in that file (and it will no longer be empty).  This log file will reside in your %temp% directory.  (If you are not familiar with this, %temp%, notation then open your file browser and enter **%temp%** in the address bar to discover your %temp% directory.)  If you prefer not to record errors then erase the default entry of: `${temp}\Logs\RotatePictures\RotatePictures.%date{yyyyMMdd}.log` and set the **value** of the **log4net.Util.PatternString** file type to: `<file type="log4net.Util.PatternString" value="" />`, or else enter another file path.  (See Listing 2 below).
+
+Obviously, if there was an error, I will appreciate it if you let me know by entering and **issue** in the *Issues** section of the repository.
 
 ```
 <log4net>
