@@ -32,8 +32,7 @@ I recommend that you modify the **value** entry of three (3) entries:
 1. Modify the **value** entry of **First picture to display**, there are a few places, like the very beginning before pictures are read where this **First picture to display** is an important filler.  
 1. Modify the **value** of entry **FilePath to save Pictures to avoid** to the location of the file where you wish to store all pictures that you wish not to be displayed but do not wish to delete them from you picture collection. 
 
-```
-<appSettings>
+```<appSettings>
   <!-- Directories where the system will look for pictures to display.
        Directories are semicolon separated.  Ex: value="g:\pic;m:\pic" -->
   <add key="Initial Folders" value="C:\Pictures" />
@@ -97,8 +96,7 @@ I recommend that you modify the **value** entry of three (3) entries:
        as a relative path to the running program or full path.                 -->
   <add key="Pictures Indices To Avoid.  Comma separated" value=""/>
   <add key="FilePath to save Pictures to avoid" value="Rotate.Picture.lst"/>
-</appSettings>
-```
+</appSettings>```
 Listing 1
 
 Also modify the value entry of file type="log4net.Util.PatternString", part of the appender entry in the log4net config section (see Listing 2 below):
