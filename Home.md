@@ -27,7 +27,7 @@ The red-circle-with-a-backslash-line-through-it-on-a-white-background button, th
 # Preparing for Installation
 Modify the App.config file to make the changes permanent.  App.config is divided into sections.  The sections that you are interested in are: `appSettings` and `log4net`.  Modify the **value** entries in the appSettings section as per the comments in the section.
 
-I recommend that you modify the **value** entry of **Initial Folders**, enter the directory from where you wish pictures to be extracted.  The program will read this directory and all of its subdirectories.  If you have more than one root directory then separate the root directory with a semicolon.
+I recommend that you modify the **value** entry of **Initial Folders**, enter the directory from where you wish pictures to be extracted.  The program will read this directory and all of its subdirectories.  If you have more than one root directory then separate the root directories with a semicolon.  Modify the **value** entry of **First picture to display**, their are a few places, like the very beginning before pictures are read where this **First picture to display** is an important filler.
 
 ```	<appSettings>
 		<!-- Directories where the system will look for pictures to display.
@@ -65,7 +65,7 @@ I recommend that you modify the **value** entry of **Initial Folders**, enter th
 		     of the picture, choose it randomly.  Though not having first picture may 
 		     mean that your wait for "Timespan between pictures [Seconds]" before the 
 		     first picture appears. -->
-		<add key="First picture to display" value="M:\Pictures\Ben\IMG_0840-1.JPG" />
+		<add key="First picture to display" value="C:\Pictures\Ben\IMG_0840-1.JPG" />
 
 		<!-- The system will start with automatic rotation of picture if the value to 
 		     "On start image rotating" is true otherwise the first picture will be
