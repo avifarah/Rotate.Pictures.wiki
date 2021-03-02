@@ -32,7 +32,8 @@ I recommend that you modify the **value** entry of three (3) entries:
 1. Modify the **value** entry of **First picture to display**, there are a few places, like the very beginning before pictures are read where this **First picture to display** is an important filler.  
 1. Modify the **value** of entry **FilePath to save Pictures to avoid** to the location of the file where you wish to store all pictures that you wish not to be displayed but do not wish to delete them from you picture collection. 
 
-```<appSettings>
+```
+<appSettings>
   <!-- Directories where the system will look for pictures to display.
        Directories are semicolon separated.  Ex: value="g:\pic;m:\pic" -->
   <add key="Initial Folders" value="C:\Pictures" />
@@ -96,12 +97,41 @@ I recommend that you modify the **value** entry of three (3) entries:
        as a relative path to the running program or full path.                 -->
   <add key="Pictures Indices To Avoid.  Comma separated" value=""/>
   <add key="FilePath to save Pictures to avoid" value="Rotate.Picture.lst"/>
-</appSettings>```
+</appSettings>
+```
 Listing 1
 
-Also modify the value entry of file type="log4net.Util.PatternString", part of the appender entry in the log4net config section (see Listing 2 below):
+The second section of interest is **log4net**.  Automatically the program will generate an empty log file and in case of an error the error will be saved in that file (and it will no longer be empty).  This log file will reside in your %temp% directory.  (If you are not familiar with this, %temp%, notation then open your file browser and enter **%temp%** in the address bar to discover your %temp% directory.)  If you prefer not to record errors then erase the default entry of: `${temp}\Logs\RotatePictures\RotatePictures.%date{yyyyMMdd}.log` and set the **value** of the **log4net.Util.PatternString** file type to: `<file type="log4net.Util.PatternString" value="" />`, or else enter another file path.  (See Listing 2 below):
 
-
+```
+<log4net>
+  <appender name="Console" type="log4net.Appender.ConsoleAppender">
+    <layout type="log4net.Layout.PatternLayout">
+      <conversionPattern value="%5level - %message%newline" />
+    </layout>
+  </appender>
+  <appender name="AppRollingFile" type="log4net.Appender.RollingFileAppender">
+    <!-- Set the value to the directory where you care for messages to go into.
+         The %date{yyyyMMdd} translates to the date value, 4 digit year,
+         2 digit month and 2 digit day.  Date value when the program started
+         executing -->
+    <file type="log4net.Util.PatternString" value="${temp}\Logs\RotatePictures\RotatePictures.%date{yyyyMMdd}.log" />
+    <lockingModel type="log4net.Appender.FileAppender+MinimalLock" />
+    <appendToFile value="true" />
+    <rollingStyle value="Composite" />
+    <maximumFileSize value="3MB" />
+    <maxSizeRollBackups value="15" />
+    <layout type="log4net.Layout.PatternLayout">
+      <conversionPattern value="%-5level [%thread] (%file:%line) [%d{yyyy-MM-dd HH:mm:ss.fff}] %message%newline" />
+    </layout>
+  </appender>
+  <root>
+    <level value="ALL" />
+    <appender-ref ref="Console" />
+    <appender-ref ref="AppRollingFile" />
+  </root>
+</log4net>
+```
 Listing 2
 
 All the changes in the appSettings section in the configuration file, App.Config, or Rotate.Pictures.exe.Config file (see Listing 1 above), can be done from within the running program.  The changes in section log4net (see Listing 2 above) cannot be done except in the configuration file.
