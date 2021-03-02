@@ -16,80 +16,84 @@ Description of the interface
 
 The Menu items allow you to change all the factors provided in the configuration file.
 
-The picture is “clickable”, mouse selection of the picture toggles the rotate / hold-still mode of picture rotation.  The rotation mode is accompanied with an indicator represented as a traffic-light circle kind of indicator, in the bottom bar.  Green for rotating automatically mode, Red for holding-still.  The green/red traffic-light indicator is “clickable” as well and has the same effect as clicking on the picture itself.  ![Figure 2](https://github.com/avifarah/Rotate.Pictures/blob/master/images/RotatingMode.png) (Figure 2) for rotating mode, and ![Figure 3](https://github.com/avifarah/Rotate.Pictures/blob/master/images/StillMode.png) (Figure 3) for still mode.
+The picture is “clickable”, mouse selection of the picture toggles the rotate / hold-still mode of picture rotation, alternatively the keyboard space bar will toggle between rotate / hold-still.  The rotation mode is accompanied with an indicator represented as a traffic-light circle kind of indicator, in the bottom "status" bar.  Green for rotating automatically mode, Red for holding-still.  The green/red traffic-light indicator is “clickable” as well and has the same effect as clicking on the picture itself or pressing the space bar on the keyboard.  ![Figure 2](https://github.com/avifarah/Rotate.Pictures/blob/master/images/RotatingMode.png) (Figure 2) for rotating mode, and ![Figure 3](https://github.com/avifarah/Rotate.Pictures/blob/master/images/StillMode.png) (Figure 3) for still mode.
 
-The bottom bar allows you to move back and forth through the pictures.  Forward in a random picture selection and backwards in the order they were displayed, using the left arrow and the right arrow at each end of the bottom bar (See Figure 1).
+The bottom bar allows you to move back and forth through the pictures.  Forward in a random selection and backwards in the order the pictures were displayed, by selecting the left arrow, at the bottom left of the screen, to navigate backwards through the picture selections; or the right arrow, at the bottom right of the screen, to move forward with the next random selection (See Figure 1).  Alternatively use the keyboard left/right navigation keys.
 
 The bottom bar also contains the full path of the picture displayed ![Figure 4](https://github.com/avifarah/Rotate.Pictures/blob/master/images/PicturePath.png) (Figure 4).  This path can be selected, using the mouse and copied with the keyboard combination of <Ctrl>+<c>.
 
-The red-circle-with-a-backslash-line-through-it-on-a-white-background button, the third icon from the right, in Figure 2 and in Figure 3, allows you to select a picture that you wish not to see again.
+The red-circle-with-a-backslash-line-through-it-on-a-white-background button, the third icon from the right, in Figure 2 and in Figure 3, allows you to select a picture that you wish not to see again but would rather not delete from your collection of pictures.
 
 # Preparing for Installation
-Modify the App.config file to make the changes permanent.  App.config is divided into sections.  The sections that you are interested in are: `appSettings` and `log4net`.  Modify the **value** entries in the appSettings section as per the comments in the section.
+Modify the App.config file to make the changes permanent.  App.config is divided into sections.  The sections that you are interested in, for modification are: `appSettings` and `log4net`.  Modify the **value** entries in the appSettings section as per the comments in the section.
 
-I recommend that you modify the **value** entry of **Initial Folders**, enter the directory from where you wish pictures to be extracted.  The program will read this directory and all of its subdirectories.  If you have more than one root directory then separate the root directories with a semicolon.  Modify the **value** entry of **First picture to display**, there are a few places, like the very beginning before pictures are read where this **First picture to display** is an important filler.  Modify the **value** of entry **FilePath to save Pictures to avoid** to the location of the file where you wish to store all pictures that you wish not to be displayed but do not wish to delete them from you picture collection. 
+I recommend that you modify the **value** entry of three (3) entries:
+1. Modify the **value** entry of **Initial Folders**, enter the directory from where you wish pictures to be extracted.  The program will read this directory and all of its subdirectories.  If you have more than one root directory then separate the root directories with a semicolon.  
+1. Modify the **value** entry of **First picture to display**, there are a few places, like the very beginning before pictures are read where this **First picture to display** is an important filler.  
+1. Modify the **value** of entry **FilePath to save Pictures to avoid** to the location of the file where you wish to store all pictures that you wish not to be displayed but do not wish to delete them from you picture collection. 
 
-```	<appSettings>
-		<!-- Directories where the system will look for pictures to display.
-		     Directories are semicolon separated.  Ex: value="g:\pic;m:\pic" -->
-		<add key="Initial Folders" value="C:\Pictures" />
+```
+<appSettings>
+  <!-- Directories where the system will look for pictures to display.
+       Directories are semicolon separated.  Ex: value="g:\pic;m:\pic" -->
+  <add key="Initial Folders" value="C:\Pictures" />
 
-		<!-- Depth of stack keeping the displayed pictures, meaning you may go
-		     back up to "Max picture tracker depth" of displayed pictures -->
-		<add key="Max picture tracker depth" value="1000" />
+  <!-- Depth of stack keeping the displayed pictures, meaning you may go
+       back up to "Max picture tracker depth" of displayed pictures -->
+  <add key="Max picture tracker depth" value="1000" />
 
-		<!-- These are the only extensions that the system will consider. 
-		     Extensions are semicolon separated.
-		     Extensions must start with a period (".").  -->
-		<add key="Still pictures" value=".jpg;.bmp;.gif;.png;.psd;.tif" />
-		<add key="Motion pictures" value=".mov;.avi;.mpg;.mp4;.wmv;.3gp" />
+  <!-- These are the only extensions that the system will consider. 
+       Extensions are semicolon separated.
+       Extensions must start with a period (".").  -->
+  <add key="Still pictures" value=".jpg;.bmp;.gif;.png;.psd;.tif" />
+  <add key="Motion pictures" value=".mov;.avi;.mpg;.mp4;.wmv;.3gp" />
 
-		<!-- Image stretch may be:
-		     "Fill"	-	Stretch the picture height and width independently
-		     "None"	-	Original size of height and width is maintained
-		     "Uniform"	-	Stretches the height and width uniformly until the one of the 
-		                 	directions equals the height or the width of the window
-		     "UniformToFill"	Stretches the height and width uniformly passed the
-					the first dimension reaching the window height or width
-					and until the second dimension reaches the height or
-					width of the window	-->
-		<add key="Image stretch" value="Uniform" />
+  <!-- Image stretch may be:
+       "Fill"        -  Stretch the picture height and width independently
+       "None"        -  Original size of height and width is maintained
+       "Uniform"     -  Stretches the height and width uniformly until the one of the 
+                        directions equals the height or the width of the window
+       "UniformToFill"	Stretches the height and width uniformly passed the
+                        the first dimension reaching the window height or width
+                        and until the second dimension reaches the height or
+                        width of the window                                     -->
+  <add key="Image stretch" value="Uniform" />
 
-		<!-- Time to wait between display of one picture to the next.
-		     Value may contain fraction of a second.  -->
-		<add key="Timespan between pictures [Seconds]" value="15" />
+  <!-- Time to wait between display of one picture to the next.
+       Value may contain fraction of a second.  -->
+  <add key="Timespan between pictures [Seconds]" value="15" />
 
-		<!-- The first picture to be displayed is treated differently than the rest of
-		     the pictures.  However, if you leave the value of "First picture to display"
-		     blank then the system will treat the first picture like it treats the rest
-		     of the picture, choose it randomly.  Though not having first picture may 
-		     mean that your wait for "Timespan between pictures [Seconds]" before the 
-		     first picture appears. -->
-		<add key="First picture to display" value="C:\Pictures\Ben\IMG_0840-1.JPG" />
+  <!-- The first picture to be displayed is treated differently than the rest of
+       the pictures.  However, if you leave the value of "First picture to display"
+       blank then the system will treat the first picture like it treats the rest
+       of the picture, choose it randomly.  Though not having first picture may 
+       mean that your wait for "Timespan between pictures [Seconds]" before the 
+       first picture appears. -->
+  <add key="First picture to display" value="C:\Pictures\Ben\IMG_0840-1.JPG" />
 
-		<!-- The system will start with automatic rotation of picture if the value to 
-		     "On start image rotating" is true otherwise the first picture will be
-		     frozen until you change the running status by selecting (click) on the picture or 
-		     select the forward arrow -->
-		<add key="On start image rotating" value="True" />
+  <!-- The system will start with automatic rotation of picture if the value to 
+       "On start image rotating" is true otherwise the first picture will be
+       frozen until you change the running status by selecting (click) on the picture or 
+       select the forward arrow -->
+  <add key="On start image rotating" value="True" />
 
-		<!-- I recommend not playing with this "Visual heartbeat" value.  This value given in 
-                     milliseconds determines how often the system will check for an automatic picture change.
-                     Change the default value of 400 to a larger value only if you feel that the program
-                     causes the rest of the programs in your computer act sluggish when Rotate.Pictures is running. -->
-		<add key="Visual heartbeat" value="400" />
+  <!-- I recommend not playing with this "Visual heartbeat" value.  This value given in 
+       milliseconds determines how often the system will check for an automatic picture change.
+       Change the default value of 400 to a larger value only if you feel that the program
+       causes the rest of the programs in your computer act sluggish when Rotate.Pictures is running. -->
+  <add key="Visual heartbeat" value="400" />
 
-		<!-- Fast forward in seconds when the "fast forward" button is selected during the 
-					siplay of a motion picture -->
-		<add key="Fast Forward [Seconds]" value="10" />
+  <!-- Fast forward in seconds when the "fast forward" button is selected during the 
+       display of a motion picture -->
+  <add key="Fast Forward [Seconds]" value="10" />
 
-		<!-- If key "Pictures Indices To Avoid.  Comma separated" exists then pictures to avoid will be stored here, in the value field.    -->
-		<!-- If key "FilePath to save Pictures to avoid" exists and its value is a valid file then pictures to avoid will be stored here.   -->
-		<!-- Therefore, it is possible to have one places to save the Do-not-save information, two places to save the information or none.  -->
-		<!-- "FilePath to save Pictures to avoid" may be given as a relative path to the running program or full path.                      -->
-		<add key="Pictures Indices To Avoid.  Comma separated" value=""/>
-		<add key="FilePath to save Pictures to avoid" value="Rotate.Picture.lst"/>
-	</appSettings>
+  <!-- If key "Pictures Indices To Avoid.  Comma separated" exists then pictures to avoid will be stored here, in the value field.    -->
+  <!-- If key "FilePath to save Pictures to avoid" exists and its value is a valid file then pictures to avoid will be stored here.   -->
+  <!-- Therefore, it is possible to have one places to save the Do-not-save information, two places to save the information or none.  -->
+  <!-- "FilePath to save Pictures to avoid" may be given as a relative path to the running program or full path.                      -->
+  <add key="Pictures Indices To Avoid.  Comma separated" value=""/>
+  <add key="FilePath to save Pictures to avoid" value="Rotate.Picture.lst"/>
+</appSettings>
 ```
 Listing 1
 
