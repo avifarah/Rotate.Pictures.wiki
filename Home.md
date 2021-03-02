@@ -25,7 +25,7 @@ The bottom bar also contains the full path of the picture displayed ![Figure 4](
 The red-circle-with-a-backslash-line-through-it-on-a-white-background button, the third icon from the right, in Figure 2 and in Figure 3, allows you to select a picture that you wish not to see again but would rather not delete from your collection of pictures.
 
 # Preparing for Installation
-Modify the App.config file to make the changes permanent.  App.config is divided into sections.  The sections that you are interested in, for modification are: `appSettings` and `log4net`.  Modify the **value** entries in the appSettings section as per the comments in the section.
+Modify the App.config (or Rotate.Pictures.exe.Config) file to make the changes permanent.  Modify the App.Config if you are about to compile the source code.  Modify the Rotate.Pictures.exe.Config, if you will take the executable only.  App.config (or Rotate.Pictures.exe.Config) is divided into sections.  The sections that you are interested in for modification are: `appSettings` and `log4net`.  Modify the **value** entries in the appSettings section as per the comments in the section.
 
 I recommend that you modify the **value** entry of three (3) entries:
 1. Modify the **value** entry of **Initial Folders**, enter the directory from where you wish pictures to be extracted.  The program will read this directory and all of its subdirectories.  If you have more than one root directory then separate the root directories with a semicolon.  
@@ -101,9 +101,11 @@ I recommend that you modify the **value** entry of three (3) entries:
 ```
 Listing 1
 
+Most all of the rest of the entries in the appSettings section of the configuration file in Listing 1 above, can be done from within the running program.  The changes to the next section, **log4net** (see Listing 2 below) cannot be done except in the configuration file.
+
 The second section of interest is **log4net**.  Automatically the program will generate an empty log file and in case of an error the error will be saved in that file (and it will no longer be empty).  This log file will reside in your %temp% directory.  (If you are not familiar with this, %temp%, notation then open your file browser and enter **%temp%** in the address bar to discover your %temp% directory.)  If you prefer not to record errors then erase the default entry of: `${temp}\Logs\RotatePictures\RotatePictures.%date{yyyyMMdd}.log` and set the **value** of the **log4net.Util.PatternString** file type to: `<file type="log4net.Util.PatternString" value="" />`, or else enter another file path.  (See Listing 2 below).
 
-Obviously, if there was an error, I will appreciate it if you let me know by entering and **issue** in the *Issues** section of the repository. ![Figure 5](https://github.com/avifarah/Rotate.Pictures/blob/master/images/NewIssue-2.png)
+Obviously, if there was an error, I will appreciate it if you let me know by entering an **issue** in the **Issues** section of the repository.  Please enter as many details as you can, including the content of the log file. ![Figure 5](https://github.com/avifarah/Rotate.Pictures/blob/master/images/NewIssue-2.png)
 
 ```
 <log4net>
@@ -136,9 +138,7 @@ Obviously, if there was an error, I will appreciate it if you let me know by ent
 ```
 Listing 2
 
-All the changes in the appSettings section in the configuration file, App.Config, or Rotate.Pictures.exe.Config file (see Listing 1 above), can be done from within the running program.  The changes in section log4net (see Listing 2 above) cannot be done except in the configuration file.
-
-Installation
+# Installation
 Installation itself is copy-paste installation.  After compiling in “Release” mode copy all of the contents of the bin\Release folder to where ever you wish to “install” the program.  Then for your convenience you may set a screen shortcut or a taskbar shortcut.
 
 Running the program
