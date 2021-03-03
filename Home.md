@@ -157,12 +157,6 @@ Selecting **Stretch Mode...** menu item will yield:
 ![Figure 8](https://github.com/avifarah/Rotate.Pictures/blob/master/images/StretchMode.png)
 (Figure 8)
 
-The dialog in the above figure 8 contains four choices.
-* Fill
-* None
-* Uniform
-* Uniform ToFill
-
 The picture displayed in Figure 1 is in the **Uniform** stretch mode.
 
 **Comment:**	The dialog does not have taskbar but you may drag it by selecting, holding and dragging any background area.
