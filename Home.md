@@ -160,7 +160,7 @@ Selecting the **Stretch Mode…** menu item brings up a dialog containing four c
 * Uniform ToFill
 
 **Comment:**	The dialog does not have taskbar but you may drag it by selecting, holding and dragging any background area.
-Setting this option is equivalent to selecting one of the configuration setting for the **key="Image stretch"** (see Listing 1 above):
+Setting this option is equivalent to selecting one of the configuration setting options for the **key="Image stretch"** (see Listing 1 above):
 ```
 <add key="Image stretch" value="Fill"/>
 <add key="Image stretch" value="None"/>
