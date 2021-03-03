@@ -139,29 +139,36 @@ Obviously, if there was an error, I will appreciate it if you let me know by ent
 Listing 2
 
 # Installation
-Installation itself is copy-paste installation.  After compiling in “Release” mode copy all of the contents of the bin\Release folder to where ever you wish to “install” the program.  Then for your convenience you may set a screen shortcut or a taskbar shortcut.
+Installation itself is copy-paste installation.  After compiling in “Release” mode copy all of the contents of the bin\Release folder to wherever you wish to “install” the program.  Then for your convenience you may set a screen shortcut, a taskbar shortcut or a start shortcut.
 
-Running the program
-From within the running the program you may change most of the meta data values through two menu item selection: Tools and Stretch Mode…, see Figure 5 below:
- 
-Figure 5
-The Tools menu
- 
-Figure 6
-The Tools set of menus options, control most of the options in the configuration.  We will delve into it after we look into the Stretch Mode… menu item.
-Stretch Mode… menu item
-Selecting the Stretch Mode… menu item brings up a dialog containing four choices, see Figure 7 below, where the dialog is located close to the top left corner of the screen and it is showing the Uniform stretch mode as the selection.  The picture displayed is in the Uniform stretch mode.  The four choices in the dialog are:
-	Fill
-	None
-	Uniform
-	Uniform ToFill
-Comment:	The dialog does not have taskbar but you may drag it by selecting, holding and dragging any background area.
-Setting this option is equivalent to the configuration setting of:
+# Running the program
+After you start running the program you may change most of the meta data values through two menu item selection: Tools and Stretch Mode…, see Figure 6 below:
+![Figure 6](https://github.com/avifarah/Rotate.Pictures/blob/master/images/TopMenuItems.png)
+(Figure 6)
+
+## The Tools menu
+![Figure 6](https://github.com/avifarah/Rotate.Pictures/blob/master/images/ToolsMenu.png)
+(Figure 7)
+
+The Tools set of menus options, control most of the options in the configuration.  We will delve into it after we look into the **Stretch Mode…** menu item.
+
+## **Stretch Mode…** menu item
+Selecting the **Stretch Mode…** menu item brings up a dialog containing four choices, see Figure 8 below.  The picture displayed in Figure 1 is in the **Uniform** stretch mode.  The four choices in the dialog are:
+* Fill
+* None
+* Uniform
+* Uniform ToFill
+
+**Comment:**	The dialog does not have taskbar but you may drag it by selecting, holding and dragging any background area.
+Setting this option is equivalent to selecting one of the configuration setting for the **key="Image stretch"** (see Listing 1 above):
+```
 <add key="Image stretch" value="Fill"/>
-	<add key="Image stretch" value="None"/>
-	<add key="Image stretch" value="Uniform"/>
-	<add key="Image stretch" value="Uniform ToFill"/>
-In the configuration file (see Listing 1 above).  The following picture, Figure 7, depicts the dialog box and the picture displayed in the Uniform stretch mode.
+<add key="Image stretch" value="None"/>
+<add key="Image stretch" value="Uniform"/>
+<add key="Image stretch" value="Uniform ToFill"/>
+```
+
+The following picture, Figure 8, depicts the dialog box and the picture displayed in the Uniform stretch mode.
 Uniform stretch mode means that the picture will grow/shrink in the same proportions in both horizontal and vertical directions as the window expands and shrinks.
  
 Figure 7
