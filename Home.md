@@ -153,11 +153,17 @@ After you start running the program you may change most of the meta data values 
 The Tools set of menus options, control most of the options in the configuration.  We will delve into it after we look into the **Stretch Mode…** menu item.
 
 ## **Stretch Mode…** menu item
-Selecting the **Stretch Mode…** menu item brings up a dialog containing four choices, see Figure 8 below.  The picture displayed in Figure 1 is in the **Uniform** stretch mode.  The four choices in the dialog are:
+Selecting **Stretch Mode...** menu item will yield:
+![Figure 8](https://github.com/avifarah/Rotate.Pictures/blob/master/images/StretchMode.png)
+(Figure 8)
+
+The dialog in the above figure 8 contains four choices.
 * Fill
 * None
 * Uniform
 * Uniform ToFill
+
+The picture displayed in Figure 1 is in the **Uniform** stretch mode.
 
 **Comment:**	The dialog does not have taskbar but you may drag it by selecting, holding and dragging any background area.
 Setting this option is equivalent to selecting one of the configuration setting options for the **key="Image stretch"** (see Listing 1 above):
@@ -167,19 +173,13 @@ Setting this option is equivalent to selecting one of the configuration setting 
 <add key="Image stretch" value="Uniform"/>
 <add key="Image stretch" value="Uniform ToFill"/>
 ```
-
-The following picture, Figure 8, depicts the dialog box and the picture displayed in the Uniform stretch mode.
-Uniform stretch mode means that the picture will grow/shrink in the same proportions in both horizontal and vertical directions as the window expands and shrinks.
- 
-Figure 7
-
-Setting the stretching mode to Fill, will stretch the picture differently in the horizontal and vertical directions so the picture fills the entire window, even as you stretch and contract the window.   See Figure 8 below:
- 
-Figure 8
-Setting stretch mode to None will not stretch the picture even as you stretch the window, see Figure 9:
+**Uniform** stretch mode means that the picture will grow/shrink in the same proportions in both horizontal and vertical directions as the window expands and shrinks.  Setting the stretching mode to **Fill**, will stretch the picture differently in the horizontal and vertical directions so the picture fills the entire window, even as you stretch and contract the window.   See Figure 9 below:
  
 Figure 9
-Comment: In this depiction you may see no difference between None and Uniform stretching mode.  However, changing the window size will reveal difference in the behavior of the None and Uniform stretching modes.
+Setting stretch mode to **None** will not stretch the picture even as you stretch the window, see Figure 10:
+ 
+Figure 10
+**Comment:** In this depiction you may see no difference between None and Uniform stretching mode.  However, changing the window size will reveal difference in the behavior of the None and Uniform stretching modes.
 Lastly, setting the stretching mode to Uniform ToFill will stretch the short side to fill the screen, then the original long side of the picture will be stretched, proportionally, beyond the screen boundaries.  The above picture’s short side is in the horizontal direction and so the horizontal side will stretch to fill then the horizontal length of the window and the vertical side of the picture will extend proportionally beyond the display area of the window.  The above picture when stretched in Uniform ToFill mode will display the following (see Figure 10):
  
 Figure 10
