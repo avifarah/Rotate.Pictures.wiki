@@ -160,13 +160,15 @@ Selecting **Stretch Mode...** menu item will yield:
 The picture displayed in Figure 1 is in the **Uniform** stretch mode.
 
 **Comment:**	The dialog does not have taskbar but you may drag it by selecting, holding and dragging any background area.
-Setting this option is equivalent to selecting one of the configuration setting options for the **key="Image stretch"** (see Listing 1 above):
+Setting an option in the **Stretch Mode..." dialog is equivalent to selecting one of the configuration setting options (int Listing 3) for the **key="Image stretch"** (see Listing 1 above):
 ```
 <add key="Image stretch" value="Fill"/>
 <add key="Image stretch" value="None"/>
 <add key="Image stretch" value="Uniform"/>
 <add key="Image stretch" value="Uniform ToFill"/>
 ```
+(Listing 3)
+
 **Uniform** stretch mode means that the picture will grow/shrink in the same proportions in both horizontal and vertical directions as the window expands and shrinks.  Setting the stretching mode to **Fill**, will stretch the picture differently in the horizontal and vertical directions so the picture fills the entire window, even as you stretch and contract the window.   See Figure 9 below:
  
 Figure 9
