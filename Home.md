@@ -175,37 +175,61 @@ Setting an option in the **Stretch Mode..." dialog is equivalent to selecting on
 ## Time between pictures…
 ![Figure 9](https://github.com/avifarah/Rotate.Pictures/blob/master/images/TimeBetweenPictures.png)
 Figure 9
+
 **Comment:**	The dialog does not have taskbar but you may drag it by selecting, holding and dragging any background area.
-This dialog will allow you to control the time, in seconds, between pictures.  The dialog will accept neither negative numbers nor the value of 0.
+
+This dialog will allow you to control the time, in seconds, between pictures.  The dialog will not accept numbers that are not positive.  (It will accept neither 0 nor negative numbers.)
+
 This option is equivalent to configuration option:
+```
 <add key="Timespan between pictures [Seconds]" value="15"/>
- (see Listing 1 above).  Setting the value in the configuration file to a non-number, 0 or a negative number, will not take effect and the program will reset the value to 10 seconds between pictures.
+```
+(see Listing 1 above).  Setting the value in the configuration file to a non-number, 0 or a negative number, will not take effect and the program will reset the value to 10 seconds between pictures.
 
-Pictures meta data… (See Figure 6 of the Tools menu option dropdown)
-  
-Figure 12
-Comment:	Since this menu option allows for changes in the loaded picture folder(s) this option will not be available while the program loads the picture collection information.  Therefore, in the beginning and depending on the number of pictures that you have for the program to know about, the Picture meta data… option will not b/5 available.
-Comment:	The dialog does not have taskbar but you may drag it by selecting, holding and dragging any background area.
-Picture Foler(s): 	 is equivalent to resetting the value of configuration key “Initial Folders”:
+## Pictures meta data… (See Figure 7 of the Tools menu option dropdown)
+![Figure 10](https://github.com/avifarah/Rotate.Pictures/blob/master/images/PictureMetaDataDetails.png)
+(Figure 10)
+
+**Comment:**	Since this menu option allows for changes in the loaded picture folder(s) this option will not be available while the program loads the picture collection information.  Therefore, in the beginning and depending on the number of pictures that you have for the program to know about, the **Picture meta data…** option will be greyed out.
+
+**Comment:**    While pictures are being loaded the taskbar will display the folder that is being loaded (to the right of the label **Retrieving:**) ![Figure 11](https://github.com/avifarah/Rotate.Pictures/blob/master/images/DisplayFolderLoading.jpg) (Figure 11).  The **Retrieving** label as well as the area displaying the folders being loaded will disapear once all pictures are loaded.
+
+**Comment:**	The **Picture meta data details** dialog does not have taskbar but you may drag it by selecting, holding and dragging any background area.
+
+**Picture Foler(s):** 	 is equivalent to resetting the value of configuration key “Initial Folders”:
+```
 	<add key="Initial Folders" value="M:\Pictures" />
-See Listing 1 above.  At this point the program will freeze the rotation of the pictures for a while and reload the listing of the pictures.
-First picture to display:	is equivalent to resetting the value of configuration key “First picture to display”:
-	<add key="First picture to display" value="M:\Pictures\Ben\IMG_0840-1.JPG" />
+```
 
-Still pictures extensions:	is equivalent to resetting the value of configuration key “Still pictures”
+See Listing 1 above.  At this point the program will freeze the rotation of the pictures for a while and reload the listing of the pictures.
+
+**First picture to display:**	is equivalent to resetting the value of configuration key “First picture to display”:
+```
+	<add key="First picture to display" value="M:\Pictures\Ben\IMG_0840-1.JPG" />
+```
+
+**Still pictures extensions:**	is equivalent to resetting the value of configuration key “Still pictures”
+```
 	<add key="Still pictures" value=".jpg;.bmp;.gif;.png;.psd;.tif" />
+```
 
 At the end of the line you see a button labeled “R”.  “R” will restore the value to their original value: ".jpg;.bmp;.gif;.png;.psd;.tif"
-Motion pictures extensions:	is equivalent to resetting the value of configuration key "Motion pictures":
-<add key="Motion pictures" value=".mov;.avi;.mpg;.mp4;.wmv;.3gp" />
-The “R” button at the end of the line will restore original value: ".mov;.avi;.mpg;.mp4;.wmv;.3gp"
-Comment:	When running the OK button of the Pictures meta data details dialog you will:
-	Reload all pictures in the Picture(s) folder textbox
-	Set historic picture buffer set to nil (buffer of historic pictures selection will restart)
-	Set the do-not-display picture set to nil.  If you wish to preserve these pictures as they are then you should first select the Manage no-display pictures-list… menu item and save the list to a file (see Figure 14).  Then come back to the Pictures meta data… menu selection (that will load this dialog), then choose the OK button.  Finally, when the pictures are loaded, select the Manage no-display pictures-list… and retrieve the list.
-Comment:	You should run the OK button when one of those meta data changes.  Otherwise, select the cancel button.  If the meta data did not change, but you added pictures or deleted pictures, you may still run through this dialog to capture the changes.
 
-Picture buffer depth...
+**Motion pictures extensions:**	is equivalent to resetting the value of configuration key "Motion pictures":
+```
+<add key="Motion pictures" value=".mov;.avi;.mpg;.mp4;.wmv;.3gp" />
+```
+
+The “R” button at the end of the line will restore original value: ".mov;.avi;.mpg;.mp4;.wmv;.3gp"
+
+**Comment:**	When selecting the OK button of the **Pictures meta data details** dialog you will:
+* Reload all pictures in the Picture(s) folder textbox
+* Set historic picture buffer set to nil (buffer of historic pictures selection will restart)
+* Set the do-not-display picture set to nil.  If you wish to preserve these pictures as they are then you should first select the Manage no-display pictures-list… menu item and save the list to a file (see Figure 14).  Then come back to the Pictures meta data… menu selection (that will load this dialog), then choose the OK button.  Finally, when the pictures are loaded, select the Manage no-display pictures-list… and retrieve the list.
+
+**Comment:**	You should select the OK button when one of those meta data changes.  Otherwise, select the cancel button.  If the meta data did not change, but you added pictures or deleted pictures, you may still run through the process of reloading all pictures.
+
+# Picture buffer depth...
  
 Figure 13
 Comment:	The dialog does not have taskbar but you may drag it by selecting, holding and dragging any background area.
