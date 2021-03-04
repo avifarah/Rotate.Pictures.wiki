@@ -230,36 +230,46 @@ The “R” button at the end of the line will restore original value: ".mov;.av
 **Comment:**	You should select the OK button when one of those meta data changes.  Otherwise, select the cancel button.  If the meta data did not change, but you added pictures or deleted pictures, you may still run through the process of reloading all pictures.
 
 # Picture buffer depth...
- 
-Figure 13
-Comment:	The dialog does not have taskbar but you may drag it by selecting, holding and dragging any background area.
-Is equivalent to resetting the value of configuration key “Max picture tracker depth”
-	<add key="Max picture tracker depth" value="1000" />
+![Figure 12](https://github.com/avifarah/Rotate.Pictures/blob/master/images/PictureBufferDepth.png)
+_Figure 12_
 
+Comment:	The dialog does not have taskbar, but you may drag it by selecting, holding and dragging any background area.
+
+Is equivalent to resetting the value of configuration key “Max picture tracker depth”
+```
+<add key="Max picture tracker depth" value="1000" />
+```
 Dialog will not accept a negative, 0 or non-number values.
 
-Rotate pictures on start
+## Rotate pictures on start
 Is equivalent to resetting the value of configuration key “On start image rotating”
-	<add key="On start image rotating" value="True" />
+```
+<add key="On start image rotating" value="True" />
+```
 
-Manage no-display pictures-list...
-The red-circle-with-a-backslash-line-through-it-on-a-white-background button, the third icon from the right, in Figure 2 and in Figure 3, allows you to select a picture that you wish not to see again.
-The Manage no-display pictures-list… manages that list.
+## Manage no-display pictures-list...
+The red-circle-with-a-backslash-line-through-it-on-a-white-background button, the third icon from the right, in Figure 2 and in Figure 3, allows you to select a picture that you wish not to see again.  This option will not delete the picture from your collection, the system will just skip the picture if the random picture rotation decides that its time to display this very picture.
 
-  
-Figure 14
+The **Manage no-display pictures-list…** manages that list.
+![Figure 13](https://github.com/avifarah/Rotate.Pictures/blob/master/images/NoDisplayPictures.png)
+_Figure 14_
+
 The menu option for displaying this dialog will not be available while the program reads the collection of pictures.  This is because the index to the pictures is not complete until the collection is completely read.
-The columns of the list of pictures is:
-	Garbage can icon that allows the user to remove the picture from the do-not-display-list
-	The picture itself
-	Index of picture
-	Path of picture
-If the collection changes then when the user restarts the program, then the index assigned to the pictures will change.  As such, the user could save the collection of paths and retrieve them.  The process of retrieving the pictures will look for the appropriate indices.
-Selecting the garbage can to the left of the picture will remove the picture from the do-not-display list.  The program will display the path in the Add Picture-File-Path to NoDisplay textbox and allow the user to add that picture back to the do-not-display list (using the Add to NoDisplay button).  Obviously, the user may add picture to the collection of do-not-display list by adding the path to the Add Picture-File-Path to NoDisplay textbox and selecting the Add to NoDisplay button.
-Setting the Repository File path and selecting the Save button will save the collection of items not to be displayed any longer.  The Retrieve button will restore those do-not-display items to the do-not-display collection.
-The Clear button will clear the do-not-display selection.
 
-The code
+The columns of the list of pictures is (see Figure 14 above):
+* Garbage-can icon that allows the user to remove the picture from the do-not-display-list
+* Icon size display of the picture itself
+* Index of picture.  This is an internal index that will change if you add or subtract pictures from your collection.
+* File path of picture
+
+If the collection changes then when the user restarts the program, then the index assigned to the pictures will change.  As such, the user could save the collection of paths and retrieve them.  The process of retrieving the pictures generates appropriate indices.
+
+Selecting the garbage-can to the left of the picture will remove the picture from the do-not-display list.  The program will display the path in the **Add Picture-File-Path to NoDisplay** textbox, bellow the collection.  The **Add to NoDisplay** button will allow you to reverse the deletion action.  Obviously, the user may add pictures to the collection of do-not-display list by adding the path to the **Add Picture-File-Path to NoDisplay** textbox and selecting the **Add to NoDisplay** button.
+
+Setting the **Repository File path** and selecting the **Save** button will save the collection of items not to be displayed any longer to the file path specified.  The **Retrieve** button will restore those do-not-display items to the do-not-display collection.
+The **Clear** button will clear the do-not-display selection.
+
+# The code
 The solution is a relatively simple MVVM project, resulting in an executable that is less than a 1 MB. 
 Model
  
