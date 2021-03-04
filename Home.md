@@ -7,7 +7,7 @@ The purpose of this solution is to retrieve files in directories and subdirector
 Description of the interface
 
 ![Figure 1](https://github.com/avifarah/Rotate.Pictures/blob/master/images/ApplicationExample.png)
-(Figure 1)
+_Figure 1_
 
 # The display is composed of
 * Menu, see top left
@@ -16,11 +16,11 @@ Description of the interface
 
 The Menu items allow you to change all the factors provided in the configuration file.
 
-The picture is “clickable”, mouse selection of the picture toggles the rotate / hold-still mode of picture rotation, alternatively the keyboard space bar will toggle between rotate / hold-still.  The rotation mode is accompanied with an indicator represented as a traffic-light circle kind of indicator, in the bottom "status" bar.  Green for rotating automatically mode, Red for holding-still.  The green/red traffic-light indicator is “clickable” as well and has the same effect as clicking on the picture itself or pressing the space bar on the keyboard.  ![Figure 2](https://github.com/avifarah/Rotate.Pictures/blob/master/images/RotatingMode.png) (Figure 2) for rotating mode, and ![Figure 3](https://github.com/avifarah/Rotate.Pictures/blob/master/images/StillMode.png) (Figure 3) for still mode.
+The picture is “clickable”, mouse selection of the picture toggles the rotate / hold-still mode of picture rotation, alternatively the keyboard space bar will toggle between rotate / hold-still.  The rotation mode is accompanied with an indicator represented as a traffic-light circle kind of indicator, in the bottom "status" bar.  Green for rotating automatically mode, Red for holding-still.  The green/red traffic-light indicator is “clickable” as well and has the same effect as clicking on the picture itself or pressing the space bar on the keyboard.  ![Figure 2](https://github.com/avifarah/Rotate.Pictures/blob/master/images/RotatingMode.png) _Figure 2_ for rotating mode, and ![Figure 3](https://github.com/avifarah/Rotate.Pictures/blob/master/images/StillMode.png) _Figure 3_ for still mode.
 
 The bottom bar allows you to move back and forth through the pictures.  Forward in a random selection and backwards in the order the pictures were displayed, by selecting the left arrow, at the bottom left of the screen, to navigate backwards through the picture selections; or the right arrow, at the bottom right of the screen, to move forward with the next random selection (See Figure 1).  Alternatively use the keyboard left/right navigation keys.
 
-The bottom bar also contains the full path of the picture displayed ![Figure 4](https://github.com/avifarah/Rotate.Pictures/blob/master/images/PicturePath.png) (Figure 4).  This path can be selected, using the mouse and copied with the keyboard combination of <Ctrl>+<c>.
+The bottom bar also contains the full path of the picture displayed ![Figure 4](https://github.com/avifarah/Rotate.Pictures/blob/master/images/PicturePath.png) _Figure 4_.  This path can be selected, using the mouse and copied with the keyboard combination of <Ctrl>+<c>.
 
 The red-circle-with-a-backslash-line-through-it-on-a-white-background button, the third icon from the right, in Figure 2 and in Figure 3, allows you to select a picture that you wish not to see again but would rather not delete from your collection of pictures.
 
@@ -99,13 +99,13 @@ I recommend that you modify the **value** entry of three (3) entries:
   <add key="FilePath to save Pictures to avoid" value="Rotate.Picture.lst"/>
 </appSettings>
 ```
-Listing 1
+_Listing 1_
 
 Most all of the rest of the entries in the appSettings section of the configuration file in Listing 1 above, can be done from within the running program.  The changes to the next section, **log4net** (see Listing 2 below) cannot be done except in the configuration file.
 
 The second section of interest is **log4net** instructs the program to automatically generate an empty log file and in case of an error the error will be saved in that file (and it will no longer be empty).  This log file will reside in your %temp% directory.  (If you are not familiar with this, %temp%, notation then open your file browser and enter **%temp%** in the address bar to discover your %temp% directory.)  If you prefer not to record errors then erase the default entry of: `${temp}\Logs\RotatePictures\RotatePictures.%date{yyyyMMdd}.log` and set the **value** of the **log4net.Util.PatternString** file type to: `<file type="log4net.Util.PatternString" value="" />`, or else enter another file path.  (See Listing 2 below).
 
-Obviously, if there was an error, I will appreciate it if you let me know by entering an **issue** in the **Issues** section of the repository.  Please enter as many details as you can, including the content of the log file. ![Figure 5](https://github.com/avifarah/Rotate.Pictures/blob/master/images/NewIssue-2.png)(Figure 5)
+Obviously, if there was an error, I will appreciate it if you let me know by entering an **issue** in the **Issues** section of the repository.  Please enter as many details as you can, including the content of the log file. ![Figure 5](https://github.com/avifarah/Rotate.Pictures/blob/master/images/NewIssue-2.png) _Figure 5_
 
 ```
 <log4net>
@@ -136,7 +136,7 @@ Obviously, if there was an error, I will appreciate it if you let me know by ent
   </root>
 </log4net>
 ```
-Listing 2
+_Listing 2_
 
 # Installation
 Installation itself is copy-paste installation.  After compiling in “Release” mode copy all of the contents of the bin\Release folder to wherever you wish to “install” the program.  Then for your convenience you may set a screen shortcut, a taskbar shortcut or a start shortcut.
@@ -144,18 +144,18 @@ Installation itself is copy-paste installation.  After compiling in “Release�
 # Running the program
 After you start running the program you may change most of the meta data values through two menu item selection: Tools and Stretch Mode…, see Figure 6 below:
 ![Figure 6](https://github.com/avifarah/Rotate.Pictures/blob/master/images/TopMenuItems.png)
-(Figure 6)
+_Figure 6_
 
 ## The Tools menu
-![Figure 6](https://github.com/avifarah/Rotate.Pictures/blob/master/images/ToolsMenu.png)
-(Figure 7)
+![Figure 7](https://github.com/avifarah/Rotate.Pictures/blob/master/images/ToolsMenu.png)
+_Figure 7_
 
 The Tools set of menus options, control most of the options in the configuration.  We will delve into it after we look into the **Stretch Mode…** menu item.
 
 ## **Stretch Mode…** menu item
 Selecting **Stretch Mode...** menu item will yield:
 ![Figure 8](https://github.com/avifarah/Rotate.Pictures/blob/master/images/StretchMode.png)
-(Figure 8)
+_Figure 8_
 
 The picture displayed in Figure 1 is in the **Uniform** stretch mode.
 
@@ -174,7 +174,7 @@ Setting an option in the **Stretch Mode..." dialog is equivalent to selecting on
 # The Tools menu dropdown (see Figure 7 above)
 ## Time between pictures…
 ![Figure 9](https://github.com/avifarah/Rotate.Pictures/blob/master/images/TimeBetweenPictures.png)
-Figure 9
+_Figure 9_
 
 **Comment:**	The dialog does not have taskbar but you may drag it by selecting, holding and dragging any background area.
 
@@ -188,11 +188,11 @@ This option is equivalent to configuration option:
 
 ## Pictures meta data… (See Figure 7 of the Tools menu option dropdown)
 ![Figure 10](https://github.com/avifarah/Rotate.Pictures/blob/master/images/PictureMetaDataDetails.png)
-(Figure 10)
+_Figure 10_
 
 **Comment:**	Since this menu option allows for changes in the loaded picture folder(s) this option will not be available while the program loads the picture collection information.  Therefore, in the beginning and depending on the number of pictures that you have for the program to know about, the **Picture meta data…** option will be greyed out.
 
-**Comment:**    While pictures are being loaded the taskbar will display the folder that is being loaded (to the right of the label **Retrieving:**) ![Figure 11](https://github.com/avifarah/Rotate.Pictures/blob/master/images/DisplayFolderLoading.jpg) (Figure 11).  The **Retrieving** label as well as the area displaying the folders being loaded will disapear once all pictures are loaded.
+**Comment:**    While pictures are being loaded the taskbar will display the folder that is being loaded (to the right of the label **Retrieving:**) ![Figure 11](https://github.com/avifarah/Rotate.Pictures/blob/master/images/DisplayFolderLoading.jpg) _Figure 11_.  The **Retrieving** label as well as the area displaying the folders being loaded will disapear once all pictures are loaded.
 
 **Comment:**	The **Picture meta data details** dialog does not have taskbar but you may drag it by selecting, holding and dragging any background area.
 
