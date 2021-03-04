@@ -169,22 +169,13 @@ Setting an option in the **Stretch Mode..." dialog is equivalent to selecting on
 ```
 (Listing 3)
 
-**Uniform** stretch mode means that the picture will grow/shrink in the same proportions in both horizontal and vertical directions as the window expands and shrinks.  Setting the stretching mode to **Fill**, will stretch the picture differently in the horizontal and vertical directions so the picture fills the entire window, even as you stretch and contract the window.   See Figure 9 below:
- 
-Figure 9
-Setting stretch mode to **None** will not stretch the picture even as you stretch the window, see Figure 10:
- 
-Figure 10
-**Comment:** In this depiction you may see no difference between None and Uniform stretching mode.  However, changing the window size will reveal difference in the behavior of the None and Uniform stretching modes.
-Lastly, setting the stretching mode to Uniform ToFill will stretch the short side to fill the screen, then the original long side of the picture will be stretched, proportionally, beyond the screen boundaries.  The above picture’s short side is in the horizontal direction and so the horizontal side will stretch to fill then the horizontal length of the window and the vertical side of the picture will extend proportionally beyond the display area of the window.  The above picture when stretched in Uniform ToFill mode will display the following (see Figure 10):
- 
-Figure 10
+**Uniform** stretch mode means that the picture will grow/shrink in the same proportions in both horizontal and vertical directions as the window expands and shrinks.  Setting the stretching mode to **Fill**, will stretch the picture differently in the horizontal and vertical directions so the picture fills the entire window, even as you stretch and contract the window.  Setting stretch mode to **None** will not stretch the picture even as you stretch the window.  Lastly, setting the stretching mode to **Uniform ToFill** will stretch the short side, of the picture, to fill the screen, then the original long side of the picture will be stretched, proportionally, beyond the screen boundaries.  **Uniform ToFill** stretching mode is, in a sense, oppostite to the **Uniform** stretching mode.  The **Uniform** stretching mode will stretch the picture up to the point that either the horizontal or vertical lengths are filled and the other axis may or may not fill, but the entire picture is displayed in the window.  On the other hand **Uniform ToFill** will stretch the picture of the **Uniform** depiction proportionally until the side that is too short is now filling the window, forcing the other axis to be stretched beyond the boundaries of the window.
 
-The Tools menu dropdown (see above Figure 6)
-Time between pictures…
- 
-Figure 11
-Comment:	The dialog does not have taskbar but you may drag it by selecting, holding and dragging any background area.
+# The Tools menu dropdown (see Figure 7 above)
+## Time between pictures…
+![Figure 9](https://github.com/avifarah/Rotate.Pictures/blob/master/images/TimeBetweenPictures.png)
+Figure 9
+**Comment:**	The dialog does not have taskbar but you may drag it by selecting, holding and dragging any background area.
 This dialog will allow you to control the time, in seconds, between pictures.  The dialog will accept neither negative numbers nor the value of 0.
 This option is equivalent to configuration option:
 <add key="Timespan between pictures [Seconds]" value="15"/>
