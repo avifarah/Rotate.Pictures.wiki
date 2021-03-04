@@ -198,19 +198,19 @@ This option is equivalent to configuration option:
 
 **Picture Foler(s):** 	 is equivalent to resetting the value of configuration key “Initial Folders”:
 ```
-	<add key="Initial Folders" value="M:\Pictures" />
+<add key="Initial Folders" value="M:\Pictures" />
 ```
 
 See Listing 1 above.  At this point the program will freeze the rotation of the pictures for a while and reload the listing of the pictures.
 
 **First picture to display:**	is equivalent to resetting the value of configuration key “First picture to display”:
 ```
-	<add key="First picture to display" value="M:\Pictures\Ben\IMG_0840-1.JPG" />
+<add key="First picture to display" value="M:\Pictures\Ben\IMG_0840-1.JPG" />
 ```
 
 **Still pictures extensions:**	is equivalent to resetting the value of configuration key “Still pictures”
 ```
-	<add key="Still pictures" value=".jpg;.bmp;.gif;.png;.psd;.tif" />
+<add key="Still pictures" value=".jpg;.bmp;.gif;.png;.psd;.tif" />
 ```
 
 At the end of the line you see a button labeled “R”.  “R” will restore the value to their original value: ".jpg;.bmp;.gif;.png;.psd;.tif"
