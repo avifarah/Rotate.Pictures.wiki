@@ -25,9 +25,11 @@ The bottom bar allows you to move back and forth through the pictures.  You may 
 
 The bottom bar, to the right of the left arrow control, contains the full path of the picture displayed ![Figure 4](https://github.com/avifarah/Rotate.Pictures/blob/master/images/PicturePath.png) _Figure 4_.  This path can be selected and copied, though not modified, nor will you be able to enter a path of a valid picture to be displayed.  (I felt that allowing you to enter a path to be displayed is veering off the purpose of the program.)
 
-While the program loads pictures you will see the directory path of the currently loading directory after a label, Retreiving. ![Figure 5](https://github.com/avifarah/Rotate.Pictures/blob/master/images/DisplayFolderLoading.jpg) _Figure 5.  Display Folder Loading._
+While the program loads pictures you will see the directory path of the currently loading directory after a label: "Retreiving". ![Figure 5](https://github.com/avifarah/Rotate.Pictures/blob/master/images/DisplayFolderLoading.jpg) _Figure 5.  Display Folder Loading._  This area including the "Retieving" label and the area holding the directory path being loaded will disapear after all pictures are loaded.
 
-The red-circle-with-a-backslash-line-through-it-on-a-white-background button, the third icon from the right, in Figure 2 and in Figure 3, allows you to select a picture that you wish not to see again but would rather not delete from your collection of pictures.
+Next on the bottom bar is a progress bar that displays the time progress to moving on to the next picture.  The progress bar will disapear if the mode for rotation is set to stand-still.
+
+The red-circle-with-a-backslash-line-through-it-on-a-white-background button, to the right of the progress bar and the third icon from the right, in Figure 2 and in Figure 3, allows you to select the current picture not to be displayed in the rotation any longer.  This action will not physically delete the picture from the disk, it will only avoid displaying it.
 
 # Preparing for Installation
 Modify the App.config (or Rotate.Pictures.exe.Config) file to make the changes permanent.  Modify the App.Config if you are about to compile the source code.  Modify the Rotate.Pictures.exe.Config, if you will take the executable only.  App.config (or Rotate.Pictures.exe.Config) is divided into sections.  The sections that you are interested in for modification are: `appSettings` and `log4net`.  Modify the **value** entries in the appSettings section as per the comments in the section.
