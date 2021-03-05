@@ -23,7 +23,9 @@ The picture is “clickable”, mouse selection of the picture toggles the rotat
 The bottom bar allows you to move back and forth through the pictures.  You may move forward, without waiting for the internal timer to rotate the pictures forward, in a random selection by pressing on the right keyboard arrow or select the right arrow control, at the bottom right of the display. 
  You may move backwards in the order the pictures were displayed, by pressing on the left arrow key on the keyboard or by selecting the left arrow, at the bottom left of the screen.
 
-The bottom bar, to the right of the left arrow control, contains the full path of the picture displayed ![Figure 4](https://github.com/avifarah/Rotate.Pictures/blob/master/images/PicturePath.png) _Figure 4_.  This path can be selected and copied, though not modified, nor will you be able to enter a path of a valid picture to be displayed.
+The bottom bar, to the right of the left arrow control, contains the full path of the picture displayed ![Figure 4](https://github.com/avifarah/Rotate.Pictures/blob/master/images/PicturePath.png) _Figure 4_.  This path can be selected and copied, though not modified, nor will you be able to enter a path of a valid picture to be displayed.  (I felt that allowing you to enter a path to be displayed is veering off the purpose of the program.)
+
+While the program loads pictures you will see the directory path of the currently loading directory after a label, Retreiving. ![Figure 5](https://github.com/avifarah/Rotate.Pictures/blob/master/images/DisplayFolderLoading.jpg) _Figure 5.  Display Folder Loading._
 
 The red-circle-with-a-backslash-line-through-it-on-a-white-background button, the third icon from the right, in Figure 2 and in Figure 3, allows you to select a picture that you wish not to see again but would rather not delete from your collection of pictures.
 
