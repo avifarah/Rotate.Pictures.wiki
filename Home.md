@@ -181,7 +181,7 @@ _Listing 3_
 # The Tools menu dropdown
 ## Time between pictures…
 ![Figure 10](https://github.com/avifarah/Rotate.Pictures/blob/master/images/TimeBetweenPictures.png)
-_Figure 10 Tie between pictures_
+_Figure 10 Time between pictures_
 
 See Figure 8 above for the Tools menu.
 
