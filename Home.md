@@ -4,8 +4,9 @@
 #### Original writeup in [https://www.codeproject.com/Articles/1204207/Rotating-Picture-Display](https://www.codeproject.com/Articles/1204207/Rotating-Picture-Display)
 
 # Introduction
-The purpose of this solution is to retrieve files in directories and subdirectories that you provide and display them, continuously, in a random order.
-Description of the interface
+The purpose of this solution is to display pictures in a random fashion, similar to some picture display apparatuses appearing mostly around the chrismas holidays.  For this purpose the system will retrieve files in directories and subdirectories that you provide and display all the pictures in them, continuously, in a random order.
+
+## Description of the interface
 
 ![Figure 1](https://github.com/avifarah/Rotate.Pictures/blob/master/images/ApplicationExample.png)
 _Figure 1.  A snapshot of the program_
@@ -22,7 +23,7 @@ The picture is “clickable”, mouse selection of the picture toggles the rotat
 The bottom bar allows you to move back and forth through the pictures.  You may move forward, without waiting for the internal timer to rotate the pictures forward, in a random selection by pressing on the right keyboard arrow or select the right arrow control, at the bottom right of the display. 
  You may move backwards in the order the pictures were displayed, by pressing on the left arrow key on the keyboard or by selecting the left arrow, at the bottom left of the screen.
 
-The bottom bar, to the right of the left arrow control, contains the full path of the picture displayed ![Figure 4](https://github.com/avifarah/Rotate.Pictures/blob/master/images/PicturePath.png) _Figure 4_.  This path can be selected and copied.
+The bottom bar, to the right of the left arrow control, contains the full path of the picture displayed ![Figure 4](https://github.com/avifarah/Rotate.Pictures/blob/master/images/PicturePath.png) _Figure 4_.  This path can be selected and copied, though not modified, nor will you be able to enter a path of a valid picture to be displayed.
 
 The red-circle-with-a-backslash-line-through-it-on-a-white-background button, the third icon from the right, in Figure 2 and in Figure 3, allows you to select a picture that you wish not to see again but would rather not delete from your collection of pictures.
 
