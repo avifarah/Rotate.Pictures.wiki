@@ -29,7 +29,7 @@ While the program loads pictures you will see the directory path of the currentl
 
 Next on the bottom bar is a progress bar that displays the time progress to moving on to the next picture.  The progress bar will disapear if the mode for rotation is set to stand-still.
 
-The red-circle-with-a-backslash-line-through-it-on-a-white-background button, to the right of the progress bar and the third icon from the right, in Figure 2 and in Figure 3, allows you to select the current picture not to be displayed in the rotation any longer.  This action will not physically delete the picture from the disk, it will only avoid displaying it.
+The red-circle-with-a-backslash-line-through-it-on-a-white-background button, to the right of the progress bar and the third icon left from the right arrow control, in Figure 2 and in Figure 3, allows you to select the current picture not to be displayed in the rotation any longer.  This action will not physically delete the picture from the disk, it will only avoid displaying it.
 
 # Preparing for Installation
 Modify the App.config (or Rotate.Pictures.exe.Config) file to make the changes permanent.  Modify the App.Config if you are about to compile the source code.  Modify the Rotate.Pictures.exe.Config, if you will take the executable only.  App.config (or Rotate.Pictures.exe.Config) is divided into sections.  The sections that you are interested in for modification are: `appSettings` and `log4net`.  Modify the **value** entries in the appSettings section as per the comments in the section.
@@ -112,7 +112,7 @@ Most all of the rest of the entries in the appSettings section of the configurat
 
 The second section of interest is **log4net** instructs the program to automatically generate an empty log file and in case of an error the error will be saved in that file (and it will no longer be empty).  This log file will reside in your %temp% directory.  (If you are not familiar with this, %temp%, notation then open your file browser and enter **%temp%** in the address bar to discover your %temp% directory.)  If you prefer not to record errors then erase the default entry of: `${temp}\Logs\RotatePictures\RotatePictures.%date{yyyyMMdd}.log` and set the **value** of the **log4net.Util.PatternString** file type to: `<file type="log4net.Util.PatternString" value="" />`, or else enter another file path.  (See Listing 2 below).
 
-Obviously, if there was an error, I will appreciate it if you let me know by entering an **issue** in the **Issues** section of the repository.  Please enter as many details as you can, including the content of the log file. ![Figure 5](https://github.com/avifarah/Rotate.Pictures/blob/master/images/NewIssue-2.png) _Figure 5_
+Obviously, if there was an error, I will appreciate it if you let me know by entering an **issue** in the **Issues** section of the repository.  Please enter as many details as you can, including the content of the log file. ![Figure 6](https://github.com/avifarah/Rotate.Pictures/blob/master/images/NewIssue-2.png) _Figure 6_
 
 ```
 <log4net>
@@ -149,20 +149,20 @@ _Listing 2_
 Installation itself is copy-paste installation.  After compiling in “Release” mode copy all of the contents of the bin\Release folder to wherever you wish to “install” the program.  Then for your convenience you may set a screen shortcut, a taskbar shortcut or a start shortcut.
 
 # Running the program
-After you start running the program you may change most of the meta data values through two menu item selection: Tools and Stretch Mode…, see Figure 6 below:
-![Figure 6](https://github.com/avifarah/Rotate.Pictures/blob/master/images/TopMenuItems.png)
-_Figure 6_
+After you start running the program you may change most of the meta data values through two menu item selection: Tools and Stretch Mode…, see Figure 7
+![Figure 7](https://github.com/avifarah/Rotate.Pictures/blob/master/images/TopMenuItems.png)
+_Figure 7 Top menu_
 
 ## The Tools menu
-![Figure 7](https://github.com/avifarah/Rotate.Pictures/blob/master/images/ToolsMenu.png)
-_Figure 7_
+![Figure 8](https://github.com/avifarah/Rotate.Pictures/blob/master/images/ToolsMenu.png)
+_Figure 8 Tools menu_
 
 The Tools set of menus options, control most of the options in the configuration.  We will delve into it after we look into the **Stretch Mode…** menu item.
 
 ## **Stretch Mode…** menu item
 Selecting **Stretch Mode...** menu item will yield:
-![Figure 8](https://github.com/avifarah/Rotate.Pictures/blob/master/images/StretchMode.png)
-_Figure 8_
+![Figure 9](https://github.com/avifarah/Rotate.Pictures/blob/master/images/StretchMode.png)
+_Figure 9_
 
 The picture displayed in Figure 1 is in the **Uniform** stretch mode.
 
@@ -178,10 +178,12 @@ _Listing 3_
 
 **Uniform** stretch mode means that the picture will grow/shrink in the same proportions in both horizontal and vertical directions as the window expands and shrinks.  Setting the stretching mode to **Fill**, will stretch the picture differently in the horizontal and vertical directions so the picture fills the entire window, even as you stretch and contract the window.  Setting stretch mode to **None** will not stretch the picture even as you stretch the window.  Lastly, setting the stretching mode to **Uniform ToFill** will stretch the short side, of the picture, to fill the screen, then the original long side of the picture will be stretched, proportionally, beyond the screen boundaries.  **Uniform ToFill** stretching mode is, in a sense, oppostite to the **Uniform** stretching mode.  The **Uniform** stretching mode will stretch the picture up to the point that either the horizontal or vertical lengths are filled and the other axis may or may not fill, but the entire picture is displayed in the window.  On the other hand **Uniform ToFill** will stretch the picture of the **Uniform** depiction proportionally until the side that is too short is now filling the window, forcing the other axis to be stretched beyond the boundaries of the window.
 
-# The Tools menu dropdown (see Figure 7 above)
+# The Tools menu dropdown
 ## Time between pictures…
-![Figure 9](https://github.com/avifarah/Rotate.Pictures/blob/master/images/TimeBetweenPictures.png)
-_Figure 9_
+![Figure 10](https://github.com/avifarah/Rotate.Pictures/blob/master/images/TimeBetweenPictures.png)
+_Figure 10 Tie between pictures_
+
+See Figure 8 above for the Tools menu.
 
 **Comment:**	The dialog does not have taskbar but you may drag it by selecting, holding and dragging any background area.
 
@@ -193,13 +195,15 @@ This option is equivalent to configuration option:
 ```
 (see Listing 1 above).  Setting the value in the configuration file to a non-number, 0 or a negative number, will not take effect and the program will reset the value to 10 seconds between pictures.
 
-## Pictures meta data… (See Figure 7 of the Tools menu option dropdown)
-![Figure 10](https://github.com/avifarah/Rotate.Pictures/blob/master/images/PictureMetaDataDetails.png)
-_Figure 10_
+## Pictures meta data…
+![Figure 11](https://github.com/avifarah/Rotate.Pictures/blob/master/images/PictureMetaDataDetails.png)
+_Figure 11 Picture meta data details_
+
+See Figure 8 of the Tools menu option dropdown.
 
 **Comment:**	Since this menu option allows for changes in the loaded picture folder(s) this option will not be available while the program loads the picture collection information.  Therefore, in the beginning and depending on the number of pictures that you have for the program to know about, the **Picture meta data…** option will be greyed out.
 
-**Comment:**    While pictures are being loaded the taskbar will display the folder that is being loaded (to the right of the label **Retrieving:**) ![Figure 11](https://github.com/avifarah/Rotate.Pictures/blob/master/images/DisplayFolderLoading.jpg) _Figure 11_.  The **Retrieving** label as well as the area displaying the folders being loaded will disapear once all pictures are loaded.
+**Comment:**    While pictures are being loaded the taskbar will display the folder that is being loaded (to the right of the label **Retrieving:**) ![Figure 12](https://github.com/avifarah/Rotate.Pictures/blob/master/images/DisplayFolderLoading.jpg) _Figure 12 Display folder loading_.  The **Retrieving** label as well as the area displaying the folders being loaded will disapear once all pictures are loaded.
 
 **Comment:**	The **Picture meta data details** dialog does not have taskbar but you may drag it by selecting, holding and dragging any background area.
 
@@ -237,8 +241,8 @@ The “R” button at the end of the line will restore original value: ".mov;.av
 **Comment:**	You should select the OK button when one of those meta data changes.  Otherwise, select the cancel button.  If the meta data did not change, but you added pictures or deleted pictures, you may still run through the process of reloading all pictures.
 
 # Picture buffer depth...
-![Figure 12](https://github.com/avifarah/Rotate.Pictures/blob/master/images/PictureBufferDepth.png)
-_Figure 12_
+![Figure 13](https://github.com/avifarah/Rotate.Pictures/blob/master/images/PictureBufferDepth.png)
+_Figure 13 Picture buffer depth_
 
 Comment:	The dialog does not have taskbar, but you may drag it by selecting, holding and dragging any background area.
 
@@ -255,10 +259,10 @@ Is equivalent to resetting the value of configuration key “On start image rota
 ```
 
 ## Manage no-display pictures-list...
-The red-circle-with-a-backslash-line-through-it-on-a-white-background button, the third icon from the right, in Figure 2 and in Figure 3, allows you to select a picture that you wish not to see again.  This option will not delete the picture from your collection, the system will just skip the picture if the random picture rotation decides that its time to display this very picture.
+The red-circle-with-a-backslash-line-through-it-on-a-white-background button, the third icon from the right, in Figure 2 ![Figure 2](https://github.com/avifarah/Rotate.Pictures/blob/master/images/RotatingMode.png), allows you to select a picture that you wish not to see again.  This option will not delete the picture from your collection, the system will just skip the picture if the random picture rotation decides that its time to display this very picture.
 
 The **Manage no-display pictures-list…** manages that list.
-![Figure 13](https://github.com/avifarah/Rotate.Pictures/blob/master/images/NoDisplayPictures.png)
+![Figure 14](https://github.com/avifarah/Rotate.Pictures/blob/master/images/NoDisplayPictures.png)
 _Figure 14_
 
 The menu option for displaying this dialog will not be available while the program reads the collection of pictures.  This is because the index to the pictures is not complete until the collection is completely read.
