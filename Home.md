@@ -1,20 +1,21 @@
 # **Rotating picture display**
 ## Your pictures that reside on your computer disk and network disks
 ### Source code location: [https://github.com/avifarah/Rotate.Pictures](https://github.com/avifarah/Rotate.Pictures)
+#### Original writeup in [https://www.codeproject.com/Articles/1204207/Rotating-Picture-Display](https://www.codeproject.com/Articles/1204207/Rotating-Picture-Display)
 
 # Introduction
 The purpose of this solution is to retrieve files in directories and subdirectories that you provide and display them, continuously, in a random order.
 Description of the interface
 
 ![Figure 1](https://github.com/avifarah/Rotate.Pictures/blob/master/images/ApplicationExample.png)
-_Figure 1_
+_Figure 1.  A snapshot of the program_
 
 # The display is composed of
-* Menu, see top left
-* Picture, the majority of the display
-* Bottom bar appearing mostly in yellow background, contains both information and allows actions on the picture rotation set itself
+* Menu, see top left of Figure 1
+* Picture, occupying the majority of the display real estate
+* Bottom bar, aka status bar, appearing mostly in yellow background, containing both information and actions controls
 
-The Menu items allow you to change all the factors provided in the configuration file.
+The Menu items allow you to change most the factors provided in the configuration file.
 
 The picture is “clickable”, mouse selection of the picture toggles the rotate / hold-still mode of picture rotation, alternatively the keyboard space bar will toggle between rotate / hold-still.  The rotation mode is accompanied with an indicator represented as a traffic-light circle kind of indicator, in the bottom "status" bar.  Green for rotating automatically mode, Red for holding-still.  The green/red traffic-light indicator is “clickable” as well and has the same effect as clicking on the picture itself or pressing the space bar on the keyboard.  ![Figure 2](https://github.com/avifarah/Rotate.Pictures/blob/master/images/RotatingMode.png) _Figure 2_ for rotating mode, and ![Figure 3](https://github.com/avifarah/Rotate.Pictures/blob/master/images/StillMode.png) _Figure 3_ for still mode.
 
