@@ -9,7 +9,7 @@ The purpose of this solution is to display pictures in a random fashion, similar
 ## Description of the interface
 
 ![Figure 2](https://github.com/avifarah/Rotate.Pictures/blob/master/images/ApplicationExample.png)
-_Figure 2.  A snapshot of the program_
+[_Figure 2.  A snapshot of the program_]
 
 # The display is composed of
 * Menu, see top left of Figure 2 (menu has **Tools** and **Stretch mode...**)
@@ -29,7 +29,7 @@ While the program loads pictures you will see the directory path of the currentl
 
 Next on the bottom bar is a progress bar that displays the time progress to moving on to the next picture.  The progress bar will disapear if the mode for rotation is set to stand-still.
 
-The red-circle-with-a-backslash-line-through-it-on-a-white-background button, to the right of the progress bar and the third icon left from the right arrow control, in Figure 3 and in Figure 4, allows you to select the current picture not to be displayed in the rotation any longer.  This action will not physically delete the picture from the disk, it will only avoid displaying it.
+The red-circle-with-a-backslash-line-through-it-on-a-white-background button, to the right of the progress bar and the third icon left from the right arrow control, in _Figure 3_ and in _Figure 4_, allows you to select the current picture not to be displayedany longer.  This action will not physically delete the picture from the disk, it will only avoid displaying it.
 
 # Preparing for Installation
 Modify the App.config (or Rotate.Pictures.exe.Config) file to make the changes prior to running the application.  Modify the App.Config if you are about to compile the source code or modify the Rotate.Pictures.exe.Config, if you will copy the executable only.  App.config (or Rotate.Pictures.exe.Config) is divided into sections.  The sections that you are interested in for modification are: `appSettings` and `log4net`.  Modify the **value** entries in the appSettings section as per the comments in the section.
