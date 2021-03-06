@@ -23,9 +23,9 @@ The picture is “clickable”, meaning, mouse selection of the picture toggles 
 The bottom bar allows you to move back and forth through the pictures.  You may move forward, in a random selection, without waiting for the internal timer to rotate the pictures forward, by selecting on the right keyboard arrow or select the right arrow control, at the bottom right of the display. 
  You may move backwards, through the history of pictures displayed, by pressing on the left arrow key of the keyboard or by selecting the left arrow control, at the bottom left of the screen.
 
-The bottom bar, to the right of the left arrow control, contains the full path of the picture displayed ![Figure 5](https://github.com/avifarah/Rotate.Pictures/blob/master/images/PicturePath.png) _Figure 5_.  This path can be selected and copied, though not modified, nor will you be able to enter a path of a valid picture to be displayed.
+The bottom bar, to the right of the left arrow control, contains the full path of the picture displayed ![Figure 5](https://github.com/avifarah/Rotate.Pictures/blob/master/images/PicturePath.png) [_Figure 5_].  This path can be selected and copied, though not modified, nor will you be able to enter a path of a valid picture to be displayed.
 
-While the program loads pictures you will see the directory path of the currently loading directory after a label: "Retreiving". ![Figure 6](https://github.com/avifarah/Rotate.Pictures/blob/master/images/DisplayFolderLoading.jpg) [_Figure 6.  Display Folder Loading._]  This area including the "Retieving" label and the area holding the directory path being loaded will disapear after all pictures are loaded.
+While the program loads pictures you will see the directory path of the currently loading directory after a label: "Retreiving". ![Figure 6](https://github.com/avifarah/Rotate.Pictures/blob/master/images/DisplayFolderLoading.jpg) [_Figure 6_].  This area including the "Retieving" label and the area holding the directory-path-being-loaded will disapear after all pictures are loaded.
 
 Next on the bottom bar is a progress bar that displays the time progress to moving on to the next picture.  The progress bar will disapear if the mode for rotation is set to stand-still.
 
