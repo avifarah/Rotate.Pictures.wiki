@@ -1,7 +1,7 @@
 # **Rotating picture display**
 ## Your pictures that reside on your computer disk and network disks
 ### Source code location: [https://github.com/avifarah/Rotate.Pictures](https://github.com/avifarah/Rotate.Pictures)
-#### Original writeup in [https://www.codeproject.com/Articles/1204207/Rotating-Picture-Display](https://www.codeproject.com/Articles/1204207/Rotating-Picture-Display)
+#### Original writeup in: [https://www.codeproject.com/Articles/1204207/Rotating-Picture-Display](https://www.codeproject.com/Articles/1204207/Rotating-Picture-Display)
 
 # Introduction
 The purpose of this solution is to display pictures in a random fashion, similar to some picture display apparatuses appearing mostly around the chrismas holidays.  For this purpose the system will retrieve files in directories and subdirectories that you provide and display all the pictures in them, continuously, in a random order.
