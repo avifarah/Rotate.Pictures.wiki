@@ -12,7 +12,7 @@ The purpose of this solution is to display pictures in a random fashion, similar
 _Figure 2.  A snapshot of the program_
 
 # The display is composed of
-* Menu, see top left of Figure 2
+* Menu, see top left of Figure 2 (menu has **Tools** and **Stretch mode...**)
 * Picture, occupying the majority of the display real estate
 * Bottom bar, aka status bar, appearing mostly in yellow background, containing both information and actions controls
 
