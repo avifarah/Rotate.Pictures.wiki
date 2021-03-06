@@ -4,32 +4,32 @@
 #### Original writeup in: [https://www.codeproject.com/Articles/1204207/Rotating-Picture-Display](https://www.codeproject.com/Articles/1204207/Rotating-Picture-Display)
 
 # Introduction
-The purpose of this solution is to display pictures in a random fashion, similar to some picture display apparatuses appearing mostly around the chrismas holidays.  For this purpose the system will retrieve files in directories and subdirectories that you provide and display all the pictures in them, continuously, in a random order.
+The purpose of this solution is to display pictures in a random fashion, similar to some picture display apparatuses appearing mostly around the holidays.  ![Figure 1](https://github.com/avifarah/Rotate.Pictures/blob/master/images/PhysicalPictureDisplay.jpg)  For this purpose the system will retrieve files in directories and subdirectories that you provide and display all the pictures in them, continuously, in a random order.
 
 ## Description of the interface
 
-![Figure 1](https://github.com/avifarah/Rotate.Pictures/blob/master/images/ApplicationExample.png)
-_Figure 1.  A snapshot of the program_
+![Figure 2](https://github.com/avifarah/Rotate.Pictures/blob/master/images/ApplicationExample.png)
+_Figure 2.  A snapshot of the program_
 
 # The display is composed of
-* Menu, see top left of Figure 1
+* Menu, see top left of Figure 2
 * Picture, occupying the majority of the display real estate
 * Bottom bar, aka status bar, appearing mostly in yellow background, containing both information and actions controls
 
 The Menu items allow you to change most the factors provided in the configuration file.
 
-The picture is “clickable”, mouse selection of the picture toggles the rotate / hold-still mode of picture rotation, alternatively the keyboard space bar will toggle between rotate / hold-still.  The rotation mode is accompanied with an indicator represented as a traffic-light circle kind of indicator, in the bottom "status" bar.  Green for rotating automatically mode, Red for holding-still.  The green/red traffic-light indicator is “clickable” as well and has the same effect as clicking on the picture itself or pressing the space bar on the keyboard.  Another subtle visual effect of rotate vs hold-still is that the progress bar is displayed when the pictures are in rotate mode while the progress bar disapears when the mode is hold-still  ![Figure 2](https://github.com/avifarah/Rotate.Pictures/blob/master/images/RotatingMode.png) _Figure 2_ for rotating mode, and ![Figure 3](https://github.com/avifarah/Rotate.Pictures/blob/master/images/StillMode.png) _Figure 3_ for still mode.
+The picture is “clickable”, mouse selection of the picture toggles the rotate / hold-still mode of picture rotation, alternatively the keyboard space bar will toggle between rotate / hold-still.  The rotation mode is accompanied with an indicator represented as a traffic-light circle kind of indicator, in the bottom "status" bar.  Green for rotating automatically mode, Red for holding-still.  The green/red traffic-light indicator is “clickable” as well and has the same effect as clicking on the picture itself or pressing the space bar on the keyboard.  Another subtle visual effect of rotate vs hold-still is that the progress bar is displayed when the pictures are in rotate mode while the progress bar disapears when the mode is hold-still  ![Figure 3](https://github.com/avifarah/Rotate.Pictures/blob/master/images/RotatingMode.png) _Figure 3_ for rotating mode, and ![Figure 4](https://github.com/avifarah/Rotate.Pictures/blob/master/images/StillMode.png) _Figure 4_ for still mode.
 
 The bottom bar allows you to move back and forth through the pictures.  You may move forward, without waiting for the internal timer to rotate the pictures forward, in a random selection by pressing on the right keyboard arrow or select the right arrow control, at the bottom right of the display. 
  You may move backwards in the order the pictures were displayed, by pressing on the left arrow key on the keyboard or by selecting the left arrow, at the bottom left of the screen.
 
-The bottom bar, to the right of the left arrow control, contains the full path of the picture displayed ![Figure 4](https://github.com/avifarah/Rotate.Pictures/blob/master/images/PicturePath.png) _Figure 4_.  This path can be selected and copied, though not modified, nor will you be able to enter a path of a valid picture to be displayed.  (I felt that allowing you to enter a path to be displayed is veering off the purpose of the program.)
+The bottom bar, to the right of the left arrow control, contains the full path of the picture displayed ![Figure 5](https://github.com/avifarah/Rotate.Pictures/blob/master/images/PicturePath.png) _Figure 5_.  This path can be selected and copied, though not modified, nor will you be able to enter a path of a valid picture to be displayed.  (I felt that allowing you to enter a path to be displayed is veering off the purpose of the program.)
 
 While the program loads pictures you will see the directory path of the currently loading directory after a label: "Retreiving". ![Figure 5](https://github.com/avifarah/Rotate.Pictures/blob/master/images/DisplayFolderLoading.jpg) _Figure 5.  Display Folder Loading._  This area including the "Retieving" label and the area holding the directory path being loaded will disapear after all pictures are loaded.
 
 Next on the bottom bar is a progress bar that displays the time progress to moving on to the next picture.  The progress bar will disapear if the mode for rotation is set to stand-still.
 
-The red-circle-with-a-backslash-line-through-it-on-a-white-background button, to the right of the progress bar and the third icon left from the right arrow control, in Figure 2 and in Figure 3, allows you to select the current picture not to be displayed in the rotation any longer.  This action will not physically delete the picture from the disk, it will only avoid displaying it.
+The red-circle-with-a-backslash-line-through-it-on-a-white-background button, to the right of the progress bar and the third icon left from the right arrow control, in Figure 3 and in Figure 4, allows you to select the current picture not to be displayed in the rotation any longer.  This action will not physically delete the picture from the disk, it will only avoid displaying it.
 
 # Preparing for Installation
 Modify the App.config (or Rotate.Pictures.exe.Config) file to make the changes prior to running the application.  Modify the App.Config if you are about to compile the source code or modify the Rotate.Pictures.exe.Config, if you will copy the executable only.  App.config (or Rotate.Pictures.exe.Config) is divided into sections.  The sections that you are interested in for modification are: `appSettings` and `log4net`.  Modify the **value** entries in the appSettings section as per the comments in the section.
@@ -166,7 +166,7 @@ Selecting **Stretch Mode...** menu item will yield:
 ![Figure 9](https://github.com/avifarah/Rotate.Pictures/blob/master/images/StretchMode.png)
 _Figure 9_
 
-The picture displayed in Figure 1 is in the **Uniform** stretch mode.
+The picture displayed in Figure 2 is in the **Uniform** stretch mode.
 
 **Comment:**	The dialog does not have taskbar but you may drag it by selecting, holding and dragging any background area.
 Setting an option in the **Stretch Mode..." dialog is equivalent to selecting one of the configuration setting options (int Listing 3) for the **key="Image stretch"** (see Listing 1 above):
@@ -261,7 +261,7 @@ Is equivalent to resetting the value of configuration key “On start image rota
 ```
 
 ## Manage no-display pictures-list...
-The red-circle-with-a-backslash-line-through-it-on-a-white-background button, the third icon from the right, in Figure 2 ![Figure 2](https://github.com/avifarah/Rotate.Pictures/blob/master/images/RotatingMode.png), allows you to select a picture that you wish not to see again.  This option will not delete the picture from your collection, the system will just skip the picture if the random picture rotation decides that its time to display this very picture.
+The red-circle-with-a-backslash-line-through-it-on-a-white-background button, the third icon from the right, in Figure 3 ![Figure 3](https://github.com/avifarah/Rotate.Pictures/blob/master/images/RotatingMode.png), allows you to select a picture that you wish not to see again.  This option will not delete the picture from your collection, the system will just skip the picture if the random picture rotation decides that its time to display this very picture.
 
 The **Manage no-display pictures-list…** manages that list.
 ![Figure 14](https://github.com/avifarah/Rotate.Pictures/blob/master/images/NoDisplayPictures.png)
