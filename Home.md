@@ -51,7 +51,7 @@ The app.config (or Rotate.Pictures.exe.Config), are an XML formatted file.  If y
   <add key="Initial Folders" value="C:\Pictures" />
 
   <!-- Depth of stack keeping the displayed pictures, meaning you may go
-       back up to "Max picture tracker depth" of displayed pictures -->
+       back-up up to "Max picture tracker depth" of displayed pictures -->
   <add key="Max picture tracker depth" value="1000" />
 
   <!-- These are the only extensions that the system will consider. 
@@ -62,13 +62,16 @@ The app.config (or Rotate.Pictures.exe.Config), are an XML formatted file.  If y
 
   <!-- Image stretch may be:
        "Fill"        -  Stretch the picture height and width independently
-       "None"        -  Original size of height and width is maintained
-       "Uniform"     -  Stretches the height and width uniformly until the one of the 
-                        directions equals the height or the width of the window
+                        to fill the display window.
+       "None"        -  Original size of height and width is maintained.
+                        No stretching is done.
+       "Uniform"     -  Stretches the height and width uniformly until the
+                        one of the directions equals the height or the width
+                        of the window
        "UniformToFill"	Stretches the height and width uniformly passed the
-                        the first dimension reaching the window height or width
-                        and until the second dimension reaches the height or
-                        width of the window                                     -->
+                        the first direction reaching the window's height or
+                        width and until the second dimension reaches the
+                        height or width of the window -->
   <add key="Image stretch" value="Uniform" />
 
   <!-- Time to wait between display of one picture to the next.
@@ -85,15 +88,14 @@ The app.config (or Rotate.Pictures.exe.Config), are an XML formatted file.  If y
 
   <!-- The system will start with automatic rotation of picture if the value to 
        "On start image rotating" is true otherwise the first picture will be
-       frozen until you change the running status by selecting (click) on the 
-       picture or select the forward arrow -->
+       frozen until you change the running status by selecting (click) on the
+       picture or select the forward arrow  -->
   <add key="On start image rotating" value="True" />
 
   <!-- I recommend not playing with this "Visual heartbeat" value.  This value 
-       given in milliseconds determines how often the system will check for an 
-       automatic picture change.  Change the default value of 400 to a larger 
-       value only if you feel that the program causes the rest of the programs 
-       in your computer act sluggish when Rotate.Pictures is running. -->
+       given in milliseconds determines how often the system will check for an
+       display update.  For example the progress bar depends on this heart-beat.
+  -->
   <add key="Visual heartbeat" value="400" />
 
   <!-- Fast forward in seconds when the "fast forward" button is selected during
