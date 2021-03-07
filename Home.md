@@ -32,14 +32,16 @@ Next on the bottom bar is a progress bar that displays the time progress to movi
 The red-circle-with-a-backslash-line-through-it-on-a-white-background button, to the right of the progress bar and the third icon left from the right arrow control, in _Figure 3_ and in _Figure 4_, allows you to select the current picture not to be displayedany longer.  This action will not physically delete the picture from the disk, it will only avoid displaying it.
 
 # Preparing for Installation
-Modify the App.config (or Rotate.Pictures.exe.Config) file to make the changes prior to running the application.  Modify the App.Config if you are about to compile the source code or modify the Rotate.Pictures.exe.Config, if you will copy the executable only.  App.config (or Rotate.Pictures.exe.Config) is divided into sections.  The sections that you are interested in for modification are: `appSettings` and `log4net`.  Modify the **value** entries in the appSettings section as per the comments in the section.
+Modify the App.config (or Rotate.Pictures.exe.Config) file to make the changes prior to running the application.  Modify the App.Config if you are about to compile the source code, compiling the source code will take App.config and generate Rotate.Pictures.exe.  If you will copy the Release directory only then modify the Rotate.Pictures.exe.Config.  App.config (or Rotate.Pictures.exe.Config) is divided into sections.  The sections that you are interested in for modification are: `appSettings` and `log4net`.  Modify the **value** entries in the appSettings section as per the comments in the section.
 
 I recommend that you modify the **value** entry of three (3) entries:
-1. Modify the **value** entry of **Initial Folders**, enter the directory from where you wish pictures to be extracted.  The program will read this directory and all of its subdirectories.  If you have more than one root directory then separate the root directories with a semicolon.  
+1. Modify the **value** entry of **Initial Folders**, enter the directory from where you wish pictures to be extracted.  The program extract pictures from these directory(ies) and all of their subdirectories.  If you have more than one root directory then separate those root directories with a semicolon.  
 1. Modify the **value** entry of **First picture to display**, there are a few places, like the very beginning before pictures are read where this **First picture to display** is an important filler.  
 1. Modify the **value** of entry **FilePath to save Pictures to avoid** to the location of the file where you wish to store all pictures that you wish not to be displayed but do not wish to delete them from you picture collection. 
 
-_The app.config or the file that it generates after compilation, Rotate.Pictures.exe.Config, is an XML formatted file.  If you are not familiar with XML formatting, what you need to know is that a comment is surrounded with `<!--` to begin a comment and `-->` to end a comment.  A section is delimited in the beginning by a name (angled bracket surrounded name, example `<appSettings>`, "appSettings" is the name) and end delimited by that same delimiter but prefixed with a slash (`/`).  So in our earlier example of a beginning delimiter of `<appSettings>` the ending delimiter is `</appSettings>`.  In the **appSettings** section each entry is of the form `<add key="key-name" value="key-value" />`._
+_1. The app.config (or Rotate.Pictures.exe.Config), are an XML formatted file.  If you are not familiar with XML formatting, what you need to know is that a comment is surrounded with `<!--` and `-->`.
+1. _A section is delimited by a name in angled brackets, so for example:  `<appSettings> ... </appSettings>` or `<log4net> ... </log4net>`.
+1. In the **appSettings** section each entry is of the form `<add key="key-name" value="key-value" />`._
 
 ```
 <appSettings>
