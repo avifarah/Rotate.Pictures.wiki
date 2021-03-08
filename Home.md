@@ -4,7 +4,7 @@
 #### Original writeup in: [https://www.codeproject.com/Articles/1204207/Rotating-Picture-Display](https://www.codeproject.com/Articles/1204207/Rotating-Picture-Display)
 
 # Introduction
-The purpose of this solution is to display pictures in a random fashion, similar to some picture display apparatuses appearing mostly around the holidays.  ![Figure 1](https://github.com/avifarah/Rotate.Pictures/blob/master/images/PhysicalPictureDisplay.jpg)  For this purpose the system will retrieve files in directories and subdirectories that you provide and display all the pictures in them, continuously, in a random order.
+The purpose of this solution is to display pictures in a random fashion, similar to some picture display apparatuses appearing mostly around the holidays.  ![Figure 1](https://github.com/avifarah/Rotate.Pictures/blob/master/images/PhysicalPictureDisplay.jpg)  For this purpose the system will retrieve still and motion pictures in directories and subdirectories display them, continuously, in a random order.
 
 ## Description of the interface
 
@@ -332,12 +332,15 @@ return _picCollection[index];
 
 The ViewModel, for example **MainWindowViewModel** drives the View, **MainWindow**.  The ViewModel section includes other window controls, that are used to display and alter information provided in the .config file.
 
-** Communication between the ViewModels
+## Communication between the ViewModels
 The purpose of the MVVM pattern is to separate concerns between the disparate logical components, so the View is responsible for the display of information only.  The information to be displayed comes from the model that is responsible for retrieving and saving the data, which is separate from the “glue” between them called the ViewModel.
 
 However, at times, we need to communicate between the various ViewModel components and we should not let one ViewModel component hold an instance of another ViewModel component.  The communication between the ViewModel components is done through a Messenger, creatively named **Messenger**.
 
 The recipient of a message needs to register and potentially unregister the message.  Between the time that the message is registered and before it is unregistered, any class can send the registered message to be handled by the class that registered to handle the message.
+
+The best way to understand how the registration is done see the class **MessengerTest** in the **UnitTestRotate.Pictures** project.
+![Figure 18](https://github.com/avifarah/Rotate.Pictures/blob/master/images/MessengerTest.jpg) [_Figure 18_]
 
 The ViewModel **FileTypesToRotateViewModel** registers the message ****SelectedMetadataMessage and processes requests as follows:
 
