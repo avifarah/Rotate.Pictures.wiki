@@ -158,7 +158,7 @@ Obviously, if there was an error, I will appreciate it if you let me know by ent
   </root>
 </log4net>
 ```
-[Listing 2_]
+[_Listing 2_]
 
 # Installation
 Installation itself is copy-paste installation.  After compiling in “Release” mode copy all of the contents of the bin\Release folder to wherever you wish to “install” the program.  Then for your convenience you may set a screen shortcut, a taskbar shortcut or a start shortcut.
