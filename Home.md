@@ -34,7 +34,9 @@ The red-circle-with-a-backslash-line-through-it-on-a-white-background button, to
 # Preparing for Installation
 Modify the App.config (or Rotate.Pictures.exe.Config) file to make the changes prior to running the application.  Modify the App.Config if you are about to compile the source code, compiling the source code will take App.config and generate Rotate.Pictures.exe.  If you will copy the Release directory only then modify the Rotate.Pictures.exe.Config.  App.config (or Rotate.Pictures.exe.Config) is divided into sections.  The sections that you are interested in for modification are: `appSettings` and `log4net`.  Modify the **value** entries in the appSettings section as per the comments in the section.
 
-I recommend that you modify the **value** entry of three (3) entries:
+I recommend that you modify the **value** entry of three (3) entries of the **appSettings** section and **value** entry of the type **log4net.Util.PatternString** in the **log4net** section.
+
+### appSetting section
 1. Modify the **value** entry of **Initial Folders**, enter the directory from where you wish pictures to be extracted.  The program extract pictures from these directory(ies) and all of their subdirectories.  If you have more than one root directory then separate those root directories with a semicolon.  
 1. Modify the **value** entry of **First picture to display**, there are a few places, like the very beginning before pictures are read where this **First picture to display** is an important filler.  
 1. Modify the **value** of entry **FilePath to save Pictures to avoid** to the location of the file where you wish to store all pictures that you wish not to be displayed but do not wish to delete them from you picture collection. 
@@ -111,6 +113,10 @@ The app.config (or Rotate.Pictures.exe.Config), are an XML formatted file.  If y
        as a relative path to the running program or full path.                 -->
   <add key="Pictures Indices To Avoid.  Comma separated" value=""/>
   <add key="FilePath to save Pictures to avoid" value="Rotate.Picture.lst"/>
+
+  <!-- A placeholder to remember the last volume setting, 
+       even between invocation of the program. -->
+  <add key="MediaVolume" value="0"/>
 </appSettings>
 ```
 _Listing 1_
