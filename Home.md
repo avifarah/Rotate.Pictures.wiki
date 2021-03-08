@@ -342,7 +342,8 @@ The recipient of a message needs to register and potentially unregister the mess
 The best way to understand how the registration is done see the class **MessengerTest** in the **UnitTestRotate.Pictures** project.
 ![Figure 18](https://github.com/avifarah/Rotate.Pictures/blob/master/images/MessengerTest.jpg) [_Figure 18_]
 
-The ViewModel **FileTypesToRotateViewModel** registers the message ****SelectedMetadataMessage and processes requests as follows:
+The ViewModel **FileTypesToRotateViewModel** registers the message 
+#### SelectedMetadataMessage and processes requests as follows:
 
 ### Step 1
 Register the message:
