@@ -4,7 +4,7 @@
 #### Original writeup in: [https://www.codeproject.com/Articles/1204207/Rotating-Picture-Display](https://www.codeproject.com/Articles/1204207/Rotating-Picture-Display)
 
 # Introduction
-The purpose of this solution is to display pictures in a random fashion, similar to some picture display apparatuses appearing mostly around the holidays.  ![Figure 1](https://github.com/avifarah/Rotate.Pictures/blob/master/images/PhysicalPictureDisplay.jpg)  For this purpose the system will retrieve still and motion pictures in directories and subdirectories display them, continuously, in a random order.
+The purpose of this solution is to display pictures in a random fashion, similar to some picture display apparatuses appearing mostly around the holidays.  ![Figure 1](https://github.com/avifarah/Rotate.Pictures/blob/master/images/PhysicalPictureDisplay.jpg)  For this purpose the system will retrieve still and motion pictures in directories and subdirectories to display them, continuously, in a random order.
 
 ## Description of the interface
 
@@ -16,9 +16,9 @@ The purpose of this solution is to display pictures in a random fashion, similar
 * Picture, occupying the majority of the display real estate of the window
 * Bottom bar, aka status bar, appearing mostly in yellow background, containing both information and actions controls
 
-The Menu items allow you to change most the factors provided in the configuration file.
+The Menu items allow you to change most the factors provided in the configuration file, discussed below.
 
-The picture is “clickable”, meaning, mouse selection of the picture toggles the rotate / hold-still mode of picture rotation, alternatively the keyboard space bar will toggle between rotate / hold-still modes.  The rotation mode has a visual indicator represented by a a traffic-light circle, in the bottom "status" bar.  Green for rotating automatically mode, Red for holding-still.  The green/red traffic-light indicator is “clickable” as well and has the same effect as clicking on the picture itself or pressing the space bar of the keyboard.  Another subtle visual effect of rotate vs hold-still is that the progress bar is displayed when the pictures are in rotate mode  ![Figure 3](https://github.com/avifarah/Rotate.Pictures/blob/master/images/RotatingMode.png) [_Figure 3_], while the progress bar disapears when the mode is hold-still mode ![Figure 4](https://github.com/avifarah/Rotate.Pictures/blob/master/images/StillMode.png) [_Figure 4_].
+The picture is “clickable”, meaning, mouse selection of the picture toggles the rotate / hold-still mode of the picture rotation, alternatively the keyboard space bar will toggle between rotate / hold-still mode of rotation.  The rotation mode has a visual indicator represented by a a traffic-light circle, in the bottom "status" bar.  Green for rotating automatically mode![Figure 3](https://github.com/avifarah/Rotate.Pictures/blob/master/images/RotatingMode.png) [_Figure 3_] and Red for holding-still mode ![Figure 4](https://github.com/avifarah/Rotate.Pictures/blob/master/images/StillMode.png) [_Figure 4_].  The green/red traffic-light indicator is “clickable” as well and has the same effect as selecting the picture with the mouse or pressing the space bar of the keyboard.  Another subtle visual effect of rotate vs hold-still is that the progress bar is displayed when the pictures are in rotate mode, while the progress bar disapears when the mode is hold-still mode.
 
 The bottom bar allows you to move back and forth through the pictures.  You may move forward, in a random selection, without waiting for the internal timer to rotate the pictures forward, by selecting on the right keyboard arrow or select the right arrow control, at the bottom right of the display. 
  You may move backwards, through the history of pictures displayed, by pressing on the left arrow key of the keyboard or by selecting the left arrow control, at the bottom left of the screen.
@@ -56,7 +56,7 @@ The app.config (or Rotate.Pictures.exe.Config), are an XML formatted file.  If y
        back-up up to "Max picture tracker depth" of displayed pictures -->
   <add key="Max picture tracker depth" value="1000" />
 
-  <!-- These are the only extensions that the system will consider. 
+  <!-- These are the only extensions that the system will consider.
        Extensions are semicolon separated.
        Extensions must start with a period (".").  -->
   <add key="Still pictures" value=".jpg;.bmp;.gif;.png;.psd;.tif" />
@@ -294,13 +294,15 @@ The columns of the list of pictures is (see _Figure 15_ above):
 
 If the collection changes then when the user restarts the program, then the index assigned to the pictures will change.  As such, the user could save the collection of paths and retrieve them.  The process of retrieving the pictures generates appropriate indices.
 
-Selecting the garbage-can to the left of the picture will remove the picture from the do-not-display list.  The program will display the path in the **Add Picture-File-Path to NoDisplay** textbox, bellow the collection.  The **Add to NoDisplay** button will allow you to reverse the deletion action.  Obviously, the user may add pictures to the collection of do-not-display list by adding the path to the **Add Picture-File-Path to NoDisplay** textbox and selecting the **Add to NoDisplay** button.
+Selecting the garbage-can to the left of the picture will remove the picture from the do-not-display list.  The program will display the path in the **Add Picture-File-Path to NoDisplay** textbox, below the collection.  The **Add to NoDisplay** button will allow you to reverse the deletion action.  Obviously, the user may add pictures to the collection of do-not-display list by adding the path to the **Add Picture-File-Path to NoDisplay** textbox and selecting the **Add to NoDisplay** button.
 
 Setting the **Repository File path** and selecting the **Save** button will save the collection of items not to be displayed any longer to the file path specified.  The **Retrieve** button will restore those do-not-display items to the do-not-display collection.
 The **Clear** button will clear the do-not-display selection.
 
 # The code
 The solution is a relatively simple MVVM project, resulting in an executable that is less than a 1 MB. 
+
+There is no substitute for reading the code, in here I will provide a touch upon some of the key concepts behind the code design.
 
 ## Model
 ![Figure 16](https://github.com/avifarah/Rotate.Pictures/blob/master/images/Model.jpg)
@@ -343,7 +345,8 @@ The best way to understand how the registration is done see the class **Messenge
 ![Figure 18](https://github.com/avifarah/Rotate.Pictures/blob/master/images/MessengerTest.jpg) [_Figure 18_]
 
 The ViewModel **FileTypesToRotateViewModel** registers the message 
-#### SelectedMetadataMessage and processes requests as follows:
+
+### SelectedMetadataMessage and processes requests as follows:
 
 ### Step 1
 Register the message:
