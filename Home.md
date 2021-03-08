@@ -11,7 +11,7 @@ The purpose of this solution is to display pictures in a random fashion, similar
 ![Figure 2](https://github.com/avifarah/Rotate.Pictures/blob/master/images/ApplicationExample.png)
 [_Figure 2.  A snapshot of the program_]
 
-# The display is composed of
+The display is composed of
 * Menu, see top left of _Figure 2_ (menu has **Tools** and **Stretch mode...**)
 * Picture, occupying the majority of the display real estate of the window
 * Bottom bar, aka status bar, appearing mostly in yellow background, containing both information and actions controls
