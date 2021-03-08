@@ -200,9 +200,9 @@ Setting an option in the **Stretch Mode..." dialog is equivalent to selecting on
 # The Tools menu dropdown
 ## Time between pictures…
 ![Figure 10](https://github.com/avifarah/Rotate.Pictures/blob/master/images/TimeBetweenPictures.png)
-_Figure 10 Time between pictures_
+[_Figure 10 Time between pictures_]
 
-See Figure 8 above for the Tools menu.
+See _Figure 8_ above for the Tools menu.
 
 **Comment:**	The dialog does not have taskbar but you may drag it by selecting, holding and dragging any background area.
 
@@ -212,17 +212,17 @@ This option is equivalent to configuration option:
 ```
 <add key="Timespan between pictures [Seconds]" value="15"/>
 ```
-(see Listing 1 above).  Setting the value in the configuration file to a non-number, 0 or a negative number, will not take effect and the program will reset the value to 10 seconds between pictures.
+(see _Listing 1_ above).  Setting the value in the configuration file to a non-number, 0 or a negative number, will not take effect and the program will reset the value to 10 seconds between pictures.
 
 ## Pictures meta data…
 ![Figure 11](https://github.com/avifarah/Rotate.Pictures/blob/master/images/PictureMetaDataDetails.png)
-_Figure 11 Picture meta data details_
+[_Figure 11 Picture meta data details_]
 
-See Figure 8 of the Tools menu option dropdown.
+See _Figure 8_ of the Tools menu option dropdown.
 
 **Comment:**	Since this menu option allows for changes in the loaded picture folder(s) this option will not be available while the program loads the picture collection information.  Therefore, in the beginning and depending on the number of pictures that you have for the program to know about, the **Picture meta data…** option will be greyed out.
 
-**Comment:**    While pictures are being loaded the taskbar will display the folder that is being loaded (to the right of the label **Retrieving:**) ![Figure 12](https://github.com/avifarah/Rotate.Pictures/blob/master/images/DisplayFolderLoading.jpg) _Figure 12 Display folder loading_.  The **Retrieving** label as well as the area displaying the folders being loaded will disapear once all pictures are loaded.
+**Comment:**    While pictures are being loaded the taskbar will display the folder that is being loaded (to the right of the label **Retrieving:**) ![Figure 12](https://github.com/avifarah/Rotate.Pictures/blob/master/images/DisplayFolderLoading.jpg) [_Figure 12_].  The **Retrieving** label as well as the area displaying the folders being loaded will disapear once all pictures are loaded.
 
 **Comment:**	The **Picture meta data details** dialog does not have taskbar but you may drag it by selecting, holding and dragging any background area.
 
@@ -231,7 +231,7 @@ See Figure 8 of the Tools menu option dropdown.
 <add key="Initial Folders" value="M:\Pictures" />
 ```
 
-See Listing 1 above.  At this point the program will freeze the rotation of the pictures for a while and reload the listing of the pictures.
+See _Listing 1_ above.  At this point the program will freeze the rotation of the pictures for a while and reload the listing of the pictures.
 
 **First picture to display:**	is equivalent to resetting the value of configuration key “First picture to display”:
 ```
