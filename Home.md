@@ -254,8 +254,8 @@ The “R” button at the end of the line will restore original value: ".mov;.av
 
 **Comment:**	When selecting the OK button of the **Pictures meta data details** dialog you will:
 * Reload all pictures in the Picture(s) folder textbox
-* Set historic picture buffer set to nil (buffer of historic pictures selection will restart)
-* Set the do-not-display picture set to nil.  If you wish to preserve these pictures as they are then you should first select the Manage no-display pictures-list… menu item and save the list to a file (see Figure 14).  Then come back to the Pictures meta data… menu selection (that will load this dialog), then choose the OK button.  Finally, when the pictures are loaded, select the Manage no-display pictures-list… and retrieve the list.
+* Reset historic picture buffer to empty
+* Set the do-not-display picture set to empty.  If you wish to preserve the do-not-display pictures, then you should first select the _Manage no-display pictures-list…_ menu item and save the list to a file (see _Figure 14_ below) and save the pictures for retreival after you save the _Picture meta data..._.
 
 **Comment:**	You should select the OK button when one of those meta data changes.  Otherwise, select the cancel button.  If the meta data did not change, but you added pictures or deleted pictures, you may still run through the process of reloading all pictures.
 
@@ -278,15 +278,15 @@ Is equivalent to resetting the value of configuration key “On start image rota
 ```
 
 ## Manage no-display pictures-list...
-The red-circle-with-a-backslash-line-through-it-on-a-white-background button, the third icon from the right, in Figure 3 ![Figure 3](https://github.com/avifarah/Rotate.Pictures/blob/master/images/RotatingMode.png), allows you to select a picture that you wish not to see again.  This option will not delete the picture from your collection, the system will just skip the picture if the random picture rotation decides that its time to display this very picture.
+The red-circle-with-a-backslash-line-through-it-on-a-white-background button, the third icon from the right, in _Figure 3_ ![Figure 3](https://github.com/avifarah/Rotate.Pictures/blob/master/images/RotatingMode.png), allows you to select a picture that you wish not to see again.  This option will not delete the picture from your collection, the system will just skip the picture if the random picture rotation decides that its time to display this very picture.
 
 The **Manage no-display pictures-list…** manages that list.
 ![Figure 14](https://github.com/avifarah/Rotate.Pictures/blob/master/images/NoDisplayPictures.png)
-_Figure 14_
+[_Figure 14_]
 
 The menu option for displaying this dialog will not be available while the program reads the collection of pictures.  This is because the index to the pictures is not complete until the collection is completely read.
 
-The columns of the list of pictures is (see Figure 14 above):
+The columns of the list of pictures is (see _Figure 14_ above):
 * Garbage-can icon that allows the user to remove the picture from the do-not-display-list
 * Icon size display of the picture itself
 * Index of picture.  This is an internal index that will change if you add or subtract pictures from your collection.
@@ -301,14 +301,19 @@ The **Clear** button will clear the do-not-display selection.
 
 # The code
 The solution is a relatively simple MVVM project, resulting in an executable that is less than a 1 MB. 
-Model
- 
-Figure 15
-The model, represented by the PictureModel class, is a file name repository.  PictureModel relies on the PictureCollection class that stores all the file names in the directories provided in the "Initial Folders" of the configuration file, filtered by the allowable extensions.
-The model also relies on the SelectionTracker class that stores the file names that were displayed and allow for back and forth motion of pictures using the arrows in the bottom bar.
-Lastly, the model also relies on the PicturesToAvoidCollection class to keep track of the pictures to avoid displaying.
-The ViewModel, MainWindowViewModel, holds a reference to the model, though it does not instantiate the class. which is left to a factory:
-	_model = (PictureModel)ModelFactory.Inst.Create("PictureFileRepository");
+
+## Model
+![Figure 15](https://github.com/avifarah/Rotate.Pictures/blob/master/images/Model.jpg)
+[_Figure 15_]
+
+The model, represented by the **PictureModel** class, is a file name repository.  **PictureModel** relies on the **PictureCollection** class that stores all the file names in the directories provided in the "Initial Folders" of the configuration file, filtered by the allowable extensions.
+
+The model also relies on the **SelectionTracker** class that stores the file names that were displayed and allow for back and forth motion of pictures using the arrows in the bottom bar.
+
+Lastly, the model also relies on the **PicturesToAvoidCollection** class to keep track of the pictures to avoid displaying.
+
+The ViewModel, **MainWindowViewModel**, holds a reference to the model, though it does not instantiate the class. which is left to a factory:
+	`_model = (PictureModel)ModelFactory.Inst.Create("PictureFileRepository");`
 The model, PictureModel, loads the pictures asynchronously:
 	_taskModel = Task.Run(() => RetrievePictures(), _cts.Token);
 Thereafter the pictures are selected in a random fashion:
