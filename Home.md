@@ -120,7 +120,7 @@ The app.config (or Rotate.Pictures.exe.Config), are an XML formatted file.  If y
   <add key="MediaVolume" value="0"/>
 </appSettings>
 ```
-_Listing 1_
+[_Listing 1_]
 
 Most all of the entries in the appSettings section of the configuration file in _Listing 1_ above, can be done from within the running program.  The changes to the next section, **log4net** (see _Listing 2_ below) cannot be done except in the configuration file.
 
@@ -158,7 +158,7 @@ Obviously, if there was an error, I will appreciate it if you let me know by ent
   </root>
 </log4net>
 ```
-_Listing 2_
+[Listing 2_]
 
 # Installation
 Installation itself is copy-paste installation.  After compiling in “Release” mode copy all of the contents of the bin\Release folder to wherever you wish to “install” the program.  Then for your convenience you may set a screen shortcut, a taskbar shortcut or a start shortcut.
@@ -189,7 +189,7 @@ Setting an option in the **Stretch Mode..." dialog is equivalent to selecting on
 <add key="Image stretch" value="Uniform"/>
 <add key="Image stretch" value="Uniform ToFill"/>
 ```
-_Listing 3_
+[_Listing 3_]
 
 **Uniform** stretch mode means that the picture will grow/shrink in the same proportions in both horizontal and vertical directions as the window expands and shrinks.  Setting the stretching mode to **Fill**, will stretch the picture differently in the horizontal and vertical directions so the picture fills the entire window, even as you stretch and contract the window.  Setting stretch mode to **None** will not stretch the picture even as you stretch the window.  Lastly, setting the stretching mode to **Uniform ToFill** will stretch the short side, of the picture, to fill the screen, then the original long side of the picture will be stretched, proportionally, beyond the screen boundaries.  **Uniform ToFill** stretching mode is, in a sense, oppostite to the **Uniform** stretching mode.  The **Uniform** stretching mode will stretch the picture up to the point that either the horizontal or vertical lengths are filled and the other axis may or may not fill, but the entire picture is displayed in the window.  On the other hand **Uniform ToFill** will stretch the picture of the **Uniform** depiction proportionally until the side that is too short is now filling the window, forcing the other axis to be stretched beyond the boundaries of the window.
 
