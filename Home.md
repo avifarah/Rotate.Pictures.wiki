@@ -127,7 +127,7 @@ Most all of the entries in the appSettings section of the configuration file in 
 ### log4net section
 The second section of interest is **log4net** instructs the program to automatically generate an empty log file and in case of an error the error will be saved in that file (and it will no longer be empty).  This log file will reside in your %temp% directory.  (If you are not familiar with this, %temp%, notation then open your file browser and enter **%temp%** in the address bar to discover your %temp% directory.)  If you prefer not to record errors then erase the default entry of: `${temp}\Logs\RotatePictures\RotatePictures.%date{yyyyMMdd}.log` and set the **value** of the **log4net.Util.PatternString** file type to: `<file type="log4net.Util.PatternString" value="" />`, or else enter another file path.  (See _Listing 2_ below).
 
-Obviously, if there was an error, I will appreciate it if you let me know by entering an **issue** in the **Issues** section of the repository.  Please enter as many details as you can, including the content of the log file. ![Figure 6](https://github.com/avifarah/Rotate.Pictures/blob/master/images/NewIssue-2.png) [_Figure 6_]
+Obviously, if there was an error, I will appreciate it if you let me know by entering an **issue** in the **Issues** section of the repository.  Please enter as many details as you can, including the content of the log file. ![Figure 7](https://github.com/avifarah/Rotate.Pictures/blob/master/images/NewIssue-2.png) [_Figure 7_]
 
 ```
 <log4net>
@@ -165,19 +165,19 @@ Installation itself is copy-paste installation.  After compiling in “Release�
 
 # Running the program
 After you start running the program you may change most of the meta data values through the two menu items: **Tools** and **Stretch Mode…**.
-![Figure 7](https://github.com/avifarah/Rotate.Pictures/blob/master/images/TopMenuItems.png)
-[_Figure 7 Top menu_]
+![Figure 8](https://github.com/avifarah/Rotate.Pictures/blob/master/images/TopMenuItems.png)
+[_Figure 8 Top menu_]
 
 ## The Tools menu
-![Figure 8](https://github.com/avifarah/Rotate.Pictures/blob/master/images/ToolsMenu.png)
-[_Figure 8 Tools menu_]
+![Figure 9](https://github.com/avifarah/Rotate.Pictures/blob/master/images/ToolsMenu.png)
+[_Figure 9 Tools menu_]
 
 The Tools set of menus options, control most of the options in the configuration.  We will delve into it after we look into the **Stretch Mode…** menu item.
 
 ## **Stretch Mode…** menu item
 Selecting **Stretch Mode...** menu item will yield:
-![Figure 9](https://github.com/avifarah/Rotate.Pictures/blob/master/images/StretchMode.png)
-[_Figure 9_]
+![Figure 10](https://github.com/avifarah/Rotate.Pictures/blob/master/images/StretchMode.png)
+[_Figure 10_]
 
 The picture displayed in _Figure 2_ is in the **Uniform** stretch mode.
 
@@ -199,10 +199,10 @@ Setting an option in the **Stretch Mode..." dialog is equivalent to selecting on
 
 # The Tools menu dropdown
 ## Time between pictures…
-![Figure 10](https://github.com/avifarah/Rotate.Pictures/blob/master/images/TimeBetweenPictures.png)
-[_Figure 10 Time between pictures_]
+![Figure 11](https://github.com/avifarah/Rotate.Pictures/blob/master/images/TimeBetweenPictures.png)
+[_Figure 11 Time between pictures_]
 
-See _Figure 8_ above for the Tools menu.
+See _Figure 9_ above for the Tools menu.
 
 **Comment:**	The dialog does not have taskbar but you may drag it by selecting, holding and dragging any background area.
 
@@ -215,14 +215,14 @@ This option is equivalent to configuration option:
 (see _Listing 1_ above).  Setting the value in the configuration file to a non-number, 0 or a negative number, will not take effect and the program will reset the value to 10 seconds between pictures.
 
 ## Pictures meta data…
-![Figure 11](https://github.com/avifarah/Rotate.Pictures/blob/master/images/PictureMetaDataDetails.png)
-[_Figure 11 Picture meta data details_]
+![Figure 12](https://github.com/avifarah/Rotate.Pictures/blob/master/images/PictureMetaDataDetails.png)
+[_Figure 12 Picture meta data details_]
 
-See _Figure 8_ of the Tools menu option dropdown.
+See _Figure 9_ of the Tools menu option dropdown.
 
 **Comment:**	Since this menu option allows for changes in the loaded picture folder(s) this option will not be available while the program loads the picture collection information.  Therefore, in the beginning and depending on the number of pictures that you have for the program to know about, the **Picture meta data…** option will be greyed out.
 
-**Comment:**    While pictures are being loaded the taskbar will display the folder that is being loaded (to the right of the label **Retrieving:**) ![Figure 12](https://github.com/avifarah/Rotate.Pictures/blob/master/images/DisplayFolderLoading.jpg) [_Figure 12_].  The **Retrieving** label as well as the area displaying the folders being loaded will disapear once all pictures are loaded.
+**Comment:**    While pictures are being loaded the taskbar will display the folder that is being loaded (to the right of the label **Retrieving:**) ![Figure 13](https://github.com/avifarah/Rotate.Pictures/blob/master/images/DisplayFolderLoading.jpg) [_Figure 13_].  The **Retrieving** label as well as the area displaying the folders being loaded will disapear once all pictures are loaded.
 
 **Comment:**	The **Picture meta data details** dialog does not have taskbar but you may drag it by selecting, holding and dragging any background area.
 
@@ -255,13 +255,13 @@ The “R” button at the end of the line will restore original value: ".mov;.av
 **Comment:**	When selecting the OK button of the **Pictures meta data details** dialog you will:
 * Reload all pictures in the Picture(s) folder textbox
 * Reset historic picture buffer to empty
-* Set the do-not-display picture set to empty.  If you wish to preserve the do-not-display pictures, then you should first select the _Manage no-display pictures-list…_ menu item and save the list to a file (see _Figure 14_ below) and save the pictures for retreival after you save the _Picture meta data..._.
+* Set the do-not-display picture set to empty.  If you wish to preserve the do-not-display pictures, then you should first select the _Manage no-display pictures-list…_ menu item and save the list to a file (see _Figure 15_ below) and save the pictures for retreival after you save the _Picture meta data..._.
 
 **Comment:**	You should select the OK button when one of those meta data changes.  Otherwise, select the cancel button.  If the meta data did not change, but you added pictures or deleted pictures, you may still run through the process of reloading all pictures.
 
 # Picture buffer depth...
-![Figure 13](https://github.com/avifarah/Rotate.Pictures/blob/master/images/PictureBufferDepth.png)
-_Figure 13 Picture buffer depth_
+![Figure 14](https://github.com/avifarah/Rotate.Pictures/blob/master/images/PictureBufferDepth.png)
+_Figure 14 Picture buffer depth_
 
 Comment:	The dialog does not have taskbar, but you may drag it by selecting, holding and dragging any background area.
 
@@ -281,12 +281,12 @@ Is equivalent to resetting the value of configuration key “On start image rota
 The red-circle-with-a-backslash-line-through-it-on-a-white-background button, the third icon from the right, in _Figure 3_ ![Figure 3](https://github.com/avifarah/Rotate.Pictures/blob/master/images/RotatingMode.png), allows you to select a picture that you wish not to see again.  This option will not delete the picture from your collection, the system will just skip the picture if the random picture rotation decides that its time to display this very picture.
 
 The **Manage no-display pictures-list…** manages that list.
-![Figure 14](https://github.com/avifarah/Rotate.Pictures/blob/master/images/NoDisplayPictures.png)
-[_Figure 14_]
+![Figure 15](https://github.com/avifarah/Rotate.Pictures/blob/master/images/NoDisplayPictures.png)
+[_Figure 15_]
 
 The menu option for displaying this dialog will not be available while the program reads the collection of pictures.  This is because the index to the pictures is not complete until the collection is completely read.
 
-The columns of the list of pictures is (see _Figure 14_ above):
+The columns of the list of pictures is (see _Figure 15_ above):
 * Garbage-can icon that allows the user to remove the picture from the do-not-display-list
 * Icon size display of the picture itself
 * Index of picture.  This is an internal index that will change if you add or subtract pictures from your collection.
@@ -303,8 +303,8 @@ The **Clear** button will clear the do-not-display selection.
 The solution is a relatively simple MVVM project, resulting in an executable that is less than a 1 MB. 
 
 ## Model
-![Figure 15](https://github.com/avifarah/Rotate.Pictures/blob/master/images/Model.jpg)
-[_Figure 15_]
+![Figure 16](https://github.com/avifarah/Rotate.Pictures/blob/master/images/Model.jpg)
+[_Figure 16_]
 
 The model, represented by the **PictureModel** class, is a file name repository.  **PictureModel** relies on the **PictureCollection** class that stores all the file names in the directories provided in the "Initial Folders" of the configuration file, filtered by the allowable extensions.
 
@@ -328,7 +328,7 @@ return _picCollection[index];
 ```
 
 ## ViewModel
-![Figure 16](https://github.com/avifarah/Rotate.Pictures/blob/master/images/ViewModel.jpg) [_Figure 16_]
+![Figure 17](https://github.com/avifarah/Rotate.Pictures/blob/master/images/ViewModel.jpg) [_Figure 17_]
 
 The ViewModel, for example **MainWindowViewModel** drives the View, **MainWindow**.  The ViewModel section includes other window controls, that are used to display and alter information provided in the .config file.
 
