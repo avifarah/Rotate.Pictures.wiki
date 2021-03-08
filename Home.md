@@ -12,7 +12,7 @@ The purpose of this solution is to display pictures in a random fashion, similar
 [_Figure 2.  A snapshot of the program_]
 
 # The display is composed of
-* Menu, see top left of Figure 2 (menu has **Tools** and **Stretch mode...**)
+* Menu, see top left of _Figure 2_ (menu has **Tools** and **Stretch mode...**)
 * Picture, occupying the majority of the display real estate of the window
 * Bottom bar, aka status bar, appearing mostly in yellow background, containing both information and actions controls
 
@@ -34,7 +34,7 @@ The red-circle-with-a-backslash-line-through-it-on-a-white-background button, to
 # Preparing for Installation
 Modify the App.config (or Rotate.Pictures.exe.Config) file to make the changes prior to running the application.  Modify the App.Config if you are about to compile the source code, compiling the source code will take App.config and generate Rotate.Pictures.exe.  If you will copy the Release directory only then modify the Rotate.Pictures.exe.Config.  App.config (or Rotate.Pictures.exe.Config) is divided into sections.  The sections that you are interested in for modification are: `appSettings` and `log4net`.  Modify the **value** entries in the appSettings section as per the comments in the section.
 
-I recommend that you modify the **value** entry of three (3) entries of the **appSettings** section and **value** entry of the type **log4net.Util.PatternString** in the **log4net** section.
+I recommend that you modify the **value** entry of three (3) entries of the **appSettings** section as in _listing 1_ and one (1) **value** entry of the type **log4net.Util.PatternString** in the **log4net** section.
 
 ### appSetting section
 1. Modify the **value** entry of **Initial Folders**, enter the directory from where you wish pictures to be extracted.  The program extract pictures from these directory(ies) and all of their subdirectories.  If you have more than one root directory then separate those root directories with a semicolon.  
@@ -122,11 +122,12 @@ The app.config (or Rotate.Pictures.exe.Config), are an XML formatted file.  If y
 ```
 _Listing 1_
 
-Most all of the entries in the appSettings section of the configuration file in Listing 1 above, can be done from within the running program.  The changes to the next section, **log4net** (see Listing 2 below) cannot be done except in the configuration file.
+Most all of the entries in the appSettings section of the configuration file in _Listing 1_ above, can be done from within the running program.  The changes to the next section, **log4net** (see _Listing 2_ below) cannot be done except in the configuration file.
 
-The second section of interest is **log4net** instructs the program to automatically generate an empty log file and in case of an error the error will be saved in that file (and it will no longer be empty).  This log file will reside in your %temp% directory.  (If you are not familiar with this, %temp%, notation then open your file browser and enter **%temp%** in the address bar to discover your %temp% directory.)  If you prefer not to record errors then erase the default entry of: `${temp}\Logs\RotatePictures\RotatePictures.%date{yyyyMMdd}.log` and set the **value** of the **log4net.Util.PatternString** file type to: `<file type="log4net.Util.PatternString" value="" />`, or else enter another file path.  (See Listing 2 below).
+### log4net section
+The second section of interest is **log4net** instructs the program to automatically generate an empty log file and in case of an error the error will be saved in that file (and it will no longer be empty).  This log file will reside in your %temp% directory.  (If you are not familiar with this, %temp%, notation then open your file browser and enter **%temp%** in the address bar to discover your %temp% directory.)  If you prefer not to record errors then erase the default entry of: `${temp}\Logs\RotatePictures\RotatePictures.%date{yyyyMMdd}.log` and set the **value** of the **log4net.Util.PatternString** file type to: `<file type="log4net.Util.PatternString" value="" />`, or else enter another file path.  (See _Listing 2_ below).
 
-Obviously, if there was an error, I will appreciate it if you let me know by entering an **issue** in the **Issues** section of the repository.  Please enter as many details as you can, including the content of the log file. ![Figure 6](https://github.com/avifarah/Rotate.Pictures/blob/master/images/NewIssue-2.png) _Figure 6_
+Obviously, if there was an error, I will appreciate it if you let me know by entering an **issue** in the **Issues** section of the repository.  Please enter as many details as you can, including the content of the log file. ![Figure 6](https://github.com/avifarah/Rotate.Pictures/blob/master/images/NewIssue-2.png) [_Figure 6_]
 
 ```
 <log4net>
@@ -163,22 +164,22 @@ _Listing 2_
 Installation itself is copy-paste installation.  After compiling in “Release” mode copy all of the contents of the bin\Release folder to wherever you wish to “install” the program.  Then for your convenience you may set a screen shortcut, a taskbar shortcut or a start shortcut.
 
 # Running the program
-After you start running the program you may change most of the meta data values through two menu item selection: Tools and Stretch Mode…, see Figure 7
+After you start running the program you may change most of the meta data values through the two menu items: **Tools** and **Stretch Mode…**.
 ![Figure 7](https://github.com/avifarah/Rotate.Pictures/blob/master/images/TopMenuItems.png)
-_Figure 7 Top menu_
+[_Figure 7 Top menu_]
 
 ## The Tools menu
 ![Figure 8](https://github.com/avifarah/Rotate.Pictures/blob/master/images/ToolsMenu.png)
-_Figure 8 Tools menu_
+[_Figure 8 Tools menu_]
 
 The Tools set of menus options, control most of the options in the configuration.  We will delve into it after we look into the **Stretch Mode…** menu item.
 
 ## **Stretch Mode…** menu item
 Selecting **Stretch Mode...** menu item will yield:
 ![Figure 9](https://github.com/avifarah/Rotate.Pictures/blob/master/images/StretchMode.png)
-_Figure 9_
+[_Figure 9_]
 
-The picture displayed in Figure 2 is in the **Uniform** stretch mode.
+The picture displayed in _Figure 2_ is in the **Uniform** stretch mode.
 
 **Comment:**	The dialog does not have taskbar but you may drag it by selecting, holding and dragging any background area.
 Setting an option in the **Stretch Mode..." dialog is equivalent to selecting one of the configuration setting options (int Listing 3) for the **key="Image stretch"** (see Listing 1 above):
