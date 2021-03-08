@@ -313,29 +313,47 @@ The model also relies on the **SelectionTracker** class that stores the file nam
 Lastly, the model also relies on the **PicturesToAvoidCollection** class to keep track of the pictures to avoid displaying.
 
 The ViewModel, **MainWindowViewModel**, holds a reference to the model, though it does not instantiate the class. which is left to a factory:
-	`_model = (PictureModel)ModelFactory.Inst.Create("PictureFileRepository");`
-The model, PictureModel, loads the pictures asynchronously:
-	_taskModel = Task.Run(() => RetrievePictures(), _cts.Token);
+
+`_model = (PictureModel)ModelFactory.Inst.Create("PictureFileRepository");`
+
+The model, **PictureModel**, loads the pictures asynchronously:
+
+`_taskModel = Task.Run(() => RetrievePictures(), _cts.Token);`
+
 Thereafter the pictures are selected in a random fashion:
-	var cnt = _picCollection.Count;
-	var index = _rand.Next(cnt);
-	return _picCollection[index];
+```
+var cnt = _picCollection.Count;
+var index = _rand.Next(cnt);
+return _picCollection[index];
+```
 
-ViewModel
-The ViewModel, for example MainWindowViewModel drives the View, MainWindow.  The ViewModel section includes other window controls, that are used to display and alter information provided in the .config file.
-Communication between the ViewModels
-The purpose of the MVVM pattern is to separate concerns between the disparate logical components, so the View is responsible for the display of information only which is separate from the model that is responsible for retrieving and saving data which is separate from the “glue” between them called the ViewModel.  
-However, we need to communicate between the various ViewModel components and we should not let one ViewModel component hold an instance of another ViewModel component.  The communication between the ViewModel components is done through a Messenger, creatively named Messenger.
+## ViewModel
+![Figure 16](https://github.com/avifarah/Rotate.Pictures/blob/master/images/ViewModel.jpg) [_Figure 16_]
+
+The ViewModel, for example **MainWindowViewModel** drives the View, **MainWindow**.  The ViewModel section includes other window controls, that are used to display and alter information provided in the .config file.
+
+** Communication between the ViewModels
+The purpose of the MVVM pattern is to separate concerns between the disparate logical components, so the View is responsible for the display of information only.  The information to be displayed comes from the model that is responsible for retrieving and saving the data, which is separate from the “glue” between them called the ViewModel.
+
+However, at times, we need to communicate between the various ViewModel components and we should not let one ViewModel component hold an instance of another ViewModel component.  The communication between the ViewModel components is done through a Messenger, creatively named **Messenger**.
+
 The recipient of a message needs to register and potentially unregister the message.  Between the time that the message is registered and before it is unregistered, any class can send the registered message to be handled by the class that registered to handle the message.
-The ViewModel FileTypesToRotateViewModel registers the message SelectedMetadataMessage and processes requests as follows:
 
-Step 1
+The ViewModel **FileTypesToRotateViewModel** registers the message ****SelectedMetadataMessage and processes requests as follows:
+
+### Step 1
 Register the message:
-	Messenger.DefaultMessenger.Register<SelectedMetadataMessage>(
-		this, OnMetaDataProcess, MessageContext.SelectedMetadataViewModel);
-The third (3rd) parameter, MessageContext.SelectedMetadataViewModel, is a string used as context for the message.  Context, in this scenario, is a differentiating mechanism for messages.
-This registering class, FileTypesToRotateViewModel, is not instantiated until the Main Window, MainWindowViewModel, asks for it be instantiated, and as such it cannot receive nor handle messages until it is instantiated.
-Step 2
+
+```
+Messenger.DefaultMessenger.Register<SelectedMetadataMessage>(
+	this, OnMetaDataProcess, MessageContext.SelectedMetadataViewModel);
+```
+
+The third (3rd) parameter, **MessageContext.SelectedMetadataViewModel**, is a string used as context for the message.  Context, in this scenario, is a differentiating mechanism for messages.
+
+This registering class, **FileTypesToRotateViewModel**, is not instantiated until the Main Window, **MainWindowViewModel**, asks for it be instantiated, and as such it cannot receive nor handle messages until it is instantiated.
+
+### Step 2
 Upon selecting the menu item Tools / Pictures meta data…
  
 The command processing for this menu item, part of the MainWindowViewModel, calls: 
