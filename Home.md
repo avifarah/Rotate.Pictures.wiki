@@ -361,15 +361,14 @@ This registering class, **FileTypesToRotateViewModel**, cannot handle messages u
 #### Step 2
 Upon selecting the menu item Tools / Pictures meta data… ![Figure 9](https://github.com/avifarah/Rotate.Pictures/blob/master/images/ToolsMenu.png) [Figure 6] The command processing for this menu item, part of the MainWindowViewModel, calls: 
 ```
-        _pictureMetadataSvc.ShowDetailDialog(metaData);
+_pictureMetadataSvc.ShowDetailDialog(metaData);
 ```
 Where the parameter, **metaData**, is the data needed to populate the View, **FileTypesToRotateView** and **_pictureMetadataSvc** is an instance of the service class, **FileTypeToRotateService**, responsible for displaying the **FileTypesToRotateView** window, as a dialog.  The **metaData** parameter will be passed on in the **SelectedMetadataMessage** message, after the **FileTypesToRotateView** window was created by the service, **FileTypeToRotateService**.  The metaData will be sent via the following message:
 ```
-	Messenger.DefaultMessenger.Send(
-		new SelectedMetadataMessage(metadata),
-		MessageContext.SelectedMetadataViewModel);
+Messenger<SelectedMetadataMessage>.Instance.Send(
+    new SelectedMetadataMessage(metadata), MessageContext.SelectedMetadataViewModel);
 ```
-[_Listing 4_]
+#### Step 3
 
 FileTypesToRotateViewModel’s callback method, OnMetaDataProcess (see Step 1 registration), processes the message, in our case the callback displays the information within the window, FileTypesToRotateView.
 On the way back
