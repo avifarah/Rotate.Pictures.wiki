@@ -369,7 +369,7 @@ Where the parameter, **metaData**, is the data needed to populate the View, **Fi
 		new SelectedMetadataMessage(metadata),
 		MessageContext.SelectedMetadataViewModel);
 ```
-[_Step 4_]
+[_Listing 4_]
 
 FileTypesToRotateViewModel’s callback method, OnMetaDataProcess (see Step 1 registration), processes the message, in our case the callback displays the information within the window, FileTypesToRotateView.
 On the way back
