@@ -370,17 +370,22 @@ Messenger<SelectedMetadataMessage>.Instance.Send(
 ```
 #### Step 3
 
-FileTypesToRotateViewModel’s callback method, OnMetaDataProcess (see Step 1 registration), processes the message, in our case the callback displays the information within the window, FileTypesToRotateView.
-On the way back
-When the user selects the OK button, in the FileTypesToRotateView class, the above three (3) steps are used again to update the result of the window.  The main window’s ViewModel, MainWindowViewModel, register this same SelectedMetadataMessage but a different context.
-Step 1
-	Messenger.DefaultMessenger.Register<SelectedMetadataMessage>(
-		this, OnSetMetadataAction, MessageContext.SetMetadata);
-Step 2
-The handling of the OK button in the FileTypesToRotateViewModel sends:
-	Messenger.DefaultMessenger.Send(
-		new SelectedMetadataMessage(metadata),
-		MessageContext.SetMetadata);
+**FileTypesToRotateViewModel**’s callback method, **OnMetaDataProcess** (see Step 1 registration), processes the message, in our case the callback displays the information within the window, **FileTypesToRotateView**.
+
+### On the way back
+When the user selects the OK button, in the **FileTypesToRotateView** class, the above three (3) steps are used again to update the result of the window.  The main window’s ViewModel, **MainWindowViewModel**, register this same **SelectedMetadataMessage** but a different context.
+#### Step 1
+Register the **SelectedMetadataMessage** is register in the MainWindow, now the MainWindow is the recepient of the message.
+```
+Messenger<SelectedMetadataMessage>.Instance.Register(
+    this, OnSetMetadataAction, MessageContext.SetMetadata);
+```
+#### Step 2
+The handling of the OK button in the **FileTypesToRotateViewModel** sends:
+```
+await Task.Run(() => Messenger<SelectedMetadataMessage>.Instance.Send(
+new SelectedMetadataMessage(metadata), MessageContext.SetMetadata));
+```
 Then still part of handling the OK button, FileTypesToRotateViewModel unregisters from the SelectedMetadataMessage message:
 	Messenger.DefaultMessenger.Unregister(
 		this, 
