@@ -384,47 +384,53 @@ Messenger<SelectedMetadataMessage>.Instance.Register(
 The handling of the OK button in the **FileTypesToRotateViewModel** sends:
 ```
 await Task.Run(() => Messenger<SelectedMetadataMessage>.Instance.Send(
-new SelectedMetadataMessage(metadata), MessageContext.SetMetadata));
+    new SelectedMetadataMessage(metadata), MessageContext.SetMetadata));
 ```
-Then still part of handling the OK button, FileTypesToRotateViewModel unregisters from the SelectedMetadataMessage message:
-	Messenger.DefaultMessenger.Unregister(
-		this, 
-		MessageContext.SelectedMetadataViewModel);
-The Unregister is necessary, otherwise every time the window FileTypesToRotateView is instantiated a new call to the register will happen which will duplicate and triplicate the handling.
-Step 3 
+Then still part of handling the OK button, **FileTypesToRotateViewModel** unregisters from the **SelectedMetadataMessage** message:
+```
+Messenger<SelectedMetadataMessage>.Instance.Unregister(
+    this, MessageContext.SelectedMetadataViewModel);
+```
+The Unregister is necessary, otherwise every time the window **FileTypesToRotateView** is instantiated a new call to the register will happen which will duplicate and triplicate the handling.
+#### Step 3 
 MainWindowViewModel handles the updates from the FileTypesToRotateViewModel.
-View
-Satisfying the MVVM equation
+
+## View
+### Satisfying the MVVM equation
 The views are Xaml defined controls.  Each View control instantiates the appropriate ViewModel class and assigns its DataContext to it.  However, the View does not instantiate the ViewModel directly, it calls a factory class.
+```
 	DataContext = VmFactory.Inst.Create(this);
-The VmFactory class is a simple class using reflection to instantiate the ViewModel class.
-Handling Errors
+```
+The **VmFactory** class is a simple class using reflection to instantiate the ViewModel class.
+### Handling Errors
 The FileTypesToRotateView needs to handle errors.  The XAML file adds the following template
+```
 <Grid.Resources>
-			<Style TargetType="{x:Type TextBox}">
-				<Setter Property="Validation.ErrorTemplate">
-					<Setter.Value>
-						<ControlTemplate>
-							<StackPanel>
-								<AdornedElementPlaceholder>
-									<Border BorderBrush="Red" BorderThickness="2"/>
-								</AdornedElementPlaceholder>
-								<ItemsControl ItemsSource="{Binding}">
-									<ItemsControl.ItemTemplate>
-										<DataTemplate>
-											<TextBlock x:Name="ErrorText" 
-												Text="{Binding ErrorContent}" 
-												Foreground="Red"/>
-										</DataTemplate>
-									</ItemsControl.ItemTemplate>
-								</ItemsControl>
-							</StackPanel>
-						</ControlTemplate>
-					</Setter.Value>
-				</Setter>
-			</Style>
-		</Grid.Resources>
- Which paints the border of the TextBox containing the error red and displays the error message under the TextBox.
+   <Style TargetType="{x:Type TextBox}">
+      <Setter Property="Validation.ErrorTemplate">
+         <Setter.Value>
+            <ControlTemplate>
+               <StackPanel>
+                  <AdornedElementPlaceholder>
+                     <Border BorderBrush="Red" BorderThickness="2"/>
+                  </AdornedElementPlaceholder>
+                  <ItemsControl ItemsSource="{Binding}">
+                     <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                           <TextBlock x:Name="ErrorText"
+                              Text="{Binding ErrorContent}"
+                              Foreground="Red"/>
+                        </DataTemplate>
+                     </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+               </StackPanel>
+            </ControlTemplate>
+         </Setter.Value>
+       </Setter>
+   </Style>
+</Grid.Resources>
+```
+Which paints the border of the TextBox containing the error red and displays the error message under the TextBox.
 The TextBox that is needs to opt into the error program needs to mark its binding with ValidatesOnDataErrors=True, and potentially ValidatesOnExceptions=True, as follows:
 		<TextBox x:Name="InitialFolder" Grid.Row="1" Grid.Column="1" 
 			Grid.ColumnSpan="2" Margin="0,3,2,16"
