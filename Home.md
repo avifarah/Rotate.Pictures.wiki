@@ -431,24 +431,30 @@ The FileTypesToRotateView needs to handle errors.  The XAML file adds the follow
 </Grid.Resources>
 ```
 Which paints the border of the TextBox containing the error red and displays the error message under the TextBox.
-The TextBox that is needs to opt into the error program needs to mark its binding with ValidatesOnDataErrors=True, and potentially ValidatesOnExceptions=True, as follows:
-		<TextBox x:Name="InitialFolder" Grid.Row="1" Grid.Column="1" 
-			Grid.ColumnSpan="2" Margin="0,3,2,16"
-				 Text="{Binding PictureFolders, 
-					Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, 
-					ValidatesOnDataErrors=True, ValidatesOnExceptions=True}"
-				 ToolTip=
-					"You may specify more than one full-pathed folder.  Folders are semicolon separated" 
-				ToolTipService.ShowDuration="30000" />
 
-Then the VM, FileTypesToRotateViewModel, in addition to implementing the INotifyPropertyChanged it needs to implement IDataErrorInfo.
-I accomplished it through a class, ViewModelBase, that FileTypesToRotateViewModel inherits.
-The ViewModelBase implements both INotifyPropertyChanged and IDataErrorInfo.  We will concentrate on the IDataErrorInfo.  The IDataErrorInfo calls for two (2) properties:
+The TextBox that is needs to opt into the error program needs to mark its binding with `ValidatesOnDataErrors=True`, and potentially `ValidatesOnExceptions=True`, as follows:
+```
+<TextBox x:Name="InitialFolder" Grid.Row="1" Grid.Column="1" 
+   Grid.ColumnSpan="2" Margin="0,3,2,16"
+   Text="{Binding PictureFolders, 
+   Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, 
+   ValidatesOnDataErrors=True, ValidatesOnExceptions=True}"
+   ToolTip=
+      "You may specify more than one full-pathed folder.  Folders are semicolon separated" 
+   ToolTipService.ShowDuration="30000" />
+```
+Then the VM, **FileTypesToRotateViewModel**, in addition to implementing the **INotifyPropertyChanged** it needs to implement **IDataErrorInfo**.
+
+I accomplished it through a class, **ViewModelBase**, that **FileTypesToRotateViewModel** inherits.
+
+The **ViewModelBase** implements both **INotifyPropertyChanged** and **IDataErrorInfo**.  We will concentrate on the **IDataErrorInfo**.  The **IDataErrorInfo** calls for two (2) properties:
+```
 public string this[string propertyName] { get { ... } }
 
 public string Error { get { ... } }
+```
 
-They way the ViewModelBase class implements it is separating the base class from the rules.  The base class defines an ErrBinder class and a dictionary of (property name, ErrBinder instance), _errBinderMap:
+They way the **ViewModelBase** class implements it is separating the base class from the rules.  The base class defines an ErrBinder class and a dictionary of (property name, ErrBinder instance), _errBinderMap:
 private readonly Dictionary<string, ErrBinder> _errBinderMap = new Dictionary<string, ErrBinder>();
 Then a rule agnostic AddRule method:
 protected void AddRule(string propertyName, Func<bool> ruleDelegate, string errorMessage)
