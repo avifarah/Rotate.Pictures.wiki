@@ -344,25 +344,23 @@ The recipient of a message needs to register and potentially unregister the mess
 The best way to understand how the registration is done see the class **MessengerTest** in the **UnitTestRotate.Pictures** project.
 ![Figure 18](https://github.com/avifarah/Rotate.Pictures/blob/master/images/MessengerTest.jpg) [_Figure 18_]
 
-The ViewModel **FileTypesToRotateViewModel** registers the message 
+The ViewModel **FileTypesToRotateViewModel**, for example, registers the message **SelectedMetadataMessage** and processes requests as follows:
 
-### SelectedMetadataMessage and processes requests as follows:
-
-### Step 1
-Register the message:
+#### Step 1
+The recepient of the message registers the message:
 
 ```
-Messenger.DefaultMessenger.Register<SelectedMetadataMessage>(
-	this, OnMetaDataProcess, MessageContext.SelectedMetadataViewModel);
+Messenger<SelectedMetadataMessage>.Instance.Register(
+    this, OnMetaDataProcess, MessageContext.SelectedMetadataViewModel);
 ```
 
-The third (3rd) parameter, **MessageContext.SelectedMetadataViewModel**, is a string used as context for the message.  Context, in this scenario, is a differentiating mechanism for messages.
+The third (3rd) parameter, **MessageContext.SelectedMetadataViewModel**, is a string used as context for the message.  Context, in this scenario, is a differentiating mechanism for messages.  The very same message may have different processing depending on the context.
 
-This registering class, **FileTypesToRotateViewModel**, is not instantiated until the Main Window, **MainWindowViewModel**, asks for it be instantiated, and as such it cannot receive nor handle messages until it is instantiated.
+This registering class, **FileTypesToRotateViewModel**, cannot handle messages until it registers the message handling, which happens when the class is instantiated.
 
 ### Step 2
-Upon selecting the menu item Tools / Pictures meta data…
- 
+Upon selecting the menu item Tools / Pictures meta data… 
+![Figure 9](https://github.com/avifarah/Rotate.Pictures/blob/master/images/ToolsMenu.png) [Figure 6]
 The command processing for this menu item, part of the MainWindowViewModel, calls: 
 	_pictureMetadataService.ShowDetailDialog(metaData);
 Where the parameter, metaData, is the data needed to populate the View, FileTypesToRotateView and _pictureMetadataService is an instance of the service, FileTypeToRotateService, responsible for displaying the FileTypesToRotateView window, as a dialog.  The metaData parameter will be passed on in the SelectedMetadataMessage message, after the FileTypesToRotateView window was created by the service, FileTypeToRotateService.  The metaData will be sent via the following message:
