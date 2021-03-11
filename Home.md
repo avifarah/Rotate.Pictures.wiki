@@ -593,56 +593,65 @@ public class LinqComparer<TSource> : IEqualityComparer<TSource>
     public int GetHashCode(TSource x) => 0;
 }
 ```
-This last `GetHashCode(TSource x) => 0` is an issue for a large set, a return of 0 for every GetHashCode() means that a full comparison will be done on every comparison, as opposed to leverage integer comparison via the HashCode.
-As such we will include a different approach.  LinqComparer will be as follows:
+This last `GetHashCode(TSource x) => 0` is an issue for a large set, a return of 0 for every `GetHashCode()` means that a full comparison will be done on every comparison, as opposed to leverage integer comparison via the HashCode.
+
+As such we will include a different approach.  **LinqComparer** will be as follows:
+```
 public class LinqComparer<TSource> : IEqualityComparer<TSource>
 {
-	private readonly Func<TSource, TSource, bool> _linqCmp;
-	private readonly Func<TSource, int> _hashCode;
- 
-	public LinqComparer(Func<TSource, TSource, bool> cmp, 
-			Func<TSource, int> hashCode = null)
-	{
-		_linqCmp = cmp ?? throw new ArgumentException(
-				@"comparison function may not be null", nameof(cmp));
-		_hashCode = hashCode ?? (T => 0);
-	}
- 
-	public bool Equals(TSource x, TSource y) => _linqCmp(x, y);
-	public int GetHashCode(TSource x) => _hashCode(x);
+    private readonly Func<TSource, TSource, bool> _linqCmp;
+    private readonly Func<TSource, int> _hashCode;
+
+    public LinqComparer(Func<TSource, TSource, bool> cmp, 
+        Func<TSource, int> hashCode = null)
+    {
+        _linqCmp = cmp ?? throw new ArgumentException(
+            @"comparison function may not be null", nameof(cmp));
+        _hashCode = hashCode ?? (T => 0);
+    }
+
+    public bool Equals(TSource x, TSource y) => _linqCmp(x, y);
+    public int GetHashCode(TSource x) => _hashCode(x);
 }
-And the LinqExtensions class will be:
+```
+And the **LinqExtensions** class will be:
+```
 public static class LinqExtensions
 {
-	public static IEnumerable<T> Union<T>(
-				this IEnumerable<T> a,
-				IEnumerable<T> b,
-				Func<T, T, bool> cmpr, 
-				Func<T, int> hashCode = null) => 
-		a.Union(b, new LinqComparer<T>(cmpr, hashCode));
+    public static IEnumerable<T> Union<T>(
+        this IEnumerable<T> a,
+        IEnumerable<T> b,
+        Func<T, T, bool> cmpr, 
+        Func<T, int> hashCode = null) => 
+            a.Union(b, new LinqComparer<T>(cmpr, hashCode));
 }
-Now calling the Union method is formed as follows:
-	_stillExt.Union(_motionExt,
-		(x, y) => string.Compare(x, y, StringComparison.OrdinalIgnoreCase) == 0),
-		x => x.ToLower().GetHashCode());
-And LinqComparer is as follows:
+```
+Now calling the **Union** method is formed as follows:
+```
+_stillExt.Union(_motionExt,
+    (x, y) => string.Compare(x, y, StringComparison.OrdinalIgnoreCase) == 0),
+    x => x.ToLower().GetHashCode());
+```
+And **LinqComparer** is as follows:
+```
 public class LinqComparer<TSource> : IEqualityComparer<TSource>
 {
-	private readonly Func<TSource, TSource, bool> _linqCmp;
-	private readonly Func<TSource, int> _hashCode;
- 
-	public LinqComparer(Func<TSource, TSource, bool> cmp, 
-		Func<TSource, int> hashCode = null)
-	{
-		_linqCmp = cmp ?? throw new ArgumentException(
-				@"comparison function may not be null", nameof(cmp));
-		_hashCode = hashCode ?? (T => 0);
-	}
- 
-	public bool Equals(TSource x, TSource y) => _linqCmp(x, y);
-	public int GetHashCode(TSource x) => _hashCode(x);
+    private readonly Func<TSource, TSource, bool> _linqCmp;
+    private readonly Func<TSource, int> _hashCode;
+
+    public LinqComparer(Func<TSource, TSource, bool> cmp, 
+        Func<TSource, int> hashCode = null)
+    {
+        _linqCmp = cmp ?? throw new ArgumentException(
+            @"comparison function may not be null", nameof(cmp));
+        _hashCode = hashCode ?? (T => 0);
+    }
+
+    public bool Equals(TSource x, TSource y) => _linqCmp(x, y);
+    public int GetHashCode(TSource x) => _hashCode(x);
 }
-Achieving our goal of using a lambda expression for the comparison of the Union() method.
-Conclusion
+```
+Achieving our goal of using a lambda expression for the comparison of the **Union()** method.
+# Conclusion
 We have achieved separation of concerns and a working picture rotation application.
 
