@@ -1,5 +1,5 @@
 # **Rotating picture display**
-## Your pictures that reside on your computer disk and network disks
+## Display pictures that reside on your computer disk and network disks
 ### Source code location: [https://github.com/avifarah/Rotate.Pictures](https://github.com/avifarah/Rotate.Pictures)
 #### Original writeup in: [https://www.codeproject.com/Articles/1204207/Rotating-Picture-Display](https://www.codeproject.com/Articles/1204207/Rotating-Picture-Display)
 
