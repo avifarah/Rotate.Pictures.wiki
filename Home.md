@@ -97,7 +97,7 @@ The app.config (or Rotate.Pictures.exe.Config), are an XML formatted file.  If y
   <add key="On start image rotating" value="True" />
 
   <!-- I recommend not playing with this "Visual heartbeat" value.  This value 
-       given in milliseconds determines how often the system will check for an
+       given in milliseconds determines how often the system will check for a
        display update.  For example the progress bar depends on this heart-beat.
   -->
   <add key="Visual heartbeat" value="400" />
