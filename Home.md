@@ -32,7 +32,9 @@ Next on the bottom bar is a progress bar that displays the time progress to movi
 The red-circle-with-a-backslash-line-through-it-on-a-white-background button, to the right of the progress bar and the third icon left from the right arrow control, in _Figure 3_ and in _Figure 4_, allows you to select the current picture not to be displayed any longer.  This action will not physically delete the picture from the disk, it will only avoid displaying it.
 
 # Preparing for Installation
-Modify the App.config (or Rotate.Pictures.exe.Config) file to make the changes prior to running the application.  Modify the App.Config if you are about to compile the source code, compiling the source code will take App.config and generate Rotate.Pictures.exe.  If you will copy the Release directory only then modify the Rotate.Pictures.exe.Config.  App.config (or Rotate.Pictures.exe.Config) is divided into sections.  The sections that you are interested in for modification are: `appSettings` and `log4net`.  Modify the **value** entries in the appSettings section as per the comments in the section.
+Modify the App.config (or Rotate.Pictures.exe.Config) file to make the configuration changes prior to running the application the first time.  Thereafter, you may modify the configuration values from within the running application.  Modify the App.Config if you are about to compile the source code, compiling the source code will take App.config and generate Rotate.Pictures.exe.config.  If you copy the Release directory only then modify the Rotate.Pictures.exe.Config.
+
+App.config (or Rotate.Pictures.exe.Config) is divided into sections.  The sections that you are interested in for modification are: `appSettings` and `log4net`.  Modify the **value** entries in the appSettings section as per the comments in the section.
 
 I recommend that you modify the **value** entry of three (3) entries of the **appSettings** section as in _listing 1_ and one (1) **value** entry of the type **log4net.Util.PatternString** in the **log4net** section.
 
