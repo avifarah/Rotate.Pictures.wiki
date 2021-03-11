@@ -43,7 +43,7 @@ I recommend that you modify the **value** entry of three (3) entries of the **ap
 1. Modify the **value** entry of **First picture to display**, there are a few places, like the very beginning before pictures are read where this **First picture to display** is an important filler.  
 1. Modify the **value** of entry **FilePath to save Pictures to avoid** to the location of the file where you wish to store all pictures that you wish not to be displayed but do not wish to delete them from you picture collection. 
 
-The app.config (or Rotate.Pictures.exe.Config), are an XML formatted file.  If you are not familiar with XML formatting, what you need to know is:
+The app.config (or Rotate.Pictures.exe.Config), are an XML formatted file.  If you are not familiar with XML formatting, then what you need to know is:
 1. _A comment is surrounded with `<!--` and `-->`._
 1. _A section is delimited by a name in angled brackets, so for example:  `<appSettings> ... </appSettings>` or `<log4net> ... </log4net>`._
 1. _In the **appSettings** section each entry is of the form `<add key="key-name" value="key-value" />`._
