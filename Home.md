@@ -454,121 +454,146 @@ public string this[string propertyName] { get { ... } }
 public string Error { get { ... } }
 ```
 
-They way the **ViewModelBase** class implements it is separating the base class from the rules.  The base class defines an ErrBinder class and a dictionary of (property name, ErrBinder instance), _errBinderMap:
+They way the **ViewModelBase** class implements it is separating the base class from the rules.  The base class defines an **ErrBinder** class and a dictionary of (property name, **ErrBinder** instance), **_errBinderMap**:
+```
 private readonly Dictionary<string, ErrBinder> _errBinderMap = new Dictionary<string, ErrBinder>();
-Then a rule agnostic AddRule method:
+```
+Then a rule agnostic **AddRule** method:
+```
 protected void AddRule(string propertyName, Func<bool> ruleDelegate, string errorMessage)
 {
-	var rv = new ErrBinder(ruleDelegate, errorMessage);
-	_errBinderMap.Add(propertyName, rv);
+    var rv = new ErrBinder(ruleDelegate, errorMessage);
+    _errBinderMap.Add(propertyName, rv);
 }
-That is used by the VM class, FileTypesToRotateViewModel.  This VM class knows what the rules should be and as such defines them.
-The ErrBinder class’s main function is to allow an error evaluation upon request through the method: ErrEvaluate(). 
+```
+That is used by the VM class, **FileTypesToRotateViewModel**.  This VM class knows what the rules should be and as such defines them.
+
+The **ErrBinder88 class’s main function is to allow an error evaluation upon request through the method: **ErrEvaluate()**. 
+```
 private class ErrBinder
 {
-	private readonly Func<bool> _ruleValidate;
-	private readonly string _message;
- 
-	internal ErrBinder(Func<bool> ruleValidate, string message)
-	{
-		_ruleValidate = ruleValidate;
-		_message = message;
-	}
- 
-	internal string Error { get; set; }
- 
-	internal bool HasError { get; set; }
- 
-	internal void ErrEvaluate()
-	{
-		Error = null;
-		HasError = false;
-		try
-		{
-			var rc = _ruleValidate();
-			HasError = !rc;
-			if (rc) return;
- 
-			Error = _message;
-			HasError = true;
-		}
-		catch (Exception e)
-		{
-			Error = e.Message;
-			HasError = true;
-		}
-	}
+    private readonly Func<bool> _ruleValidate;
+    private readonly string _message;
+
+    internal ErrBinder(Func<bool> ruleValidate, string message)
+    {
+        _ruleValidate = ruleValidate;
+        _message = message;
+    }
+
+    internal string Error { get; set; }
+
+    internal bool HasError { get; set; }
+
+    internal void ErrEvaluate()
+    {
+        Error = null;
+        HasError = false;
+        try
+        {
+            var rc = _ruleValidate();
+            HasError = !rc;
+            if (rc) return;
+
+            Error = _message;
+            HasError = true;
+        }
+        catch (Exception e)
+        {
+            Error = e.Message;
+            HasError = true;
+        }
+    }
 }
-Now filling in the implementation of IDataErrorInfo is easy:
+```
+Now filling in the implementation of **IDataErrorInfo** is easy:
+```
 public string this[string propertyName]
 {
-	get
-	{
-		if (!_errBinderMap.ContainsKey(propertyName)) return null;
-		_errBinderMap[propertyName].ErrEvaluate();
-		return _errBinderMap[propertyName].Error;
-	}
+    get
+    {
+        if (!_errBinderMap.ContainsKey(propertyName)) return null;
+        _errBinderMap[propertyName].ErrEvaluate();
+        return _errBinderMap[propertyName].Error;
+    }
 }
- 
+
 public string Error
 {
-	get
-	{
-		var errors = _errBinderMap.Values.Where(b => b.HasError).Select(b => b.Error);
-		return string.Join(Environment.NewLine, errors);
-	}
+    get
+    {
+        var errors =
+            _errBinderMap.Values
+            .Where(b => b.HasError)
+            .Select(b => b.Error);
+        return string.Join(Environment.NewLine, errors);
+    }
 }
+```
 
-In addition we need a HasErrors property, this method will allow us to set the CanExecute method on the OK button of the form.
+In addition we need a **HasErrors** property, this method will allow us to set the **CanExecute** method on the OK button of the form.
+```
 protected bool HasErrors
 {
-	get
-	{
-		var values = _errBinderMap.Values.ToList();
-		values.ForEach(b => b.ErrEvaluate());
-		return values.Any(b => b.HasError);
-	}
+    get
+    {
+        var values = _errBinderMap.Values.ToList();
+        values.ForEach(b => b.ErrEvaluate());
+        return values.Any(b => b.HasError);
+    }
 }
+```
+## Points of interest
+There are two types of extensions that we filter on: the still pictures extensions and the motion pictures extensions, therefore we need to filter all files based on the union of both sets of extensions.  Linq provides a **Union()** method.  This Linq **Union()** needs to compares objects for equality, so in our extensions case, it is sting comparison which, by default is case sensitive.  We are looking for case insensitive comparison, “.mov” is the same as “.MOV”.
 
-Points of interest
-There are two types of extensions that we filter on: the still pictures extensions and the motion pictures extensions, therefore we need to filter all files based on the union of both sets of extensions.  Linq provides a Union() method.  This Linq Union() needs to compares objects for equality, so in our extensions case it is sting comparison which by default is case sensitive.  We are looking for case insensitive comparison, “.mov” is the same as “.MOV”.
-Linq provides a Union() overload method with the following signature:
+Linq provides a **Union()** overload method with the following signature:
+```
 public static IEnumerable<TSource> Union<TSource>(this IEnumerable<TSource> first,
 	IEnumerable<TSource> second, IEqualityComparer<TSource> comparer)
-See the site http://sourceof.net, where Microsoft publishes the source code to .Net, then search for Enumerable.Union, searching for Union only yields too many hits.
-At this point we can provide a specific solution for our problem at hand but what we really would like is a generic solution where we could write the Union() method as follows:
-	_stillExt.Union(_motionExt,
-		(x, y) => string.Compare(x, y, StringComparison.OrdinalIgnoreCase) == 0);
-This is possible by defining our own LinqExtensions static class
+```
+See the site [http://sourceof.net](http://sourceof.net), where Microsoft publishes the source code to .Net, then search for **Enumerable.Union**, searching for Union only yields too many hits.
+
+At this point we can provide a specific solution for our problem at hand but what we really would like is a generic solution where we could write the **Union()** method as follows:
+```
+_stillExt.Union(_motionExt,
+    (x, y) => string.Compare(x, y, StringComparison.OrdinalIgnoreCase) == 0);
+```
+This is possible by defining our own **LinqExtensions** static class
+```
 public static class LinqExtensions
 {
-	public static IEnumerable<TSource> Union<TSource>(
-		this IEnumerable<TSource> first, 
-		IEnumerable<T> second, 
-		Func<TSource, TSource, bool> cmpr)
-	{
-		// This method calls Linq’s Union
-		return first.Union(second, new LinqComparer<TSource>(...));
-	}
+    public static IEnumerable<TSource> Union<TSource>(
+        this IEnumerable<TSource> first, 
+        IEnumerable<T> second, 
+        Func<TSource, TSource, bool> cmpr)
+    {
+        // This method calls Linq’s Union
+        return first.Union(second, new LinqComparer<TSource>(...));
+    }
 }
-LinqComparer will be a class that inherits from IEqualityComparer<in T> (see http://sourceof.net).  The IEqualityComparer<in T> interface demands implementation of:
+```
+**LinqComparer** will be a class that inherits from `IEqualityComparer<in T>` (see [http://sourceof.net](http://sourceof.net)).  The `IEqualityComparer<in T>` interface demands implementation of:
+```
 bool Equals(T x, T y);
 int GetHashCode(T obj);
+```
 So, for example:
+```
 public class LinqComparer<TSource> : IEqualityComparer<TSource>
 {
-	private readonly Func<TSource, TSource, bool> _linqCmp;
- 
-	public LinqComparer(Func<TSource, TSource, bool> cmp)
-	{
-		_linqCmp = cmp ?? throw new ArgumentException(
-			@"comparison function may not be null ", nameof(cmp));
-	}
- 
-	public bool Equals(TSource x, TSource y) => _linqCmp(x, y); 
-	public int GetHashCode(TSource x) => 0;
+    private readonly Func<TSource, TSource, bool> _linqCmp;
+
+    public LinqComparer(Func<TSource, TSource, bool> cmp)
+    {
+        _linqCmp = cmp ?? throw new ArgumentException(
+            @"comparison function may not be null ", nameof(cmp));
+    }
+
+    public bool Equals(TSource x, TSource y) => _linqCmp(x, y);
+    public int GetHashCode(TSource x) => 0;
 }
-This last GetHashCode(TSource x) => 0 is an issue for a large set, a return of 0 for every GetHashCode() means that a full comparison will be done on every comparison, as opposed to leverage integer comparison via the HashCode.
+```
+This last `GetHashCode(TSource x) => 0` is an issue for a large set, a return of 0 for every GetHashCode() means that a full comparison will be done on every comparison, as opposed to leverage integer comparison via the HashCode.
 As such we will include a different approach.  LinqComparer will be as follows:
 public class LinqComparer<TSource> : IEqualityComparer<TSource>
 {
