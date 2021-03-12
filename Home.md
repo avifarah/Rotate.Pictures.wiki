@@ -172,12 +172,12 @@ After you start running the program you may change most of the meta data values 
 
 ## **Stretch Mode…** menu item
 We will start with the second menu item.  Selecting **Stretch Mode...** menu item will yield:
-![Figure 10](https://github.com/avifarah/Rotate.Pictures/blob/master/images/StretchMode.png)
-[_Figure 10_]
+![Figure 9](https://github.com/avifarah/Rotate.Pictures/blob/master/images/StretchMode.png)
+[_Figure 9_]
 
 The picture displayed in _Figure 2_ is in the **Uniform** stretch mode.
 
-**Comment:**	The dialog, displayed in _Figure 10_, does not have taskbar but you may drag it by selecting, holding and dragging any background area.
+**Comment:**	The dialog, displayed in _Figure 9_, does not have taskbar but you may drag it by selecting, holding and dragging any background area.
 Setting an option in the **Stretch Mode..." dialog is equivalent to selecting one of the configuration setting options (in _Listing 3_) for the **key="Image stretch"** (to be used in _Listing 1_ above):
 ```
 <add key="Image stretch" value="Fill"/>
