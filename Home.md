@@ -160,6 +160,7 @@ The second section of interest is **log4net** instructs the program to automatic
 ```
 [_Listing 2_]
 
+### Errors
 Obviously, if there was an error, I will appreciate it if you let me know by entering an **issue** in the **Issues** section of the repository.  Please enter as many details as you can, including the content of the log file. ![Figure 7](https://github.com/avifarah/Rotate.Pictures/blob/master/images/NewIssue-2.png) [_Figure 7_]
 
 # Installation
