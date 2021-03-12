@@ -128,6 +128,7 @@ Most all of the entries in the appSettings section of the configuration file in 
 
 ### log4net section
 The second section of interest is **log4net** instructs the program to automatically generate an empty log file and in case of an error the error will be saved in that file (and it will no longer be empty).  This log file will reside in your %temp% directory.  (If you are not familiar with this, %temp%, notation then open your file browser and enter **%temp%** in the address bar to discover your %temp% directory.)  If you prefer not to record errors then erase the default entry of: `${temp}\Logs\RotatePictures\RotatePictures.%date{yyyyMMdd}.log` and set the **value** of the **log4net.Util.PatternString** file type to: `<file type="log4net.Util.PatternString" value="" />`, or else enter another file path.  (See _Listing 2_ below).
+
 ```
 <log4net>
   <appender name="Console" type="log4net.Appender.ConsoleAppender">
