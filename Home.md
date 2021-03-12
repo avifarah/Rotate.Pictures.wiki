@@ -164,7 +164,7 @@ The second section of interest is **log4net** instructs the program to automatic
 Obviously, if there was an error, I will appreciate it if you let me know by entering an **issue** in the **Issues** section of the repository.  Please enter as many details as you can, including the content of the log file. ![Figure 7](https://github.com/avifarah/Rotate.Pictures/blob/master/images/NewIssue-2.png) [_Figure 7_]
 
 # Installation
-Installation itself is copy-paste installation.  After compiling in “Release” mode copy all of the contents of the bin\Release folder to wherever you wish to “install” the program.  Then for your convenience you may set a screen shortcut, a taskbar shortcut or a start shortcut.
+Installation itself is copy-paste installation.  After compiling in “Release” mode copy all of the contents of the bin\Release folder (`.\Rotate.Pictures\bin\Release`) to wherever you wish to “install” the program.  Then for your convenience you may set a screen shortcut, a taskbar shortcut or a start shortcut.
 
 # Running the program
 After you start running the program you may change most of the meta data values through the two menu items: **Tools** and **Stretch Mode…**.
