@@ -170,21 +170,15 @@ After you start running the program you may change most of the meta data values 
 ![Figure 8](https://github.com/avifarah/Rotate.Pictures/blob/master/images/TopMenuItems.png)
 [_Figure 8 Top menu_]
 
-## The Tools menu
-![Figure 9](https://github.com/avifarah/Rotate.Pictures/blob/master/images/ToolsMenu.png)
-[_Figure 9 Tools menu_]
-
-The Tools set of menus options, control most of the options in the configuration.  We will delve into it after we look into the **Stretch Mode…** menu item.
-
 ## **Stretch Mode…** menu item
-Selecting **Stretch Mode...** menu item will yield:
+We will start with the second menu item.  Selecting **Stretch Mode...** menu item will yield:
 ![Figure 10](https://github.com/avifarah/Rotate.Pictures/blob/master/images/StretchMode.png)
 [_Figure 10_]
 
 The picture displayed in _Figure 2_ is in the **Uniform** stretch mode.
 
-**Comment:**	The dialog does not have taskbar but you may drag it by selecting, holding and dragging any background area.
-Setting an option in the **Stretch Mode..." dialog is equivalent to selecting one of the configuration setting options (int Listing 3) for the **key="Image stretch"** (see Listing 1 above):
+**Comment:**	The dialog, displayed in _Figure 10_, does not have taskbar but you may drag it by selecting, holding and dragging any background area.
+Setting an option in the **Stretch Mode..." dialog is equivalent to selecting one of the configuration setting options (in _Listing 3_) for the **key="Image stretch"** (to be used in _Listing 1_ above):
 ```
 <add key="Image stretch" value="Fill"/>
 <add key="Image stretch" value="None"/>
@@ -199,12 +193,18 @@ Setting an option in the **Stretch Mode..." dialog is equivalent to selecting on
 1. **None** will not stretch the picture even as you stretch the window.
 1. **Uniform ToFill** will stretch the picture proportionally, past the point where the first axis reaches the measure of the window and until the second axis reaches the measure of the display window.
 
+## The Tools menu
+![Figure 9](https://github.com/avifarah/Rotate.Pictures/blob/master/images/ToolsMenu.png)
+[_Figure 9 Tools menu_]
+
+The Tools set of menus options, control most of the options in the configuration.  We will delve into it after we look into the **Stretch Mode…** menu item.
+
 # The Tools menu dropdown
 ## Time between pictures…
 ![Figure 11](https://github.com/avifarah/Rotate.Pictures/blob/master/images/TimeBetweenPictures.png)
 [_Figure 11 Time between pictures_]
 
-See _Figure 9_ above for the Tools menu.
+See _Figure 10_ above for the Tools menu.
 
 **Comment:**	The dialog does not have taskbar but you may drag it by selecting, holding and dragging any background area.
 
@@ -220,7 +220,7 @@ This option is equivalent to configuration option:
 ![Figure 12](https://github.com/avifarah/Rotate.Pictures/blob/master/images/PictureMetaDataDetails.png)
 [_Figure 12 Picture meta data details_]
 
-See _Figure 9_ of the Tools menu option dropdown.
+See _Figure 10_ of the Tools menu option dropdown.
 
 **Comment:**	Since this menu option allows for changes in the loaded picture folder(s) this option will not be available while the program loads the picture collection information.  Therefore, in the beginning and depending on the number of pictures that you have for the program to know about, the **Picture meta data…** option will be greyed out.
 
@@ -361,7 +361,7 @@ The third (3rd) parameter, **MessageContext.SelectedMetadataViewModel**, is a st
 This registering class, **FileTypesToRotateViewModel**, cannot handle messages until it registers the message handling, which happens when the class is instantiated.
 
 #### Step 2
-Upon selecting the menu item Tools / Pictures meta data… ![Figure 9](https://github.com/avifarah/Rotate.Pictures/blob/master/images/ToolsMenu.png) [Figure 6] The command processing for this menu item, part of the MainWindowViewModel, calls: 
+Upon selecting the menu item Tools / Pictures meta data… ![Figure 19](https://github.com/avifarah/Rotate.Pictures/blob/master/images/ToolsMenu.png) [_Figure 19_] The command processing for this menu item, part of the MainWindowViewModel, calls: 
 ```
 _pictureMetadataSvc.ShowDetailDialog(metaData);
 ```
