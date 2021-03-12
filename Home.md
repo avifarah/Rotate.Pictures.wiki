@@ -194,8 +194,8 @@ Setting an option in the **Stretch Mode..." dialog is equivalent to selecting on
 1. **Uniform ToFill** will stretch the picture proportionally, past the point where the first axis reaches the measure of the window and until the second axis reaches the measure of the display window.
 
 ## The Tools menu
-![Figure 9](https://github.com/avifarah/Rotate.Pictures/blob/master/images/ToolsMenu.png)
-[_Figure 9 Tools menu_]
+![Figure 10](https://github.com/avifarah/Rotate.Pictures/blob/master/images/ToolsMenu.png)
+[_Figure 10 Tools menu_]
 
 The Tools set of menus options, control most of the options in the configuration.  We will delve into it after we look into the **Stretch Mode…** menu item.
 
