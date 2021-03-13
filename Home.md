@@ -231,7 +231,7 @@ in the configuration file (_Listing 1_ above).  Setting the value in the configu
 **Comment:**	The **Picture meta data details** dialog does not have taskbar but you may drag it by selecting, holding and dragging any background area.
 
 #### Items within the dialog
-**Picture Foler(s):** 	 is equivalent to resetting the value of configuration key “Initial Folders”:
+**Picture Foler(s):** 	 is the folder from which pictures will be extracted.  If you have multiple such "root" directories, then separate them with a semicolon (";").  Notice that pictures in subdirectories of the "root" directory will be extracted automatically.  This option is equivalent to resetting the value of configuration key “Initial Folders”:
 ```
 <add key="Initial Folders" value="M:\Pictures" />
 ```
