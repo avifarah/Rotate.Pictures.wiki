@@ -131,10 +131,16 @@ The app.config (or Rotate.Pictures.exe.Config), are an XML formatted file.  If y
 ```
 [_Listing 1_]
 
-Most all of the entries in the appSettings section of the configuration file in _Listing 1_ above, can be done from within the running program.  The changes to the next section, **log4net** (see _Listing 2_ below) cannot be done except in the configuration file.
+Most all of the entries in the appSettings section of the configuration file in _Listing 1_ above, can be done from within the running program.
 
 ### log4net section
-The second section of interest is **log4net** instructs the program to automatically generate an empty log file and in case of an error the error will be saved in that file (and it will no longer be empty).  This log file will reside in your %temp% directory.  (If you are not familiar with this, %temp%, notation then open your file browser and enter **%temp%** in the address bar to discover your %temp% directory.)  If you prefer not to record errors then erase the default entry of: `${temp}\Logs\RotatePictures\RotatePictures.%date{yyyyMMdd}.log` and set the **value** of the **log4net.Util.PatternString** file type to: `<file type="log4net.Util.PatternString" value="" />`, or else enter another file path.  (See _Listing 2_ below).
+Unlike changes to the previous section **appSettings**, changes to this next section, **log4net** (see _Listing 2_ below), cannot be performed except in the configuration file.
+
+This, second section of interest--**log4net**, instructs the program to automatically generate an empty log file and in case of an error, the error message will be saved in that file (and the file will no longer be empty).  This log file, by default, will reside in your %temp% directory.  (If you are not familiar with this, %temp%, notation then open your file browser and enter **%temp%** in the address bar to discover your %temp% directory.)
+
+If you prefer not to record errors then erase the default entry of: `${temp}\Logs\RotatePictures\RotatePictures.%date{yyyyMMdd}.log` and set the **value** of the **log4net.Util.PatternString** file type to: `<file type="log4net.Util.PatternString" value="" />`, or else enter another file path.  (See _Listing 2_ below).
+
+**I expect the file to be empty most of the time.  The log4net library will remove old files during successive runs, therefore, your disk will not incure a noticable storage leak.**
 
 ```
 <log4net>
@@ -168,10 +174,10 @@ The second section of interest is **log4net** instructs the program to automatic
 [_Listing 2_]
 
 ### Errors
-Obviously, if there was an error, I will appreciate it if you let me know by entering an **issue** in the **Issues** section of the repository.  Please enter as many details as you can, including the content of the log file. ![Figure 9](https://github.com/avifarah/Rotate.Pictures/blob/master/images/NewIssue-2.png)
+Obviously, if there was an error, I will appreciate it if you let me know about the error by entering an **issue** in the **Issues** section of the repository.  Please enter as many details as you can, including the content of the log file. ![Figure 9](https://github.com/avifarah/Rotate.Pictures/blob/master/images/NewIssue-2.png)
 
 # Running the program
-After you start running the program you may change most of the meta data values through the two menu items: **Tools** and **Stretch Mode…**.
+After you start running the program you may change most of the meta data values, the ones we saw in the **appSettings** section of the configuration file, through the two menu items: **Tools** and **Stretch Mode…**.
 ![Figure 10](https://github.com/avifarah/Rotate.Pictures/blob/master/images/TopMenuItems.png)
 
 ## **Stretch Mode…** menu item
