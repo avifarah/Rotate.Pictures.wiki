@@ -230,6 +230,7 @@ in the configuration file (_Listing 1_ above).  Setting the value in the configu
 
 **Comment:**	The **Picture meta data details** dialog does not have taskbar but you may drag it by selecting, holding and dragging any background area.
 
+#### Items within the dialog
 **Picture Foler(s):** 	 is equivalent to resetting the value of configuration key “Initial Folders”:
 ```
 <add key="Initial Folders" value="M:\Pictures" />
