@@ -197,7 +197,7 @@ Setting an option in the **Stretch Mode..." dialog is equivalent to selecting on
 ```
 [_Listing 3_]
 
-### Stretch Modes
+### Stretch Modes details
 1. **Uniform** stretch mode means that the picture will grow/shrink in the same proportions in both horizontal and vertical directions as the window expands and shrinks.  This mode will stretch the picture until the one of axes, horizontal or veritcal directions reaches the windows display measure.
 1. **Fill**, will stretch the picture differently in the horizontal and vertical directions so the picture fills the entire window, even as you stretch and contract the window.
 1. **None** will not stretch the picture even as you stretch the window.
