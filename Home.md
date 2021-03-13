@@ -25,7 +25,7 @@ The bottom bar allows you to move back and forth through the pictures.  You may 
 
 The bottom bar, to the right of the left arrow control, contains the full path of the picture displayed ![Figure 5](https://github.com/avifarah/Rotate.Pictures/blob/master/images/PicturePath.png).  This path can be selected and copied, though not modified, nor will you be able to enter a path of a valid picture to be displayed.
 
-While the program loads pictures you will see the directory path of the currently loading directory after a label: "Retreiving". ![Figure 6](https://github.com/avifarah/Rotate.Pictures/blob/master/images/DisplayFolderLoading.jpg).  This area including the "Retieving" label and the area holding the directory-path-being-loaded will disapear after all pictures are loaded.
+While the program loads pictures you will see the directory path of the currently loading directory after a label: "Retreiving". ![Figure 6](https://github.com/avifarah/Rotate.Pictures/blob/master/images/DisplayFolderLoading.jpg)  This area including the "Retieving" label and the area holding the directory-path-being-loaded will disapear after all pictures are loaded.
 
 Next on the bottom bar is a progress bar that displays the time progress to moving on to the next picture.  The progress bar will disapear if the mode for rotation is set to stand-still.
 
