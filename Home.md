@@ -213,7 +213,7 @@ The Tools set of menus options, control most of the rest of the options in the c
 
 **Comment:**	The dialog does not have taskbar but you may drag it by selecting, holding and dragging any background area.
 
-This dialog will allow you to control the time, in seconds, between pictures.  The dialog will not accept numbers that are not positive.  (It will accept neither 0 nor negative numbers.)
+This dialog will allow you to control the time, in seconds, between pictures.  The dialog will not accept numbers that are not positive.  (It will accept neither 0 nor negative numbers nor text.)
 
 This option is equivalent to configuration option:
 ```
