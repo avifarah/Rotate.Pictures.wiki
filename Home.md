@@ -268,13 +268,13 @@ The “R” button at the end of the line will restore original value: ".mov;.av
 ### Picture buffer depth...
 ![Figure 16](https://github.com/avifarah/Rotate.Pictures/blob/master/images/PictureBufferDepth.png)
 
-Comment:	The dialog does not have taskbar, but you may drag it by selecting, holding and dragging any background area.
+**Comment:**	The dialog does not have taskbar, but you may drag it by selecting, holding and dragging any background area.
 
-Is equivalent to resetting the value of configuration key “Max picture tracker depth”
+Setting the buffer depth is equivalent to setting the value of configuration key “Max picture tracker depth”
 ```
 <add key="Max picture tracker depth" value="1000" />
 ```
-Dialog will not accept a negative, 0 or non-number values.
+Dialog view will not accept a negative number, 0 or non-number values.  If you set the value in the configuration file to anything but a string of digits (a positive number) then the buffer depth will default to 1000.  I tested the picture buffer depth with a depth of 64,000 and the program worked well.  I doubt that anyone will need to go that far back in picture history.  The deeper you your picture depth is the more memory will be required to house the history.
 
 ### Rotate pictures on start
 Is equivalent to resetting the value of configuration key “On start image rotating”
