@@ -23,9 +23,9 @@ The picture is “clickable”, meaning, mouse selection of the picture toggles 
 The bottom bar allows you to move back and forth through the pictures.  You may move forward, in a random selection, without waiting for the internal timer to rotate the pictures forward, by selecting on the right keyboard arrow or select the right arrow control, at the bottom right of the display. 
  You may move backwards, through the history of pictures displayed, by pressing on the left arrow key of the keyboard or by selecting the left arrow control, at the bottom left of the screen.
 
-The bottom bar, to the right of the left arrow control, contains the full path of the picture displayed ![Figure 5](https://github.com/avifarah/Rotate.Pictures/blob/master/images/PicturePath.png) [_Figure 5_].  This path can be selected and copied, though not modified, nor will you be able to enter a path of a valid picture to be displayed.
+The bottom bar, to the right of the left arrow control, contains the full path of the picture displayed ![Figure 5](https://github.com/avifarah/Rotate.Pictures/blob/master/images/PicturePath.png).  This path can be selected and copied, though not modified, nor will you be able to enter a path of a valid picture to be displayed.
 
-While the program loads pictures you will see the directory path of the currently loading directory after a label: "Retreiving". ![Figure 6](https://github.com/avifarah/Rotate.Pictures/blob/master/images/DisplayFolderLoading.jpg) [_Figure 6_].  This area including the "Retieving" label and the area holding the directory-path-being-loaded will disapear after all pictures are loaded.
+While the program loads pictures you will see the directory path of the currently loading directory after a label: "Retreiving". ![Figure 6](https://github.com/avifarah/Rotate.Pictures/blob/master/images/DisplayFolderLoading.jpg).  This area including the "Retieving" label and the area holding the directory-path-being-loaded will disapear after all pictures are loaded.
 
 Next on the bottom bar is a progress bar that displays the time progress to moving on to the next picture.  The progress bar will disapear if the mode for rotation is set to stand-still.
 
@@ -34,7 +34,7 @@ The red-circle-with-a-backslash-line-through-it-on-a-white-background button, to
 # Installation
 Installation itself is copy-paste installation.  If you prefer to compile the source then get the code compile it in **Release** mode then either set a screen shortcut, a start menu shortcut or both to the **Rotate.Pictures.exe** in that **Release** directory.  Alternatively, copy the **Release** directory to a different location and set your shortcut(s) there.  In which case you will modify the app.config as per next section.
 
-Alternatively, you will not compile the code, you will copy the code from the **Releases** tab part of **Tags**.  Getting there: from the **github** site: [https://github.com/avifarah/Rotate.Pictures](https://github.com/avifarah/Rotate.Pictures), the left most tab **Code** which is red underlined in the depiction below, select the **tag** on the sub-menu: ![Figure Code/tag](https://github.com/avifarah/Rotate.Pictures/blob/master/images/Code-tag.jpg)  then select the **Releases** tab as in the depiction below: ![Figure Releases](https://github.com/avifarah/Rotate.Pictures/blob/master/images/Releases.jpg) 
+Alternatively, you will not compile the code, you will copy the code from the **Releases** tab part of **Tags**.  Getting there: from the **github** site: [https://github.com/avifarah/Rotate.Pictures](https://github.com/avifarah/Rotate.Pictures), the left most tab **Code** which is red underlined in the depiction below, select the **tag** on the sub-menu: ![Figure 7 Code/tag](https://github.com/avifarah/Rotate.Pictures/blob/master/images/Code-tag.jpg)  then select the **Releases** tab as in the depiction below: ![Figure 8 Releases](https://github.com/avifarah/Rotate.Pictures/blob/master/images/Releases.jpg) 
 
 Now extract all files (except for 2 **Source code** files) from the latest release into a directory of your choice.  For your convenience, set shortcuts for the **Rotate.Pictures.exe** in either the taskbar and/or start-menu.  In this case you will modify the **Rotate.Pictures.exe.config** as per next section.
 
@@ -168,12 +168,11 @@ The second section of interest is **log4net** instructs the program to automatic
 [_Listing 2_]
 
 ### Errors
-Obviously, if there was an error, I will appreciate it if you let me know by entering an **issue** in the **Issues** section of the repository.  Please enter as many details as you can, including the content of the log file. ![Figure 9](https://github.com/avifarah/Rotate.Pictures/blob/master/images/NewIssue-2.png) [_Figure 9_]
+Obviously, if there was an error, I will appreciate it if you let me know by entering an **issue** in the **Issues** section of the repository.  Please enter as many details as you can, including the content of the log file. ![Figure 9](https://github.com/avifarah/Rotate.Pictures/blob/master/images/NewIssue-2.png)
 
 # Running the program
 After you start running the program you may change most of the meta data values through the two menu items: **Tools** and **Stretch Mode…**.
 ![Figure 10](https://github.com/avifarah/Rotate.Pictures/blob/master/images/TopMenuItems.png)
-[_Figure 10 Top menu_]
 
 ## **Stretch Mode…** menu item
 We will start with the second menu item.  Selecting **Stretch Mode...** menu item will yield:
@@ -207,7 +206,6 @@ The Tools set of menus options, control most of the options in the configuration
 # The Tools menu dropdown
 ## Time between pictures…
 ![Figure 13](https://github.com/avifarah/Rotate.Pictures/blob/master/images/TimeBetweenPictures.png)
-[_Figure 13 Time between pictures_]
 
 See _Figure 12_ above for the Tools menu.
 
@@ -223,13 +221,12 @@ This option is equivalent to configuration option:
 
 ## Pictures meta data…
 ![Figure 14](https://github.com/avifarah/Rotate.Pictures/blob/master/images/PictureMetaDataDetails.png)
-[_Figure 14 Picture meta data details_]
 
 See _Figure 12_ of the Tools menu option dropdown.
 
 **Comment:**	Since this menu option allows for changes in the loaded picture folder(s) this option will not be available while the program loads the picture collection information.  Therefore, in the beginning and depending on the number of pictures that you have for the program to know about, the **Picture meta data…** option will be greyed out.
 
-**Comment:**    While pictures are being loaded the taskbar will display the folder that is being loaded (to the right of the label **Retrieving:**) ![Figure 15](https://github.com/avifarah/Rotate.Pictures/blob/master/images/DisplayFolderLoading.jpg) [_Figure 15_].  The **Retrieving** label as well as the area displaying the folders being loaded will disapear once all pictures are loaded.
+**Comment:**    While pictures are being loaded the taskbar will display the folder that is being loaded (to the right of the label **Retrieving:**) ![Figure 15](https://github.com/avifarah/Rotate.Pictures/blob/master/images/DisplayFolderLoading.jpg).  The **Retrieving** label as well as the area displaying the folders being loaded will disapear once all pictures are loaded.
 
 **Comment:**	The **Picture meta data details** dialog does not have taskbar but you may drag it by selecting, holding and dragging any background area.
 
@@ -268,7 +265,6 @@ The “R” button at the end of the line will restore original value: ".mov;.av
 
 # Picture buffer depth...
 ![Figure 16](https://github.com/avifarah/Rotate.Pictures/blob/master/images/PictureBufferDepth.png)
-_Figure 16 Picture buffer depth_
 
 Comment:	The dialog does not have taskbar, but you may drag it by selecting, holding and dragging any background area.
 
@@ -313,7 +309,6 @@ There is no substitute for reading the code, in here I will provide a touch upon
 
 ## Model
 ![Figure 18](https://github.com/avifarah/Rotate.Pictures/blob/master/images/Model.jpg)
-[_Figure 18_]
 
 The model, represented by the **PictureModel** class, is a file name repository.  **PictureModel** relies on the **PictureCollection** class that stores all the file names in the directories provided in the "Initial Folders" of the configuration file, filtered by the allowable extensions.
 
@@ -337,7 +332,7 @@ return _picCollection[index];
 ```
 
 ## ViewModel
-![Figure 19](https://github.com/avifarah/Rotate.Pictures/blob/master/images/ViewModel.jpg) [_Figure 19_]
+![Figure 19](https://github.com/avifarah/Rotate.Pictures/blob/master/images/ViewModel.jpg)
 
 The ViewModel, for example **MainWindowViewModel** drives the View, **MainWindow**.  The ViewModel section includes other window controls, that are used to display and alter information provided in the .config file.
 
@@ -349,7 +344,7 @@ However, at times, we need to communicate between the various ViewModel componen
 The recipient of a message needs to register and potentially unregister the message.  Between the time that the message is registered and before it is unregistered, any class can send the registered message to be handled by the class that registered to handle the message.
 
 The best way to understand how the registration is done see the class **MessengerTest** in the **UnitTestRotate.Pictures** project.
-![Figure 20](https://github.com/avifarah/Rotate.Pictures/blob/master/images/MessengerTest.jpg) [_Figure 20_]
+![Figure 20](https://github.com/avifarah/Rotate.Pictures/blob/master/images/MessengerTest.jpg)
 
 The ViewModel **FileTypesToRotateViewModel**, for example, registers the message **SelectedMetadataMessage** and processes requests as follows:
 
@@ -366,7 +361,7 @@ The third (3rd) parameter, **MessageContext.SelectedMetadataViewModel**, is a st
 This registering class, **FileTypesToRotateViewModel**, cannot handle messages until it registers the message handling, which happens when the class is instantiated.
 
 #### Step 2
-Upon selecting the menu item Tools / Pictures meta data… ![Figure 21](https://github.com/avifarah/Rotate.Pictures/blob/master/images/ToolsMenu.png) [_Figure 21_] The command processing for this menu item, part of the MainWindowViewModel, calls: 
+Upon selecting the menu item Tools / Pictures meta data… ![Figure 21](https://github.com/avifarah/Rotate.Pictures/blob/master/images/ToolsMenu.png)  The command processing for this menu item, part of the MainWindowViewModel, calls: 
 ```
 _pictureMetadataSvc.ShowDetailDialog(metaData);
 ```
