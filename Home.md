@@ -277,7 +277,7 @@ Setting the buffer depth is equivalent to setting the value of configuration key
 Dialog view will not accept a negative number, 0 or non-number values.  If you set the value in the configuration file to anything but a string of digits (a positive number) then the buffer depth will default to 1000.  I tested the picture buffer depth with a depth of 64,000 and the program worked well.  I doubt that anyone will need to go that far back in picture history.  The deeper you your picture depth is the more memory will be required to house the history.
 
 ### Rotate pictures on start
-Is equivalent to resetting the value of configuration key “On start image rotating”
+When displaying pictures the rotation may be in Rotate mode or stand-still mode.  This item controls that mode option.  After the program is running you may toggle this mode by selecting the picture (with the mouse), press the space bar when focus is on the entire window or select the traffic light circlem second icon from the right arrow at the bottom, right of the display.  This item Is equivalent to setting the value of the configuration key “On start image rotating”
 ```
 <add key="On start image rotating" value="True" />
 ```
