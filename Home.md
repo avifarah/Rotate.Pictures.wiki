@@ -219,7 +219,7 @@ This option is equivalent to configuration option:
 ```
 <add key="Timespan between pictures [Seconds]" value="15"/>
 ```
-in the configuration file (_Listing 1_ above).  Setting the value in the configuration file to a non-number, 0 or a negative number, will not take effect and the program will reset the value to **10 seconds** between pictures.
+in the configuration file (_Listing 1_ above).  Setting the value in the configuration file to a non-number, 0 or a negative number, will not take effect and the program will reset the value to **10 seconds** between pictures.  Though, for the most part, the view will not allow you to enter alpha characters nor a negative number.
 
 ### Pictures meta data…
 ![Figure 14](https://github.com/avifarah/Rotate.Pictures/blob/master/images/PictureMetaDataDetails.png)
