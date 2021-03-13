@@ -231,26 +231,27 @@ in the configuration file (_Listing 1_ above).  Setting the value in the configu
 **Comment:**	The **Picture meta data details** dialog does not have taskbar but you may drag it by selecting, holding and dragging any background area.
 
 #### Items within the dialog
-**Picture Foler(s):** 	 is the folder from which pictures will be extracted.  If you have multiple such "root" directories, then separate them with a semicolon (";").  Notice that pictures in subdirectories of the "root" directory will be extracted automatically.  This option is equivalent to resetting the value of configuration key “Initial Folders”:
+**Picture Foler(s):** 	 is the folder from which pictures will be extracted.  If you have multiple such "root" directories, then separate them with a semicolon (";").  Notice that pictures in subdirectories of the "root" directory will be extracted automatically.  Setting this item is equivalent to setting the value of the configuration key “Initial Folders”:
 ```
 <add key="Initial Folders" value="M:\Pictures" />
 ```
 
 See _Listing 1_ above.  At this point the program will freeze the rotation of the pictures for a while and reload the listing of the pictures.
 
-**First picture to display:**	is equivalent to resetting the value of configuration key “First picture to display”:
+**First picture to display:**	The most prominent function of the first picture is displaying the first picture when you start the application before pictures were read in.  Without it the veryfirst picture will be blank as the display comes up before the background process starts in reading the pictures.  Setting this item is equivalent to setting the value of the configuration key “First picture to display”:
 ```
 <add key="First picture to display" value="M:\Pictures\Ben\IMG_0840-1.JPG" />
 ```
 
-**Still pictures extensions:**	is equivalent to resetting the value of configuration key “Still pictures”
+**Still pictures extensions:**	This item defines the kind of picture files that will be extracted from the root directory(ies) and their subdirectories. 
+ File suffixes that do not appear here (or in the **Motion pictures extensions:** will be ignored).  This item is equivalent to setting the value of the configuration key “Still pictures”
 ```
 <add key="Still pictures" value=".jpg;.bmp;.gif;.png;.psd;.tif" />
 ```
 
-At the end of the line you see a button labeled “R”.  “R” will restore the value to their original value: ".jpg;.bmp;.gif;.png;.psd;.tif"
+At the end of the line you see a button labeled “**R**”.  “**R**” will restore the value to their original value: ".jpg;.bmp;.gif;.png;.psd;.tif"
 
-**Motion pictures extensions:**	is equivalent to resetting the value of configuration key "Motion pictures":
+**Motion pictures extensions:**	This item defines the kind of motion picture files that will be extracted from the root directory(ies) and their subdirectories.  File suffixes that do not appear here (or in the **Still pictures extensions:**) will be ignored.  This item is equivalent to resetting the value of configuration key "Motion pictures":
 ```
 <add key="Motion pictures" value=".mov;.avi;.mpg;.mp4;.wmv;.3gp" />
 ```
@@ -258,9 +259,9 @@ At the end of the line you see a button labeled “R”.  “R” will restore t
 The “R” button at the end of the line will restore original value: ".mov;.avi;.mpg;.mp4;.wmv;.3gp"
 
 **Comment:**	When selecting the OK button of the **Pictures meta data details** dialog you will:
-* Reload all pictures in the Picture(s) folder textbox
+* Reload all pictures in the Picture(s) folder textbox.  Even if no change happened!
 * Reset historic picture buffer to empty
-* Set the do-not-display picture set to empty.  If you wish to preserve the do-not-display pictures, then you should first select the _Manage no-display pictures-list…_ menu item and save the list to a file (see _Figure 17_ below) and save the pictures for retreival after you save the _Picture meta data..._.
+* Set the do-not-display picture set to empty.  If you wish to preserve the do-not-display pictures, then you should first select the _Manage no-display pictures-list…_ menu item and save the list to a file (see _Figure 17_ below) and save the pictures for retreival after you OKayed the _Picture meta data..._.
 
 **Comment:**	You should select the OK button when one of those meta data changes.  Otherwise, select the cancel button.  If the meta data did not change, but you added pictures or deleted pictures, you may still run through the process of reloading all pictures.
 
