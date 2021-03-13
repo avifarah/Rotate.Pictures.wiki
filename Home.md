@@ -203,13 +203,10 @@ Setting an option in the **Stretch Mode..." dialog is equivalent to selecting on
 1. **None** will not stretch the picture even as you stretch the window.
 1. **Uniform ToFill** will stretch the picture proportionally, past the point where the first axis reaches the measure of the window and until the second axis reaches the measure of the display window.  This streatch mode, necessitates that either the picture fits exactly in the display window of part of the picture will be hidden.
 
-## The Tools menu
+## The Tools menu dropdown
 ![Figure 12](https://github.com/avifarah/Rotate.Pictures/blob/master/images/ToolsMenu.png)
 
-The Tools set of menus options, control most of the rest of the options in the configuration.  
-
-## The Tools menu dropdown
-Following, we will go through the **Tools** menu drop down one by one.
+The Tools set of menus options, control most of the rest of the options in the configuration.  Following, we will go through the **Tools** menu drop down one menu-item by one.
 
 ### Time between pictures…
 ![Figure 13](https://github.com/avifarah/Rotate.Pictures/blob/master/images/TimeBetweenPictures.png)
