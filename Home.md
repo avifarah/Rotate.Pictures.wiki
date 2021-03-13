@@ -199,15 +199,12 @@ Setting an option in the **Stretch Mode..." dialog is equivalent to selecting on
 
 ## The Tools menu
 ![Figure 12](https://github.com/avifarah/Rotate.Pictures/blob/master/images/ToolsMenu.png)
-[_Figure 12 Tools menu_]
 
 The Tools set of menus options, control most of the options in the configuration.  We will delve into it after we look into the **Stretch Mode…** menu item.
 
 # The Tools menu dropdown
 ## Time between pictures…
 ![Figure 13](https://github.com/avifarah/Rotate.Pictures/blob/master/images/TimeBetweenPictures.png)
-
-See _Figure 12_ above for the Tools menu.
 
 **Comment:**	The dialog does not have taskbar but you may drag it by selecting, holding and dragging any background area.
 
@@ -221,8 +218,6 @@ This option is equivalent to configuration option:
 
 ## Pictures meta data…
 ![Figure 14](https://github.com/avifarah/Rotate.Pictures/blob/master/images/PictureMetaDataDetails.png)
-
-See _Figure 12_ of the Tools menu option dropdown.
 
 **Comment:**	Since this menu option allows for changes in the loaded picture folder(s) this option will not be available while the program loads the picture collection information.  Therefore, in the beginning and depending on the number of pictures that you have for the program to know about, the **Picture meta data…** option will be greyed out.
 
