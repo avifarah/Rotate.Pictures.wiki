@@ -198,10 +198,10 @@ Setting an option in the **Stretch Mode..." dialog is equivalent to selecting on
 [_Listing 3_]
 
 ### Stretch Modes details
-1. **Uniform** stretch mode means that the picture will grow/shrink in the same proportions in both horizontal and vertical directions as the window expands and shrinks.  This mode will stretch the picture until one of the axes, either horizontal or vertical directions, reaches the windows display measure.
+1. **Uniform** stretch mode means that the picture will grow/shrink in the same proportions in both horizontal and vertical directions as the window expands and shrinks.  This mode will stretch the picture until one of the axes, either horizontal or vertical directions, reaches the windows display measure.  This stretch mode necessitates that either the picture fits exactly in the display window or some background will not be covered by the picture.
 1. **Fill**, will stretch the picture differently in the horizontal and vertical directions so the picture fills the entire window, even as you stretch and contract the window.
 1. **None** will not stretch the picture even as you stretch the window.
-1. **Uniform ToFill** will stretch the picture proportionally, past the point where the first axis reaches the measure of the window and until the second axis reaches the measure of the display window.
+1. **Uniform ToFill** will stretch the picture proportionally, past the point where the first axis reaches the measure of the window and until the second axis reaches the measure of the display window.  This streatch mode, necessitates that either the picture fits exactly in the display window of part of it will be hidden.
 
 ## The Tools menu
 ![Figure 12](https://github.com/avifarah/Rotate.Pictures/blob/master/images/ToolsMenu.png)
