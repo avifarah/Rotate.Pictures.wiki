@@ -188,7 +188,7 @@ We will start with the second menu item.  Selecting **Stretch Mode...** menu ite
 The picture displayed in _Figure 2_ is in the **Uniform** stretch mode.
 
 **Comment:**	The dialog, displayed in _Figure 11_, does not have taskbar but you may drag it by selecting, holding and dragging any background area.
-Setting an option in the **Stretch Mode..." dialog is equivalent to selecting one of the configuration setting options (in _Listing 3_) for the **key="Image stretch"** (to be used in _Listing 1_ above):
+Setting an option in the **Stretch Mode..." dialog is equivalent to selecting one of the configuration setting options in _Listing 3_ and change the value of the **key="Image stretch"** in _Listing 1_.
 ```
 <add key="Image stretch" value="Fill"/>
 <add key="Image stretch" value="None"/>
