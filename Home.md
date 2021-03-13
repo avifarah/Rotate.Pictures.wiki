@@ -31,8 +31,13 @@ Next on the bottom bar is a progress bar that displays the time progress to movi
 
 The red-circle-with-a-backslash-line-through-it-on-a-white-background button, to the right of the progress bar and the third icon left from the right arrow control, in _Figure 3_ and in _Figure 4_, allows you to select the current picture not to be displayed any longer.  This action will not physically delete the picture from the disk, it will only avoid displaying it.
 
-# Preparing for Installation
-Modify the App.config (or Rotate.Pictures.exe.Config) file to make the configuration changes prior to running the application the first time.  Thereafter, you may modify the configuration values from within the running application.  Modify the App.Config if you are about to compile the source code, compiling the source code will take App.config and generate Rotate.Pictures.exe.config.  If you copy the Release directory only then modify the Rotate.Pictures.exe.Config.
+# Installation
+Installation itself is copy-paste installation.  If you prefer to compile the source then get the code compile it in **Release** mode then either set a screen shortcut, a start menu shortcut or both to the **Rotate.Pictures.exe** in that **Release** directory.  Alternatively, copy the **Release** directory to a different location and set your shortcut(s) there.  In which case you will modify the app.config as per next section.
+
+Alternatively, you will not compile the code, you will copy the code from the **Releases** tab part of Tags.  From **github** site: [https://github.com/avifarah/Rotate.Pictures](https://github.com/avifarah/Rotate.Pictures) [_Figure Code/tag_] select tag, then Releases ![Figure Releases](https://github.com/avifarah/Rotate.Pictures/releases) [_Figure Releases_] and extract all files (except for 2 **Source code** files) from the latest release into a directory of your choice.  Then set shortcuts for the **Rotate.Pictures.exe**.  In this case you will modify the **Rotate.Pictures.exe.config** as per next section.
+
+# Preparing for Running
+Modify the App.config file before you compile your code (or Rotate.Pictures.exe.config file, if you copied the release files) to make the configuration changes prior to running the application the first time.  Thereafter, you may modify the configuration values from within the running application.  
 
 App.config (or Rotate.Pictures.exe.Config) is divided into sections.  The sections that you are interested in for modification are: `appSettings` and `log4net`.  Modify the **value** entries in the appSettings section as per the comments in the section.
 
@@ -162,9 +167,6 @@ The second section of interest is **log4net** instructs the program to automatic
 
 ### Errors
 Obviously, if there was an error, I will appreciate it if you let me know by entering an **issue** in the **Issues** section of the repository.  Please enter as many details as you can, including the content of the log file. ![Figure 7](https://github.com/avifarah/Rotate.Pictures/blob/master/images/NewIssue-2.png) [_Figure 7_]
-
-# Installation
-Installation itself is copy-paste installation.  After compiling in “Release” mode copy all of the contents of the bin\Release folder (`.\Rotate.Pictures\bin\Release`) to wherever you wish to “install” the program.  Then for your convenience you may set a screen shortcut, a taskbar shortcut or a start shortcut.
 
 # Running the program
 After you start running the program you may change most of the meta data values through the two menu items: **Tools** and **Stretch Mode…**.
