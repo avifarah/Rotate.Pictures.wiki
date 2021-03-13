@@ -202,8 +202,10 @@ Setting an option in the **Stretch Mode..." dialog is equivalent to selecting on
 
 The Tools set of menus options, control most of the options in the configuration.  We will delve into it after we look into the **Stretch Mode…** menu item.
 
-# The Tools menu dropdown
-## Time between pictures…
+## The Tools menu dropdown
+Following, we will go through the **Tools** menu drop down one by one.
+
+### Time between pictures…
 ![Figure 13](https://github.com/avifarah/Rotate.Pictures/blob/master/images/TimeBetweenPictures.png)
 
 **Comment:**	The dialog does not have taskbar but you may drag it by selecting, holding and dragging any background area.
@@ -216,7 +218,7 @@ This option is equivalent to configuration option:
 ```
 (see _Listing 1_ above).  Setting the value in the configuration file to a non-number, 0 or a negative number, will not take effect and the program will reset the value to 10 seconds between pictures.
 
-## Pictures meta data…
+### Pictures meta data…
 ![Figure 14](https://github.com/avifarah/Rotate.Pictures/blob/master/images/PictureMetaDataDetails.png)
 
 **Comment:**	Since this menu option allows for changes in the loaded picture folder(s) this option will not be available while the program loads the picture collection information.  Therefore, in the beginning and depending on the number of pictures that you have for the program to know about, the **Picture meta data…** option will be greyed out.
@@ -258,7 +260,7 @@ The “R” button at the end of the line will restore original value: ".mov;.av
 
 **Comment:**	You should select the OK button when one of those meta data changes.  Otherwise, select the cancel button.  If the meta data did not change, but you added pictures or deleted pictures, you may still run through the process of reloading all pictures.
 
-# Picture buffer depth...
+### Picture buffer depth...
 ![Figure 16](https://github.com/avifarah/Rotate.Pictures/blob/master/images/PictureBufferDepth.png)
 
 Comment:	The dialog does not have taskbar, but you may drag it by selecting, holding and dragging any background area.
@@ -269,13 +271,13 @@ Is equivalent to resetting the value of configuration key “Max picture tracker
 ```
 Dialog will not accept a negative, 0 or non-number values.
 
-## Rotate pictures on start
+### Rotate pictures on start
 Is equivalent to resetting the value of configuration key “On start image rotating”
 ```
 <add key="On start image rotating" value="True" />
 ```
 
-## Manage no-display pictures-list...
+### Manage no-display pictures-list...
 The red-circle-with-a-backslash-line-through-it-on-a-white-background button, the third icon from the right, in _Figure 3_ ![Figure 3](https://github.com/avifarah/Rotate.Pictures/blob/master/images/RotatingMode.png), allows you to select a picture that you wish not to see again.  This option will not delete the picture from your collection, the system will just skip the picture if the random picture rotation decides that its time to display this very picture.
 
 The **Manage no-display pictures-list…** manages that list.
