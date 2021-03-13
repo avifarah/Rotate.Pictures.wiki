@@ -206,7 +206,7 @@ Setting an option in the **Stretch Mode..." dialog is equivalent to selecting on
 ## The Tools menu
 ![Figure 12](https://github.com/avifarah/Rotate.Pictures/blob/master/images/ToolsMenu.png)
 
-The Tools set of menus options, control most of the options in the configuration.  We will delve into it after we look into the **Stretch Mode…** menu item.
+The Tools set of menus options, control most of the rest of the options in the configuration.  
 
 ## The Tools menu dropdown
 Following, we will go through the **Tools** menu drop down one by one.
