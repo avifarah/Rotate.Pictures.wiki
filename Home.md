@@ -285,7 +285,7 @@ This item is equivalent to setting the value of the configuration key “On star
 ```
 
 ### Manage no-display pictures-list...
-The red-circle-with-a-backslash-line-through-it-on-a-white-background button, the third icon from the right, in _Figure 4_ ![Figure 4](https://github.com/avifarah/Rotate.Pictures/blob/master/images/StillMode.png), allows you to select a picture that you wish not to see again.  This option will not delete the picture from your collection, the system will just skip the picture if the random picture rotation decides that its time to display this very picture.
+The red-circle-with-a-backslash-line-through-it-on-a-white-background button, the third icon from the right, in _Figure 4_ ![Figure 4](https://github.com/avifarah/Rotate.Pictures/blob/master/images/StillMode.png), allows you to select the current picture not to be selected in the random rotation.  This option will not delete the picture from your collection.  When the random generator selects a picture that is the do-not-display list, the rotation algorithm will select again.
 
 The **Manage no-display pictures-list…** manages that list.
 ![Figure 17](https://github.com/avifarah/Rotate.Pictures/blob/master/images/NoDisplayPictures.png)
