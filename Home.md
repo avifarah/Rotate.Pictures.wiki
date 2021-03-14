@@ -260,7 +260,7 @@ in the configuration file (_Listing 1_ above).  Setting the value in the configu
 
 See _Listing 1_ above.  At this point the program will freeze the rotation of the pictures for a while and reload the listing of the pictures.
 
-**First picture to display:** The most prominent function of the first picture is displaying the first picture when you start the application before pictures were read in.  Without it the veryfirst picture will be blank as the display comes up before the background process starts in reading the pictures.  Setting this item is equivalent to setting the value of the configuration key “First picture to display”:
+**First picture to display:** The most prominent function of the first picture is displaying the first picture when you start the application before pictures were read in.  Without it the very first picture will be blank as the display comes up before the background process starts in reading the pictures.  The second function of the first picture is the icon of the main window (not the icon of the application) is set to the first picture.  First picture need not be part of the pictures in the directory structure under the root directory(ies).  Setting this item is equivalent to setting the value of the configuration key “First picture to display”:
 
 ```XML
 <add key="First picture to display" value="M:\Pictures\Ben\IMG_0840-1.JPG" />
@@ -302,7 +302,7 @@ Setting the buffer depth is equivalent to setting the value of configuration key
 <add key="Max picture tracker depth" value="1000" />
 ```
 
-Dialog view will not accept a negative number, 0 or non-number values.  If you set the value in the configuration file to anything but a string of digits (a positive number) then the buffer depth will default to 1000.  I tested the picture buffer depth with a depth of 64,000 and the program worked well.  I doubt that anyone will need to go that far back in picture history.  The deeper you your picture depth is the more memory will be required to house the history.
+Dialog view will not accept a negative number, 0 or non-number values.  If you set the value in the configuration file to anything but a string of digits (a positive number) then the buffer depth will default to 1000.  I tested the picture buffer depth with a depth of 32,000 and the program worked well.  In all fairness, I did not wait for all 32K pictures to pass by to see what happens when all this memory is consumed.  I doubt that anyone will need to go as far back as 1,000 frames in picture history.  The deeper your picture depth is the more memory will be required to keep the history in memory.
 
 ### Rotate pictures on start
 
