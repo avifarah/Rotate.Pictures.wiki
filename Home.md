@@ -277,13 +277,15 @@ Setting the buffer depth is equivalent to setting the value of configuration key
 Dialog view will not accept a negative number, 0 or non-number values.  If you set the value in the configuration file to anything but a string of digits (a positive number) then the buffer depth will default to 1000.  I tested the picture buffer depth with a depth of 64,000 and the program worked well.  I doubt that anyone will need to go that far back in picture history.  The deeper you your picture depth is the more memory will be required to house the history.
 
 ### Rotate pictures on start
-When displaying pictures the rotation may be in **rotate** mode or **stand-still** mode.  This item controls that mode option upon initial running of the program.  After the program is running you may toggle this mode by selecting the picture (with a mouse click), press the space bar when focus is on the entire window or select the traffic light circle, one icon left of the right arrow at the bottom, right of the display, as per _Figure 3_ ![Figure 3](https://github.com/avifarah/Rotate.Pictures/blob/master/images/RotatingMode.png).  This item is equivalent to setting the value of the configuration key “On start image rotating”
+When displaying pictures the rotation may be in **rotate** mode or **stand-still** mode.  This item controls that mode option upon initial running of the program.  After the program is running you may toggle this mode by selecting the picture (with a mouse click), press the space bar when focus is on the entire window or select the traffic light circle, one icon left of the right arrow at the bottom, right of the display, as per _Figure 3_ ![Figure 3](https://github.com/avifarah/Rotate.Pictures/blob/master/images/RotatingMode.png)
+
+This item is equivalent to setting the value of the configuration key “On start image rotating”
 ```
 <add key="On start image rotating" value="True" />
 ```
 
 ### Manage no-display pictures-list...
-The red-circle-with-a-backslash-line-through-it-on-a-white-background button, the third icon from the right, in _Figure 3_ ![Figure 3](https://github.com/avifarah/Rotate.Pictures/blob/master/images/RotatingMode.png), allows you to select a picture that you wish not to see again.  This option will not delete the picture from your collection, the system will just skip the picture if the random picture rotation decides that its time to display this very picture.
+The red-circle-with-a-backslash-line-through-it-on-a-white-background button, the third icon from the right, in _Figure 4_ ![Figure 4](https://github.com/avifarah/Rotate.Pictures/blob/master/images/StillMode.png), allows you to select a picture that you wish not to see again.  This option will not delete the picture from your collection, the system will just skip the picture if the random picture rotation decides that its time to display this very picture.
 
 The **Manage no-display pictures-list…** manages that list.
 ![Figure 17](https://github.com/avifarah/Rotate.Pictures/blob/master/images/NoDisplayPictures.png)
