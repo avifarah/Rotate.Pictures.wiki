@@ -41,7 +41,7 @@ Alternatively, you will not compile the code, you will copy the code from the **
 
 A second way to reach latest compiled code: select the **Latest** (encircled hyperlink) in the very right hand side of the **code** tab under **Releases** heading, in order to just copy the latest released program.  (Since Github offers two paths to do this operation, I decided to present both paths.)
 
-Now extract all files (except for 2 **Source code** files) from the latest release into a directory of your choice.  For your convenience, set shortcuts for the **Rotate.Pictures.exe** in either the taskbar and/or start-menu.  In this case you will modify the **Rotate.Pictures.exe.config** as per next section.
+Now extract all files (except for 2 **Source code** files) from the latest release into a directory of your choice.  For example extract the files into **`c:\Rotate.Pictures`** or **`c:\Program Files\Rotate.Pictures`**.  For your convenience, set shortcuts for the **Rotate.Pictures.exe** in either the taskbar and/or start-menu.  In this case you will modify the **Rotate.Pictures.exe.config** as per next section.
 
 ## Preparing for Running
 
