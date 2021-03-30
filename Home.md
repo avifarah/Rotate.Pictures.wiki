@@ -43,6 +43,10 @@ A second way to reach latest compiled code: select the **Latest** (encircled hyp
 
 Now extract all files (except for 2 **Source code** files) from the latest release into a directory of your choice.  For example extract the files into **`c:\Rotate.Pictures`** or **`c:\Program Files\Rotate.Pictures`**.  For your convenience, set shortcuts for the **Rotate.Pictures.exe** in either the taskbar and/or start-menu.  In this case you will modify the **Rotate.Pictures.exe.config** as per next section.
 
+## Setting a shortcut
+
+The easiest way to set a shortcut to an executable (a .exe file) in the home screen, right click on the background picture in the home screen of windows in the dropdown window and select **New**, then select **Shortcut** in the secondary menu that is displayed.  At this point follow the screens and instructurtions to create a shortcut.  ![Figure 9](https://github.com/avifarah/Rotate.Pictures/blob/master/images/ScreenShortcut.PNG)
+
 ## Preparing for Running
 
 Modify the App.config file before you compile your code (or Rotate.Pictures.exe.config file, if you copied the release files) to make the configuration changes prior to running the application the first time.  Thereafter, you may modify the configuration values from within the running application.  
@@ -186,22 +190,22 @@ If you prefer not to record errors then erase the default entry of: `${temp}\Log
 
 ### Errors
 
-Obviously, if there was an error, I will appreciate it if you let me know about the error by entering an **issue** in the **Issues** section of the repository.  Please enter as many details as you can, including the content of the log file. ![Figure 9](https://github.com/avifarah/Rotate.Pictures/blob/master/images/NewIssue-2.png)
+Obviously, if there was an error, I will appreciate it if you let me know about the error by entering an **issue** in the **Issues** section of the repository.  Please enter as many details as you can, including the content of the log file. ![Figure 10](https://github.com/avifarah/Rotate.Pictures/blob/master/images/NewIssue-2.png)
 
 ## Running the program
 
 After you start running the program you may change most of the meta data values, the ones we saw in the **appSettings** section of the configuration file, through the two menu items: **Tools** and **Stretch Mode…**.
-![Figure 10](https://github.com/avifarah/Rotate.Pictures/blob/master/images/TopMenuItems.png)
+![Figure 11](https://github.com/avifarah/Rotate.Pictures/blob/master/images/TopMenuItems.png)
 
 ### **Stretch Mode…** menu item
 
 We will start with the second menu item.  Selecting **Stretch Mode...** menu item will yield:
-![Figure 11](https://github.com/avifarah/Rotate.Pictures/blob/master/images/StretchMode.png)
-[_Figure 11_]
+![Figure 12](https://github.com/avifarah/Rotate.Pictures/blob/master/images/StretchMode.png)
+[_Figure 12_]
 
 The picture displayed in _Figure 2_ is in the **Uniform** stretch mode.
 
-**Comment:** The dialog, displayed in _Figure 11_, does not have taskbar but you may drag it by selecting, holding and dragging any background area.
+**Comment:** The dialog, displayed in _Figure 12_, does not have taskbar but you may drag it by selecting, holding and dragging any background area.
 Setting an option in the **Stretch Mode..."** dialog is equivalent to selecting one of the configuration setting options in _Listing 3_ and change the value of the **key="Image stretch"** in _Listing 1_.
 
 ```XML
@@ -222,13 +226,13 @@ Setting an option in the **Stretch Mode..."** dialog is equivalent to selecting 
 
 ## The Tools menu dropdown
 
-![Figure 12](https://github.com/avifarah/Rotate.Pictures/blob/master/images/ToolsMenu.png)
+![Figure 13](https://github.com/avifarah/Rotate.Pictures/blob/master/images/ToolsMenu.png)
 
 The Tools set of menus options, control most of the rest of the options in the configuration.  Following, we will go through the **Tools** menu drop down one menu-item by one.
 
 ### Time between pictures…
 
-![Figure 13](https://github.com/avifarah/Rotate.Pictures/blob/master/images/TimeBetweenPictures.png)
+![Figure 14](https://github.com/avifarah/Rotate.Pictures/blob/master/images/TimeBetweenPictures.png)
 
 **Comment:** The dialog does not have taskbar but you may drag it by selecting, holding and dragging any background area.
 
@@ -244,11 +248,11 @@ in the configuration file (_Listing 1_ above).  Setting the value in the configu
 
 ### Pictures meta data…
 
-![Figure 14](https://github.com/avifarah/Rotate.Pictures/blob/master/images/PictureMetaDataDetails.png)
+![Figure 15](https://github.com/avifarah/Rotate.Pictures/blob/master/images/PictureMetaDataDetails.png)
 
 **Comment:** Since this menu option allows for changes in the loaded picture folder(s) this option will not be available while the program loads the picture collection information.  Therefore, in the beginning and depending on the number of pictures that you have for the program to know about, the **Picture meta data…** option will be greyed out.
 
-**Comment:**    While pictures are being loaded the taskbar will display the folder that is being loaded (to the right of the label **Retrieving:**) ![Figure 15](https://github.com/avifarah/Rotate.Pictures/blob/master/images/DisplayFolderLoading.jpg)  The **Retrieving** label as well as the area displaying the folders being loaded will disapear once all pictures are loaded.
+**Comment:**    While pictures are being loaded the taskbar will display the folder that is being loaded (to the right of the label **Retrieving:**) ![Figure 16](https://github.com/avifarah/Rotate.Pictures/blob/master/images/DisplayFolderLoading.jpg)  The **Retrieving** label as well as the area displaying the folders being loaded will disapear once all pictures are loaded.
 
 **Comment:** The **Picture meta data details** dialog does not have taskbar but you may drag it by selecting, holding and dragging any background area.
 
@@ -288,13 +292,13 @@ The “R” button at the end of the line will restore original value: ".mov;.av
 
 * Reload all pictures in the Picture(s) folder textbox.  Even if no change happened!
 * Reset historic picture buffer to empty
-* Set the do-not-display picture set to empty.  If you wish to preserve the do-not-display pictures, then you should first select the _Manage no-display pictures-list…_ menu item and save the list to a file (see _Figure 17_ below) and save the pictures for retreival after you OKayed the _Picture meta data..._.
+* Set the do-not-display picture set to empty.  If you wish to preserve the do-not-display pictures, then you should first select the _Manage no-display pictures-list…_ menu item and save the list to a file (see _Figure 18_ below) and save the pictures for retreival after you OKayed the _Picture meta data..._.
 
 **Comment:** You should select the OK button when one of those meta data changes.  Otherwise, select the cancel button.  If the meta data did not change, but you added pictures or deleted pictures, you may still run through the process of reloading all pictures.
 
 ### Picture buffer depth...
 
-![Figure 16](https://github.com/avifarah/Rotate.Pictures/blob/master/images/PictureBufferDepth.png)
+![Figure 17](https://github.com/avifarah/Rotate.Pictures/blob/master/images/PictureBufferDepth.png)
 
 **Comment:** The dialog does not have taskbar, but you may drag it by selecting, holding and dragging any background area.
 
@@ -321,12 +325,12 @@ This item is equivalent to setting the value of the configuration key “On star
 The red-circle-with-a-backslash-line-through-it-on-a-white-background button, the third icon from the right, in _Figure 4_ ![Figure 4](https://github.com/avifarah/Rotate.Pictures/blob/master/images/StillMode.png), allows you to select the current picture not to be selected in the random rotation.  This option will not delete the picture from your collection.
 
 The **Manage no-display pictures-list…** manages that list.
-![Figure 17](https://github.com/avifarah/Rotate.Pictures/blob/master/images/NoDisplayPictures.png)
-[_Figure 17_]
+![Figure 18](https://github.com/avifarah/Rotate.Pictures/blob/master/images/NoDisplayPictures.png)
+[_Figure 18_]
 
 The menu option for displaying this dialog will not be available while the program reads the collection of pictures.  This is because the index to the pictures is not complete until the collection is completely read.
 
-The columns of the list of pictures is (see _Figure 17_ above):
+The columns of the list of pictures is (see _Figure 18_ above):
 
 * Garbage-can icon that allows the user to remove the picture from the do-not-display-list
 * Icon size display of the picture itself
@@ -348,7 +352,7 @@ There is no substitute for reading the code, in here I will provide a touch upon
 
 ### Model
 
-![Figure 18](https://github.com/avifarah/Rotate.Pictures/blob/master/images/Model.jpg)
+![Figure 19](https://github.com/avifarah/Rotate.Pictures/blob/master/images/Model.jpg)
 
 The model, represented by the **PictureModel** class, is a file name repository.  **PictureModel** relies on the **PictureCollection** class that stores all the file names in the directories provided in the "Initial Folders" of the configuration file, filtered by the allowable extensions.
 
@@ -373,7 +377,7 @@ return _picCollection[index];
 
 ### ViewModel
 
-![Figure 19](https://github.com/avifarah/Rotate.Pictures/blob/master/images/ViewModel.jpg)
+![Figure 20](https://github.com/avifarah/Rotate.Pictures/blob/master/images/ViewModel.jpg)
 
 The ViewModel, for example **MainWindowViewModel** drives the View, **MainWindow**.  The ViewModel section includes other window controls, that are used to display and alter information provided in the .config file.
 
@@ -386,7 +390,7 @@ However, at times, we need to communicate between the various ViewModel componen
 The recipient of a message needs to register and potentially unregister the message.  Between the time that the message is registered and before it is unregistered, any class can send the registered message to be handled by the class that registered to handle the message.
 
 The best way to understand how the registration is done see the class **MessengerTest** in the **UnitTestRotate.Pictures** project.
-![Figure 20](https://github.com/avifarah/Rotate.Pictures/blob/master/images/MessengerTest.jpg)
+![Figure 21](https://github.com/avifarah/Rotate.Pictures/blob/master/images/MessengerTest.jpg)
 
 The ViewModel **FileTypesToRotateViewModel**, for example, registers the message **SelectedMetadataMessage** and processes requests as follows:
 
@@ -405,7 +409,7 @@ This registering class, **FileTypesToRotateViewModel**, cannot handle messages u
 
 #### Step 2
 
-Upon selecting the menu item Tools / Pictures meta data… ![Figure 21](https://github.com/avifarah/Rotate.Pictures/blob/master/images/ToolsMenu.png)  The command processing for this menu item, part of the MainWindowViewModel, calls: 
+Upon selecting the menu item Tools / Pictures meta data… ![Figure 22](https://github.com/avifarah/Rotate.Pictures/blob/master/images/ToolsMenu.png)  The command processing for this menu item, part of the MainWindowViewModel, calls: 
 
 ```C#
 _pictureMetadataSvc.ShowDetailDialog(metaData);
