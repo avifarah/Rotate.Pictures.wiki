@@ -39,7 +39,7 @@ Installation itself is copy-paste installation.  If you prefer to compile the so
 
 Alternatively, you will not compile the code, you will copy the code from the **Releases** tab part of **Tags**.  Getting there: from the **github** site: [https://github.com/avifarah/Rotate.Pictures](https://github.com/avifarah/Rotate.Pictures), the left most tab **Code** which is red underlined in the depiction below, select the **tag** on the sub-menu: ![Figure 7](https://github.com/avifarah/Rotate.Pictures/blob/master/images/LatestRelease.jpg)  then select the **Releases** tab as in the depiction below: ![Figure 8 Releases](https://github.com/avifarah/Rotate.Pictures/blob/master/images/Releases.jpg)
 
-Alternatively, select the Latest in the very right hand side of the **code** tab under **Releases** to just copy the latest released program.  (Since Github offers two paths to do this operation, I decided to present both paths.)
+A second way to reach latest compiled code: select the **Latest** (encircled hyperlink) in the very right hand side of the **code** tab under **Releases** heading, in order to just copy the latest released program.  (Since Github offers two paths to do this operation, I decided to present both paths.)
 
 Now extract all files (except for 2 **Source code** files) from the latest release into a directory of your choice.  For your convenience, set shortcuts for the **Rotate.Pictures.exe** in either the taskbar and/or start-menu.  In this case you will modify the **Rotate.Pictures.exe.config** as per next section.
 
